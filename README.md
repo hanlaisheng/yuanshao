@@ -58,6 +58,10 @@ android/                   安卓工程（不依赖 Gradle）
   tts-tools/               厨房词表构建脚本（pinyin-pro + segmentit）与基础词表
 ```
 
+## 下载安装包
+
+到 [Releases](https://github.com/hanlaisheng/zhuoshao/releases) 页面下载 `zhuoshao-2.0.1.apk`（约 147MB，arm64-v8a + armeabi-v7a，安卓 5.0 及以上）。
+
 ## 构建安卓 App
 
 需要：Windows + PowerShell 7、Android SDK（build-tools 34、platforms/android-34）、JDK 17。
