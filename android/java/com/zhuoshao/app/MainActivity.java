@@ -1,0 +1,542 @@
+package com.zhuoshao.app;
+
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
+import android.media.AudioManager;
+import android.media.ToneGenerator;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.MediaStore;
+import android.view.KeyEvent;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.util.Locale;
+
+/**
+ * 掌勺：用一个 WebView 装本地页面，所有菜谱和图片都在 assets 里，不联网也能用。
+ * 语音走内置的离线引擎（Matcha-TTS + Vocos），不依赖手机语音包、不联网。
+ */
+public class MainActivity extends Activity {
+
+    private static final int REQ_FILE = 1001;
+
+    private WebView web;
+    /** 内置离线语音引擎（sherpa-onnx + Matcha），不依赖手机语音包 */
+    private OfflineTtsEngine voice;
+    /** 权限（麦克风 / 通知 / 后台计时） */
+    private ToolsBridge tools;
+    private static WebView sWeb;
+
+    /** 选文件（导入菜谱）用的回调，WebView 靠它把文件交回给网页 */
+    private ValueCallback<Uri[]> fileCb;
+
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    /** 做菜模式：只有这时候才把音量键拦下来当翻页用 */
+    private boolean cookMode = false;
+    /** 首页连按两次返回才退出，防止手滑把 App 关掉 */
+    private long lastBack = 0;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        web = new WebView(this);
+        // 方便用电脑浏览器连上来看日志、排查问题（不影响正常使用）
+        WebView.setWebContentsDebuggingEnabled(true);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(true);
+        s.setAllowContentAccess(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setTextZoom(100);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setUseWideViewPort(false);
+        s.setLoadWithOverviewMode(false);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+
+        // 透明底：冷启动时先露出窗口背景上的启动画面，页面画出来再盖住，不会白屏
+        web.setBackgroundColor(0x00000000);
+        web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                if (url == null) return false;
+                if (url.startsWith("file://")) return false;
+                if (url.startsWith("http")) {
+                    openSmart(url);
+                    return true;
+                }
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception ignored) {
+                }
+                return true;
+            }
+        });
+
+        // WebView 自己不会弹选文件框，要手动接住
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                                             FileChooserParams params) {
+                if (fileCb != null) {
+                    fileCb.onReceiveValue(null);
+                    fileCb = null;
+                }
+                fileCb = callback;
+                Intent intent;
+                try {
+                    intent = params.createIntent();
+                } catch (Exception e) {
+                    intent = new Intent(Intent.ACTION_GET_CONTENT);
+                    intent.addCategory(Intent.CATEGORY_OPENABLE);
+                    intent.setType("*/*");
+                }
+                try {
+                    startActivityForResult(intent, REQ_FILE);
+                } catch (Exception e) {
+                    fileCb = null;
+                    return false;
+                }
+                return true;
+            }
+        });
+
+        web.addJavascriptInterface(new NativeBridge(), "AndroidApp");
+        web.addJavascriptInterface(new VoiceBridge(), "ZhuoVoice");
+        tools = new ToolsBridge(this);
+        web.addJavascriptInterface(tools, "Zhuo");
+        sWeb = web;
+        voice = new OfflineTtsEngine(this);
+        setContentView(web);
+        web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /* ---------------- 内置离线语音（不依赖手机语音包） ---------------- */
+
+    public static void callJs(final String js) {
+        final WebView w = sWeb;
+        if (w == null) return;
+        w.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    w.evaluateJavascript(js, null);
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+    }
+
+    public class VoiceBridge {
+        /** 引擎可用（模型已加载完成） */
+        @JavascriptInterface
+        public boolean ready() {
+            return voice != null && voice.isReady();
+        }
+
+        /** 预热：提前把模型摊开、加载好，第一次点朗读就不用等 */
+        @JavascriptInterface
+        public void warm() {
+            if (voice != null) voice.warmUp();
+        }
+
+        /** 朗读任意文字，读完回调 window.__ttsDone */
+        @JavascriptInterface
+        public void speak(String text, float rate) {
+            if (voice != null) voice.speak(text, rate);
+        }
+
+        /** 预取下一段：先合成好放缓存，翻到下一步几乎秒出 */
+        @JavascriptInterface
+        public void prefetch(String text, float rate) {
+            if (voice != null) voice.prefetch(text, rate);
+        }
+
+        @JavascriptInterface
+        public void stop() {
+            if (voice != null) voice.stop();
+        }
+
+        /** 诊断：只合成不播放 */
+        @JavascriptInterface
+        public String probe(String text) {
+            return voice == null ? "no engine" : voice.probe(text);
+        }
+    }
+
+    /* ---------------- 原生小工具：存文件 / 常亮 / 做菜模式 / 闹铃 ---------------- */
+
+    public class NativeBridge {
+
+        /** 把文字存成文件，返回给用户看的位置；失败返回空串 */
+        @JavascriptInterface
+        public String saveFile(String name, String content) {
+            if (name == null || content == null) return "";
+            String safe = name.replaceAll("[\\\\/:*?\"<>|]", "-");
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
+                    cv.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH,
+                            Environment.DIRECTORY_DOWNLOADS + "/掌勺");
+                    Uri uri = getContentResolver()
+                            .insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                    if (uri == null) return "";
+                    OutputStream os = getContentResolver().openOutputStream(uri);
+                    if (os == null) return "";
+                    os.write(content.getBytes("UTF-8"));
+                    os.flush();
+                    os.close();
+                    return "下载/掌勺/" + safe;
+                } else {
+                    File dir = new File(getExternalFilesDir(null), "备份");
+                    if (!dir.exists() && !dir.mkdirs()) return "";
+                    File f = new File(dir, safe);
+                    FileOutputStream fo = new FileOutputStream(f);
+                    fo.write(content.getBytes("UTF-8"));
+                    fo.flush();
+                    fo.close();
+                    return f.getAbsolutePath();
+                }
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
+        /** 打开站外链接：手机上装了抖音 / B 站 / 下厨房就先进 App，没装才走浏览器 */
+        @JavascriptInterface
+        public boolean openLink(final String url) {
+            return openSmart(url);
+        }
+
+        /** 复制文字到剪贴板，微信里直接粘贴 */
+        @JavascriptInterface
+        public void copyText(final String text) {
+            if (text == null) return;
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        ClipboardManager cm =
+                                (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(ClipData.newPlainText("掌勺", text));
+                        }
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
+        }
+
+        /** 做菜时别让屏幕自己黑掉 */
+        @JavascriptInterface
+        public void keepScreen(final boolean on) {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (on) {
+                        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    } else {
+                        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    }
+                }
+            });
+        }
+
+        /** 做菜模式开关：打开后音量键变成上一步 / 下一步 */
+        @JavascriptInterface
+        public void setCookMode(final boolean on) {
+            cookMode = on;
+        }
+
+        /** 时间到：用铃声通道响，比网页的提示音大得多，静音也听得见 */
+        @JavascriptInterface
+        public void ringAlarm() {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    playAlarm();
+                }
+            });
+        }
+
+        /** 计时交给系统排程：网页被切到后台、手机锁屏也不耽误响 */
+        @JavascriptInterface
+        public void scheduleAlarm(final int seconds) {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    cancelAlarmNow();
+                    if (seconds <= 0) return;
+                    alarmRun = new Runnable() {
+                        @Override
+                        public void run() {
+                            alarmRun = null;
+                            playAlarm();
+                        }
+                    };
+                    ui.postDelayed(alarmRun, seconds * 1000L);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void cancelAlarm() {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    cancelAlarmNow();
+                }
+            });
+        }
+    }
+
+    private Runnable alarmRun;
+
+    private void cancelAlarmNow() {
+        if (alarmRun != null) {
+            ui.removeCallbacks(alarmRun);
+            alarmRun = null;
+        }
+    }
+
+    private void playAlarm() {
+        final ToneGenerator tg;
+        try {
+            tg = new ToneGenerator(AudioManager.STREAM_ALARM, 100);
+        } catch (Exception e) {
+            return;
+        }
+        for (int i = 0; i < 3; i++) {
+            final int k = i;
+            ui.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        tg.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 900);
+                    } catch (Exception ignored) {
+                    }
+                    if (k == 2) {
+                        ui.postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                try {
+                                    tg.release();
+                                } catch (Exception ignored) {
+                                }
+                            }
+                        }, 1100);
+                    }
+                }
+            }, i * 1300L);
+        }
+    }
+
+    /* ---------------- 站外链接：先 App 后网页 ---------------- */
+
+    /** 依次尝试：App 内的搜索页 → App 首页 → 浏览器 */
+    private boolean openSmart(String url) {
+        if (url == null) return false;
+        Uri uri;
+        try {
+            uri = Uri.parse(url);
+        } catch (Exception e) {
+            return false;
+        }
+        String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(Locale.ROOT);
+        String keyword = searchKeyword(uri, host);
+
+        java.util.ArrayList<String> deep = new java.util.ArrayList<>();
+        if (host.contains("douyin.com") || host.contains("iesdouyin.com")) {
+            if (keyword != null) deep.add("snssdk1128://search?keyword=" + Uri.encode(keyword));
+            deep.add("snssdk1128://");
+        } else if (host.contains("bilibili.com") || host.contains("b23.tv")) {
+            if (keyword != null) deep.add("bilibili://search?keyword=" + Uri.encode(keyword));
+            deep.add("bilibili://");
+        } else if (host.contains("xiachufang.com")) {
+            if (keyword != null) deep.add("xiachufang://search?keyword=" + Uri.encode(keyword));
+            deep.add("xiachufang://");
+        }
+
+        for (String d : deep) {
+            if (launchIfPossible(d)) return true;   // 进了 App 就不再开浏览器
+        }
+        return launchIfPossible(url.startsWith("http") ? url : "https://" + url);
+    }
+
+    /** 从搜索链接里把“红烧肉 做法”这种关键词抠出来 */
+    private String searchKeyword(Uri uri, String host) {
+        try {
+            String kw = uri.getQueryParameter("keyword");
+            if (kw == null) kw = uri.getQueryParameter("q");
+            if (kw == null && host.contains("douyin.com")) {
+                String path = uri.getPath();
+                if (path != null && path.startsWith("/search/")) {
+                    kw = Uri.decode(path.substring("/search/".length()));
+                }
+            }
+            if (kw == null && host.contains("bilibili.com")) {
+                String path = uri.getPath();
+                if (path != null && path.startsWith("/search/")) {
+                    kw = Uri.decode(path.substring("/search/".length()));
+                }
+            }
+            return kw;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private boolean launchIfPossible(String url) {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /* ---------------- 文件选择回调 ---------------- */
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_FILE) {
+            Uri[] result = null;
+            if (resultCode == RESULT_OK && data != null) {
+                if (data.getClipData() != null) {
+                    int n = data.getClipData().getItemCount();
+                    result = new Uri[n];
+                    for (int i = 0; i < n; i++) {
+                        result[i] = data.getClipData().getItemAt(i).getUri();
+                    }
+                } else if (data.getData() != null) {
+                    result = new Uri[]{data.getData()};
+                }
+            }
+            if (fileCb != null) {
+                fileCb.onReceiveValue(result);
+                fileCb = null;
+            }
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    /* ---------------- 按键 ---------------- */
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        // 做菜模式里，音量下 = 下一步，音量上 = 上一步（手上有油也能翻）
+        if (cookMode && (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
+            final int d = keyCode == KeyEvent.KEYCODE_VOLUME_DOWN ? 1 : -1;
+            if (web != null) {
+                web.evaluateJavascript("window.__volKey&&window.__volKey(" + d + ")", null);
+            }
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web == null) {
+            super.onBackPressed();
+            return;
+        }
+        web.evaluateJavascript("(window.__appBack&&window.__appBack())?'1':'0'", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String value) {
+                if (value == null || value.indexOf('1') < 0) {
+                    long now = System.currentTimeMillis();
+                    if (now - lastBack > 2000) {
+                        lastBack = now;
+                        Toast.makeText(MainActivity.this, "再按一次退出掌勺", Toast.LENGTH_SHORT).show();
+                    } else {
+                        finish();
+                    }
+                }
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // 从系统授权页回来时刷新状态：电池优化这类授权没有回调，只能在这里问一次
+        if (tools != null) {
+            web.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    callJs("window.__permRefresh&&window.__permRefresh()");
+                }
+            }, 400);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (tools != null) tools.onPause();
+        super.onPause();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        boolean ok = grantResults != null && grantResults.length > 0
+                && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        if (requestCode == ToolsBridge.REQ_NOTIF) {
+            callJs("window.__permResult&&window.__permResult('notif'," + (ok ? "1" : "0") + ")");
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    }
+
+    @Override
+    protected void onDestroy() {
+        cancelAlarmNow();
+        if (tools != null) {
+            try {
+                tools.onDestroy();
+            } catch (Throwable ignored) {
+            }
+            tools = null;
+        }
+        if (voice != null) {
+            try {
+                voice.shutdown();
+            } catch (Throwable ignored) {
+            }
+            voice = null;
+        }
+        if (web != null) {
+            web.destroy();
+            web = null;
+            sWeb = null;
+        }
+        super.onDestroy();
+    }
+}

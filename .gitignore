@@ -1,0 +1,27 @@
+# 构建产物与签名（apk 超过 100MB，不进仓库；keystore 是私人签名密钥，绝不入库）
+*.apk
+*.idsig
+*.aab
+android/build/
+android/keystore/
+
+# 依赖与临时文件
+node_modules/
+stress/
+_q.js
+_tmp.js
+_ws.json
+_ws.txt
+_audio_test/
+_newimg/
+_newimg2/
+
+# 开发草稿（不是运行所需）
+android/screenshots/
+android/icon-*.png
+android/make_icon*.ps1
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,16 @@
+{
+  "name": "掌勺 · 家常菜谱图解",
+  "short_name": "掌勺",
+  "description": "一步一步图解的家常菜谱，会说话，能离线看",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EF",
+  "theme_color": "#FAF6EF",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

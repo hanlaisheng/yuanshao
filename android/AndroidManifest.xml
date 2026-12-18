@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.zhuoshao.app"
+    android:versionCode="14"
+    android:versionName="2.0.1">
+
+    <!-- 安卓 11 起，要声明想找哪些 App，否则查不到抖音 / B 站 / 下厨房 -->
+    <queries>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="snssdk1128" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="bilibili" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="xiachufang" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="https" /></intent>
+    </queries>
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
+
+    <!-- 只用于计时器的震动反馈；不申请网络权限，所以装完是真的断网可用 -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- 安卓 13 起的通知权限，用于计时提醒 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 让用户可以把本 App 加进电池优化白名单，锁屏时计时才不会被系统掐掉 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/AppTheme"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="false"
+        android:extractNativeLibs="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|uiMode|fontScale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
