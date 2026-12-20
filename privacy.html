@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>掌勺隐私政策</title>
+<meta name="description" content="掌勺（zhuoshao）隐私政策：默认离线；联网功能均为可选，说明收集什么、存哪、保留多久、如何删除。" />
+<style>
+  :root { --bg:#FAF6EF; --card:#FFFFFF; --ink:#2A211B; --ink2:#5C4F45; --ink3:#8A7D72; --line:#E9DFD2; --accent:#C24E2A; --accent-soft:#FBE9DF; --ok:#2E7D4F; --warn:#B8402A; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0F0B09; --card:#1A1410; --ink:#F2E9DF; --ink2:#C9BCAF; --ink3:#94877B; --line:#33271F; --accent:#F0957E; --accent-soft:#2A1B14; --ok:#7AD1A0; --warn:#F0957E; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; padding: 0 16px 48px; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { padding: 34px 0 14px; }
+  .brand { display:inline-flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; color:var(--accent); text-decoration:none; font-size:15px; }
+  .brand span.dot { width:10px; height:10px; border-radius:50%; background:var(--accent); display:inline-block; }
+  h1 { font-size: 1.9rem; line-height:1.3; margin: 14px 0 6px; letter-spacing: .5px; }
+  .meta { color: var(--ink3); font-size: 14px; margin-bottom: 18px; }
+  .lead { background: var(--accent-soft); border-radius: 14px; padding: 16px 18px; color: var(--ink); }
+  .lead b { color: var(--accent); }
+  h2 { font-size: 1.28rem; margin: 34px 0 10px; padding-left: 12px; border-left: 4px solid var(--accent); line-height:1.4; }
+  h3 { font-size: 1.05rem; margin: 22px 0 8px; }
+  p { color: var(--ink2); margin: 8px 0; }
+  strong { color: var(--ink); }
+  table { width:100%; border-collapse: collapse; margin: 12px 0 16px; background: var(--card); border-radius: 12px; overflow:hidden; font-size: 14.5px; display: block; overflow-x: auto; }
+  table { display: table; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align:left; vertical-align: top; color: var(--ink2); }
+  th { background: var(--accent-soft); color: var(--ink); font-weight: 600; white-space: nowrap; }
+  td strong { color: var(--ink); }
+  code { background: var(--accent-soft); color: var(--ink); padding: 1px 5px; border-radius: 5px; font-size: .9em; word-break: break-all; }
+  ul, ol { color: var(--ink2); padding-left: 22px; margin: 8px 0; }
+  li { margin: 5px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px 10px; margin: 12px 0 16px; }
+  .note { font-size: 13.5px; color: var(--ink3); }
+  a { color: var(--accent); }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--ink3); font-size: 13.5px; }
+  @media (max-width: 600px) { h1 { font-size: 1.55rem; } th { white-space: normal; } table { font-size: 13.5px; } th, td { padding: 7px 8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://hls.gt.tc/" target="_blank" rel="noopener"><span class="dot"></span>掌勺 · 家常菜谱</a>
+    <h1>掌勺隐私政策</h1>
+    <div class="meta">版本 2.1.1　·　生效日期 2026-12-20　·　适用：掌勺 Android App（com.zhuoshao.app）、网页版 / PWA 及配套可选服务端</div>
+    <div class="lead">
+      掌勺的默认状态是 <b>完全离线</b>：不注册、不登录、不切在线语音、不点「检查更新」时，App 不发起任何网络请求；菜谱、步骤图、离线语音模型都在安装包里，你的收藏、采购清单、自建菜谱、设置与做菜进度只存在本机。<br><br>
+      只有你 <b>主动选择</b> 下面三项可选联网功能时，才产生相应数据处理：
+    </div>
+  </header>
+
+  <table>
+    <tr><th>可选功能</th><th>触发方式</th><th>涉及的数据</th></tr>
+    <tr><td><strong>在线联网语音</strong></td><td>设置 → 语音朗读 → 朗读方式切到「在线联网」并播放</td><td>当前要朗读的那一句文字</td></tr>
+    <tr><td><strong>账号与云同步</strong></td><td>设置 → 账号与云同步（可选）→ 注册 / 登录，并手动点「上传本机到云端」或「从云端恢复」</td><td>用户名、可选邮箱、密码（仅哈希）、你选择上传的同步数据</td></tr>
+    <tr><td><strong>检查更新</strong></td><td>关于掌勺 → 点「检查更新」</td><td>不含任何用户标识（仅普通版本查询请求）</td></tr>
+  </table>
+
+  <h2>一、我们收集什么、存在哪里、保留多久</h2>
+
+  <h3>1. 账号信息（仅在你注册时产生，存于掌勺服务端）</h3>
+  <table>
+    <tr><th>数据</th><th>用途</th><th>存储形式</th><th>保留期限</th></tr>
+    <tr><td>用户名</td><td>登录、显示账号名</td><td>明文（2–20 位）</td><td>到注销账号为止</td></tr>
+    <tr><td>邮箱（选填）</td><td>作为登录账号的替代方式；不用于营销</td><td>明文（可留空）</td><td>到注销账号为止</td></tr>
+    <tr><td>密码</td><td>登录校验</td><td><strong>加盐哈希</strong>（PHP <code>password_hash</code>，当前为 bcrypt），不保存也不可还原明文</td><td>到注销账号为止</td></tr>
+    <tr><td>登录令牌</td><td>保持登录 30 天</td><td>服务器数据库只保存令牌的 <strong>SHA-256 哈希</strong>；明文令牌只在登录 / 注册成功时返回一次，保存在你的手机本地</td><td>30 天过期；退出登录或注销账号即删除</td></tr>
+  </table>
+  <ul>
+    <li>服务器位置：掌勺服务端部署在 <strong>hls.gt.tc / zhuoshao</strong>（作者韩赉圣的个人主站，托管于 Site.pro 免费主机，PHP + SQLite）；数据库文件 <code>zhuoshao/data/zhuoshao.sqlite</code>，该目录已通过服务器规则禁止外网直接访问。</li>
+    <li>我们<strong>不收集</strong>：手机号、通讯录、位置、设备标识符（IMEI / 广告 ID 等）、相册、剪贴板内容；没有集成任何第三方统计、埋点、崩溃上报或广告 SDK。</li>
+    <li>主站主机商 / CDN（如 Cloudflare）可能按其自身策略记录常规访问日志（IP、时间、请求路径等），属托管基础设施通用行为；掌勺代码本身不额外记录。</li>
+  </ul>
+
+  <h3>2. 同步快照（仅在你登录后手动点「上传本机到云端」时产生）</h3>
+  <table>
+    <tr><th>数据</th><th>内容</th><th>存储形式</th><th>保留期限</th></tr>
+    <tr><td>同步快照</td><td>收藏（菜谱编号列表）、采购清单、自建菜谱、设置（已剔除登录令牌 / 用户名 / 邮箱等 cloud 字段）、做菜进度</td><td>一条 JSON 快照（上限约 300KB），存在服务器 SQLite 的 <code>sync</code> 表，按账号一对一保存</td><td>到下一次上传覆盖、或注销账号删除为止；<strong>不保留历史版本</strong></td></tr>
+  </table>
+  <ul>
+    <li>同步是<strong>整份覆盖</strong>：后上传的覆盖先上传的，不合并多端改动。「从云端恢复」会用云端快照覆盖本机对应数据（会先弹窗确认），并保留本机登录态。</li>
+    <li><strong>退出登录</strong>只清除本机保存的登录令牌与账号显示信息，<strong>不会删除</strong>云端快照，也<strong>不会删除</strong>本机收藏 / 清单 / 自建菜谱 / 设置 / 进度；要删除云端数据请用「注销账号并删除云端数据」。</li>
+  </ul>
+
+  <h3>3. 在线语音（仅在你把朗读方式切到「在线联网」时产生）</h3>
+  <table>
+    <tr><th>数据</th><th>用途</th><th>存储形式</th><th>保留期限</th></tr>
+    <tr><td>当前朗读文本</td><td>服务器转发给上游语音合成服务换取音频（每句 ≤500 字，超长由 App 按句分段）</td><td>服务器不把明文文本写入数据库或日志；缓存文件名是 <code>md5(语言|文本)</code> 的哈希，不含可读文本</td><td>明文文本不落盘</td></tr>
+    <tr><td>合成后的 mp3 音频</td><td>返回播放，并按同一句复用加速</td><td>服务器 <code>zhuoshao/data/tts-cache/&lt;哈希&gt;.mp3</code>；手机本地缓存目录 <code>tts_online/</code></td><td>服务器缓存 <strong>7 天过期</strong>并自动清理；有效缓存总数超过约 300 条时从最旧清到约 220 条；手机本地缓存由系统缓存管理，可在系统设置里清除应用缓存</td></tr>
+    <tr><td>请求频率计数</td><td>防止滥用（每 IP 180 次 / 5 分钟）</td><td>服务器 <code>ratelimit/</code> 目录下以 <code>md5(键)</code> 命名的文件，只含时间戳与计数，不存明文 IP</td><td>5 分钟窗口结束后被下一次计数覆盖</td></tr>
+  </table>
+  <ul>
+    <li>在线语音的<strong>上游合成服务</strong>是 Google 翻译的公开 TTS 接口（<code>translate.googleapis.com</code> / <code>translate.google.com</code>）。你切到在线语音时，<strong>正在朗读的那一句文字会被转发给 Google</strong> 以生成语音；请勿在在线语音模式下朗读你不希望提供给第三方的敏感文字。若不想让文字离开设备，请保持在默认的「离线内置」。</li>
+    <li>在线语音<strong>不需要账号</strong>，也不与账号关联；不记录谁在什么时候听了哪一句。</li>
+  </ul>
+
+  <h3>4. 检查更新（仅在你点「检查更新」时产生）</h3>
+  <ul>
+    <li>App 先请求 <code>https://api.hls.gt.tc/zhuoshao/version.json</code>（官方版本接口，只读取版本号、下载地址、SHA-256、更新说明等），连不上时再请求 GitHub Releases 最新版接口 <code>api.github.com/repos/hanlaisheng/zhuoshao/releases/latest</code>。</li>
+    <li>这些请求<strong>不携带</strong>账号、令牌或设备标识；下载安装包后会在手机上校验 SHA-256，校验通过才会调起系统安装器。</li>
+    <li>网页版不提供应用内更新，只提示刷新页面。</li>
+  </ul>
+
+  <h3>5. 限流计数（服务端通用）</h3>
+  <p>为防止注册、登录、同步、在线语音被滥用，服务端使用固定窗口计数：键如「注册:IP」「登录:IP」「在线语音:IP」「同步:uid」「读取同步:uid」「注销:uid」，落盘时以 <code>md5(键)</code> 为文件名，内容只有窗口起始时间与次数，<strong>不保存明文 IP 或明文账号</strong>；窗口期结束即被覆盖，注销账号时同步删除该账号相关限流文件。</p>
+
+  <h3>6. 本机数据</h3>
+  <ul>
+    <li>收藏、采购清单、自建菜谱、设置（朗读方式、界面语言、主题等）、做菜进度保存在手机 WebView 的本地存储中；网页版保存在浏览器本地存储中。</li>
+    <li>本机数据不会自动上传——除非你在登录状态下<strong>手动</strong>点「上传本机到云端」。</li>
+    <li>卸载 App 或清除应用数据会删除本机全部数据；建议先在「我的 → 设置 → 数据与存储 → 导出备份」保存 JSON 备份，或在已登录时先上传到云端。</li>
+  </ul>
+
+  <h2>二、我们如何共享 / 委托处理</h2>
+  <p>我们不售卖、不出租、不向任何第三方提供你的个人信息用于营销或广告。仅在以下必要场景涉及第三方：</p>
+  <table>
+    <tr><th>场景</th><th>第三方</th><th>共享内容</th><th>说明</th></tr>
+    <tr><td>在线语音合成</td><td>Google 翻译 TTS 接口</td><td>当前要朗读的那一句文字</td><td>仅在你在线朗读时发生；默认离线不涉及</td></tr>
+    <tr><td>检查更新</td><td>GitHub（API 与 Releases 下载）</td><td>无用户标识的版本查询 / 安装包下载请求</td><td>仅在官方版本接口不可用时兜底</td></tr>
+    <tr><td>主机托管</td><td>Site.pro（hls.gt.tc 托管商）、Cloudflare（CDN，如适用）</td><td>常规 Web 请求（含 IP）</td><td>基础托管服务，日志策略以各服务商政策为准</td></tr>
+    <tr><td>系统安装器</td><td>Android 系统</td><td>下载好的新版 APK</td><td>仅在你同意安装更新时发生</td></tr>
+  </table>
+
+  <h2>三、如何删除你的数据</h2>
+  <ol>
+    <li><strong>注销账号并删除云端数据（推荐，App 内一键完成）</strong><br>
+      路径：我的 → 设置 → 账号与云同步（可选）→ 已登录状态下点「注销账号并删除云端数据」。<br>
+      流程：第一次确认删除范围 → 输入登录密码二次确认 → 服务器校验密码后，在同一个事务里删除该账号的 <code>users</code> 行、该账号全部登录令牌（<code>tokens</code>）、云同步快照（<code>sync</code>），并清理该账号相关的限流计数文件。<br>
+      结果：云端数据<strong>永久删除且无法恢复</strong>；所有设备上的旧令牌立即失效；同名用户名与邮箱可重新注册。<strong>本机的收藏、清单、自建菜谱、设置与进度会保留在你的手机上</strong>（只是不再处于登录状态）。</li>
+    <li><strong>退出登录</strong>：只删除本机保存的登录令牌并让服务器上的当前令牌失效（其它设备的会话不受影响）；不删除云端快照，不删除本机数据。</li>
+    <li><strong>本机数据</strong>：卸载 App 或清除应用数据即可删除；网页版清除站点数据即可删除。</li>
+    <li><strong>在线语音缓存</strong>：服务器端 7 天内未再被请求的缓存会自动清理（上限约 300 条）；手机端可在系统设置中清除掌勺的应用缓存。</li>
+    <li>若你无法通过 App 登录（例如忘记密码），可通过下方 Issues 联系作者，我们会在核实身份后协助处理（包括协助删除与你相关的服务器数据）。</li>
+  </ol>
+
+  <h2>四、安全措施</h2>
+  <ul>
+    <li>全程 HTTPS 传输（主站与 GitHub 接口均走 TLS）。</li>
+    <li>密码加盐哈希存储（bcrypt），不可逆；登录失败统一提示，不区分账号不存在或密码错误。</li>
+    <li>登录令牌为 256 位随机数，有效期 30 天，数据库仅保存其 SHA-256 哈希。</li>
+    <li>同步接口逐字段校验类型与大小（总上限约 300KB），只接受收藏 / 采购清单 / 自建菜谱 / 设置 / 进度五类字段；设置字段只允许标量，登录令牌等 cloud 字段在 App 端与服务端双重剔除，永不进入云端快照。</li>
+    <li>服务端数据目录禁止外网直接访问；注册 / 登录 / 同步 / 在线语音 / 注销均有频率限制。</li>
+    <li>运维侧对数据库做定期一致性备份（脚本与恢复步骤见仓库 <code>server/backup/</code>）。</li>
+  </ul>
+  <p class="note">没有任何系统能保证 100% 安全。请使用独立且足够复杂的密码，不要与他人共享账号。</p>
+
+  <h2>五、未成年人</h2>
+  <p>掌勺是家常菜谱工具，不面向未成年人设计，也不会有意收集未成年人的个人信息。若你是未成年人，请在监护人陪同下使用，并不要在账号中填写不必要的个人信息。</p>
+
+  <h2>六、你的权利</h2>
+  <ul>
+    <li>你可以随时查看、更正本机数据（设置、清单、自建菜谱等），或在 App 内注销账号删除云端数据。</li>
+    <li>如无法通过 App 登录或对数据处理有疑问，可通过项目仓库 Issues 联系作者。</li>
+    <li>本政策仅覆盖掌勺本身；第三方（Google 翻译、GitHub、主机托管商）对其服务的数据处理适用其各自的隐私政策。</li>
+  </ul>
+
+  <h2>七、政策变更</h2>
+  <p>本政策随功能更新而修订；重大变更（例如新增收集项或改变共享方式）会在 App 更新日志与本页面中说明，并在生效前通过新版本发布。继续使用新版本即视为接受更新后的政策；如不同意，你可以停止使用相关可选功能（离线功能仍可完全使用）或注销账号。</p>
+
+  <h2>八、联系方式</h2>
+  <ul>
+    <li>项目仓库：<a href="https://github.com/hanlaisheng/zhuoshao" target="_blank" rel="noopener">github.com/hanlaisheng/zhuoshao</a>（Issues 为公开反馈入口）</li>
+    <li>作者：韩赉圣（GitHub：<a href="https://github.com/hanlaisheng" target="_blank" rel="noopener">@hanlaisheng</a>）</li>
+    <li>服务端源码：仓库 <code>server/</code> 目录（可自行审阅或自建部署）</li>
+  </ul>
+
+  <footer>
+    本页面为《掌勺隐私政策》中文正式版本的网页版，与仓库 <code>PRIVACY.md</code> 内容一致；中文版本为准。<br>
+    © 2026 掌勺 · 三柳叶泛舟　|　<a href="https://hls.gt.tc/" target="_blank" rel="noopener">返回主站</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -108,17 +108,23 @@ function zs_bearer() {
     return '';
 }
 
+/** 2.1.1：数据库只存令牌的 SHA-256，明文令牌只在发放时返回给客户端一次 */
+function zs_token_key($tok) {
+    return hash('sha256', (string)$tok);
+}
+
 /** 根据 token 取用户；失效返回 null */
 function zs_auth_user() {
     $tok = zs_bearer();
     if ($tok === '') return null;
+    $key = zs_token_key($tok);
     $db = zs_db();
     $st = $db->prepare('SELECT u.id, u.username, u.email, u.created, t.exp FROM tokens t JOIN users u ON u.id = t.uid WHERE t.token = ?');
-    $st->execute(array($tok));
+    $st->execute(array($key));
     $row = $st->fetch(PDO::FETCH_ASSOC);
     if (!$row) return null;
     if ((int)$row['exp'] < time()) {
-        $db->prepare('DELETE FROM tokens WHERE token = ?')->execute(array($tok));
+        $db->prepare('DELETE FROM tokens WHERE token = ?')->execute(array($key));
         return null;
     }
     return $row;
@@ -128,8 +134,8 @@ function zs_issue_token($uid) {
     $db = zs_db();
     $tok = bin2hex(random_bytes(32));
     $exp = time() + 30 * 86400;
-    $db->prepare('INSERT INTO tokens(token, uid, exp, created) VALUES(?,?,?,?)')->execute(array($tok, $uid, $exp, time()));
-    /* 顺手清掉过期 token */
+    $db->prepare('INSERT INTO tokens(token, uid, exp, created) VALUES(?,?,?,?)')->execute(array(zs_token_key($tok), $uid, $exp, time()));
+    /* 顺手清掉过期 token（2.1.1 之前的旧明文令牌永远不会再匹配，等于自然失效） */
     try { $db->prepare('DELETE FROM tokens WHERE exp < ?')->execute(array(time())); } catch (Exception $e) {}
     return array($tok, $exp);
 }

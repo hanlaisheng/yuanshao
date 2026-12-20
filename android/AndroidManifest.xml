@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.zhuoshao.app"
-    android:versionCode="16"
-    android:versionName="2.1.0">
+    android:versionCode="17"
+    android:versionName="2.1.1">
 
     <!-- 安卓 11 起，要声明想找哪些 App，否则查不到抖音 / B 站 / 下厨房 -->
     <queries>

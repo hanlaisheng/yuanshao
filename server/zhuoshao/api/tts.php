@@ -34,6 +34,9 @@ if (!zs_rate_hit('tts:' . zs_client_ip(), 180, 300)) {
 
 $key = md5($lang . '|' . $text);
 $file = $cacheDir . '/' . $key . '.mp3';
+/* 2.1.1：缓存保留收紧——7 天过期、总数上限约 300 条（超了清到约 220 条） */
+$ZS_TTS_TTL = 7 * 86400;
+$ZS_TTS_MAX = 300;
 
 function zs_serve_mp3($file) {
     $size = filesize($file);
@@ -46,7 +49,7 @@ function zs_serve_mp3($file) {
     exit;
 }
 
-if (is_file($file) && filesize($file) > 400) zs_serve_mp3($file);
+if (is_file($file) && filesize($file) > 400 && (time() - filemtime($file)) < $ZS_TTS_TTL) zs_serve_mp3($file);
 
 /** 按标点切成 ≤95 字的小段（公开朗读接口单次有长度限制） */
 function zs_tts_chunks($text, $max = 95) {
@@ -114,7 +117,7 @@ $audio = '';
 foreach ($chunks as $c) {
     $part = zs_fetch_tts($c, $lang);
     if ($part === false) {
-        if ($audio !== '') break; /* 已拿到一部分就先返回，别整段丢 */
+        /* 2.1.1：任何一段失败都整体返回 502，不返回半截音频（由 App 自动回退离线并从当前句重念） */
         zs_json(array('ok' => false, 'error' => '在线语音服务暂时连不上，请检查网络或稍后再试。'), 502);
     }
     $audio .= $part;
@@ -124,12 +127,25 @@ if (strlen($audio) < 400) zs_json(array('ok' => false, 'error' => '没有取到�
 if (!is_dir($cacheDir)) @mkdir($cacheDir, 0775, true);
 $tmp = $file . '.' . getmypid() . '.tmp';
 if (@file_put_contents($tmp, $audio) !== false) @rename($tmp, $file);
-/* 偶尔清理过旧缓存，避免目录无限涨 */
-if (rand(1, 40) === 1) {
+/* 偶尔清理：过期（>7 天）的直接删；有效缓存超过 300 条时从最旧的删到约 220 条 */
+if (rand(1, 10) === 1) {
     $files = @glob($cacheDir . '/*.mp3');
-    if (is_array($files) && count($files) > 700) {
-        usort($files, function ($a, $b) { return filemtime($a) - filemtime($b); });
-        foreach (array_slice($files, 0, 250) as $old) @unlink($old);
+    if (is_array($files)) {
+        $now = time();
+        $alive = array();
+        foreach ($files as $f) {
+            if ($f === $file) { $alive[] = $f; continue; }
+            $mt = @filemtime($f);
+            if ($mt === false || $now - $mt > $ZS_TTS_TTL) @unlink($f);
+            else $alive[] = $f;
+        }
+        if (count($alive) > $ZS_TTS_MAX) {
+            usort($alive, function ($a, $b) { return (int)@filemtime($a) - (int)@filemtime($b); });
+            $drop = count($alive) - 220;
+            foreach (array_slice($alive, 0, $drop) as $old) {
+                if ($old !== $file) @unlink($old);
+            }
+        }
     }
 }
 

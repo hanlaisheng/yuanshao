@@ -310,6 +310,31 @@
     "上次同步：还没同步过":"Last sync: never",
     "还没同步过":"Never"
   });
+  /* ===== 2.1.1：注销账号、隐私政策、检查更新双通道 ===== */
+  Object.assign(E, {
+    "账号只用于云同步，不需要手机号；密码在服务器上只保存加盐哈希，随时可以退出登录或注销账号。":"The account is only for cloud sync — no phone number needed. Passwords are stored only as salted hashes on the server. You can log out or delete your account at any time.",
+    "「上传」会把本机的收藏、采购清单、自建菜谱、设置和做菜进度覆盖保存到云端；「恢复」会用云端数据覆盖本机（会先确认）。两边都是整份覆盖、以最后一次上传为准，不合并多端改动。不登录时完全不会联网。":"Upload overwrites the cloud copy with this phone's favorites, shopping list, custom recipes, settings and cooking progress; Restore overwrites this phone with the cloud copy (after confirmation). Both are whole-copy overwrites — the last upload wins, changes from multiple devices are not merged. Nothing goes online unless you are logged in.",
+    "注销账号并删除云端数据":"Delete account & cloud data",
+    "确认注销账号":"Confirm account deletion",
+    "云端将永久删除账号「":"This permanently deletes the account “",
+    "」及全部同步数据（登录令牌、收藏、采购清单、自建菜谱、设置、做菜进度），无法恢复。本机数据会保留在这台手机上。请输入密码确认：":"” and all synced data (login token, favorites, shopping list, custom recipes, settings, cooking progress). This cannot be undone. Data on this phone is kept. Enter your password to confirm:",
+    "输入登录密码":"Enter your password",
+    "永久删除":"Delete permanently",
+    "请输入密码确认注销":"Enter your password to confirm deletion",
+    "正在注销…":"Deleting…",
+    "注销中…":"Deleting…",
+    "账号已注销，云端数据已删除":"Account deleted. Cloud data has been erased.",
+    "登录已过期，请重新登录后再试":"Session expired. Please log in again and retry.",
+    "注销失败，请稍后再试":"Deletion failed. Please try again later.",
+    "密码长度需为 6–64 位（按字符计）":"Password must be 6–64 characters long.",
+    "网页版暂不支持账号功能，请在 App 里使用":"Accounts are not available on the web version — please use the App.",
+    "注销账号并删除云端数据？\n\n云端会永久删除：账号（用户名、邮箱、登录凭证）和全部同步数据（收藏、采购清单、自建菜谱、设置、做菜进度），删除后无法恢复。\n\n本机的收藏、清单和自建菜谱会保留在这台手机上，只是不再登录、不再同步。建议先导出本机备份。":"Delete account and cloud data?\n\nOn the cloud, this permanently deletes your account (username, email, login credentials) and all synced data (favorites, shopping list, custom recipes, settings, cooking progress). It cannot be undone.\n\nFavorites, shopping list and custom recipes on this phone are kept — you just won't be logged in or syncing anymore. Consider exporting a local backup first.",
+    "继续注销":"Continue",
+    "平时不联网，点了才查官方版本接口（连不上再查 GitHub）看有没有新版":"Stays offline until you tap this — then checks the official version service (falls back to GitHub) for a new version",
+    "隐私政策":"Privacy Policy",
+    "掌勺 2.1.1":"Zhuoshao 2.1.1",
+    "2.1.1：新增「注销账号并删除云端数据」与隐私政策；登录令牌改为哈希存库（旧登录会失效，重新登录即可）；检查更新改为先查官方版本接口、GitHub 兜底；在线语音中途失败不再播半句；语音缓存 7 天自动清理；同步接口更严格校验。2.1.0：语音可选「离线内置 / 在线联网」随时切换，在线连不上自动回退离线；新增可选账号注册登录与云同步（不登录完全不受影响）；新增「检查更新」。2.0.2：231 步图解全部补齐；新增简中 / 繁体 / English 切换与深色模式，设置页改版。2.0.1：语音引擎重做，整句合成不截断。":"2.1.1: new Delete account & cloud data and a Privacy Policy; login tokens are now stored hashed (old sessions expire — just log in again); Check for updates asks the official version service first, GitHub as fallback; online voice no longer plays half a sentence if a chunk fails; voice cache auto-clears after 7 days; stricter sync validation. 2.1.0: voice mode Offline / Online switchable any time, with automatic fallback to offline; optional account sign-up/login with cloud sync (no account needed to use everything); new Check for updates. 2.0.2: all 231 step photos complete; Simplified / Traditional Chinese / English switch and dark mode; redesigned Settings. 2.0.1: rebuilt voice engine — whole sentences, no cut-offs."
+  });
   /* 词语/句子规则里会被嵌套调用的零碎词条 */
   Object.assign(E, {});
 })();

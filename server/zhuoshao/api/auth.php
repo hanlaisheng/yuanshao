@@ -28,8 +28,8 @@ if ($action === 'register') {
     if (!preg_match('/^[\w\x{4e00}-\x{9fa5}.\-]{2,20}$/u', $username)) {
         zs_json(array('ok' => false, 'error' => '用户名需为 2–20 位，可用中文、字母、数字、下划线、点或横线。'), 400);
     }
-    if (strlen($password) < 6 || strlen($password) > 64) {
-        zs_json(array('ok' => false, 'error' => '密码长度需为 6–64 位。'), 400);
+    if (mb_strlen($password, 'UTF-8') < 6 || mb_strlen($password, 'UTF-8') > 64) {
+        zs_json(array('ok' => false, 'error' => '密码长度需为 6–64 位（按字符计）。'), 400);
     }
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         zs_json(array('ok' => false, 'error' => '邮箱格式不对。'), 400);
@@ -72,10 +72,41 @@ if ($action === 'login') {
 }
 
 $u = zs_auth_user();
+if ($action === 'delete') {
+    /* 2.1.1 新增：注销账号并删除云端数据（Bearer + 密码二次校验） */
+    if (!$u) zs_json(array('ok' => false, 'error' => '登录已过期，请重新登录。'), 401);
+    $uid = (int)$u['id'];
+    if (!zs_rate_hit('del:' . $uid, 10, 600)) zs_json(array('ok' => false, 'error' => '尝试次数太多，等 10 分钟再试。'), 429);
+    $password = isset($in['password']) ? (string)$in['password'] : '';
+    if ($password === '') zs_json(array('ok' => false, 'error' => '请输入密码确认注销。'), 400);
+    $st = $db->prepare('SELECT pass FROM users WHERE id = ?');
+    $st->execute(array($uid));
+    $row = $st->fetch(PDO::FETCH_ASSOC);
+    if (!$row || !password_verify($password, $row['pass'])) {
+        zs_json(array('ok' => false, 'error' => '密码不对，账号没有注销。'), 401);
+    }
+    try {
+        $db->beginTransaction();
+        $db->prepare('DELETE FROM tokens WHERE uid = ?')->execute(array($uid));
+        $db->prepare('DELETE FROM sync WHERE uid = ?')->execute(array($uid));
+        $db->prepare('DELETE FROM users WHERE id = ?')->execute(array($uid));
+        $db->commit();
+    } catch (Throwable $e) {
+        if ($db->inTransaction()) $db->rollBack();
+        zs_json(array('ok' => false, 'error' => '注销没有完成，请稍后再试。'), 500);
+    }
+    /* 清掉该账号相关的限流文件（sync POST / sync GET / delete 自身） */
+    global $ZS_DATA_DIR;
+    foreach (array('sync:' . $uid, 'syncget:' . $uid, 'del:' . $uid) as $rk) {
+        @unlink($ZS_DATA_DIR . '/ratelimit/' . md5($rk) . '.json');
+    }
+    zs_json(array('ok' => true, 'deleted' => true));
+}
+
 if ($action === 'logout') {
     $tok = zs_bearer();
     if ($tok !== '') {
-        try { $db->prepare('DELETE FROM tokens WHERE token = ?')->execute(array($tok)); } catch (Exception $e) {}
+        try { $db->prepare('DELETE FROM tokens WHERE token = ?')->execute(array(zs_token_key($tok))); } catch (Exception $e) {}
     }
     zs_json(array('ok' => true));
 }

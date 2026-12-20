@@ -96,6 +96,20 @@ public class CloudBridge {
         }
     }
 
+    /** 2.1.1：注销账号并删除云端数据（Bearer + 密码二次校验） */
+    @JavascriptInterface
+    public String deleteAccount(String token, String password) {
+        try {
+            String body = authBody("delete", "password", password == null ? "" : password);
+            OnlineApi.Resp r = OnlineApi.postJson("auth.php", token, body);
+            String t = r.text();
+            if (t.startsWith("{")) return t;
+            return err("服务器返回异常（" + r.code + "）");
+        } catch (Throwable e) {
+            return err("连不上服务器，请检查网络后重试。");
+        }
+    }
+
     /** 拉取云端快照：{ok, rev, updated, data} */
     @JavascriptInterface
     public String pull(String token) {

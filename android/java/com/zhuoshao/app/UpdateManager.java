@@ -26,12 +26,19 @@ import java.net.URL;
 import java.security.MessageDigest;
 
 /**
- * 可选在线更新：只有用户在设置里手动点「检查更新」时才联网，
- * 平时完全离线。版本信息来自 GitHub Releases 最新版，
- * APK 下载后用 GitHub 提供的 SHA256 校验，校验通过才拉起安装。
+ * 可选在线更新：只有用户在设置里手动点「检查更新」时才联网，平时完全离线。
+ *
+ * 2.1.1 起两条通道：
+ *   1) 先查官方版本接口 https://api.hls.gt.tc/zhuoshao/version.json
+ *      （latest_version / version_code / download_url / download_url_backup / sha256 / size / notes / force_update）
+ *      用 version_code 比较新旧；force_update=true 时弹窗不可取消（仍可点「去下载页」用浏览器下载）；
+ *      下载优先本地直链 download_url，失败自动改试 download_url_backup（GitHub）。
+ *   2) 版本接口连不上 / 格式不对时，回退到原来的 GitHub Releases 最新版（api.github.com），逻辑与 2.1.0 相同。
+ * 两条通道下载完都必须通过 SHA-256 校验（有 sha256 时）才调起安装器。
  */
 public class UpdateManager {
 
+    private static final String VERSION_JSON = "https://api.hls.gt.tc/zhuoshao/version.json";
     private static final String API_LATEST =
             "https://api.github.com/repos/hanlaisheng/zhuoshao/releases/latest";
     private static final String RELEASE_PAGE =
@@ -41,17 +48,46 @@ public class UpdateManager {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private boolean busy = false;
 
+    /** 两条通道归一化后的更新信息 */
+    private static class Info {
+        String latest = "";
+        String notes = "";
+        String primaryUrl = "";
+        String backupUrl = "";
+        String sha256 = "";     // 纯 64 位十六进制，小写；空表示没有
+        long size = 0;
+        int versionCode = 0;    // 0 表示未知，退回比较版本名
+        boolean force = false;
+    }
+
     public UpdateManager(Activity act) {
         this.act = act;
     }
 
     public String currentVersion() {
+        return currentVersionName();
+    }
+
+    private String currentVersionName() {
         try {
             PackageInfo pi = act.getPackageManager()
                     .getPackageInfo(act.getPackageName(), 0);
             return pi.versionName == null ? "" : pi.versionName;
         } catch (Exception e) {
             return "";
+        }
+    }
+
+    private int currentVersionCode() {
+        try {
+            PackageInfo pi = act.getPackageManager()
+                    .getPackageInfo(act.getPackageName(), 0);
+            if (Build.VERSION.SDK_INT >= 28) {
+                return (int) pi.getLongVersionCode();
+            }
+            return pi.versionCode;
+        } catch (Exception e) {
+            return 0;
         }
     }
 
@@ -62,84 +98,133 @@ public class UpdateManager {
         new Thread(new Runnable() {
             @Override
             public void run() {
+                Info info = null;
                 try {
-                    JSONObject rel = new JSONObject(httpGet(API_LATEST));
-                    String tag = rel.optString("tag_name", "");
-                    String latest = tag.startsWith("v") ? tag.substring(1) : tag;
-                    String body = rel.optString("body", "");
-                    String apkUrl = "", digest = "";
-                    long size = 0;
-                    JSONArray assets = rel.optJSONArray("assets");
-                    if (assets != null) {
-                        for (int i = 0; i < assets.length(); i++) {
-                            JSONObject a = assets.getJSONObject(i);
-                            if (a.optString("name", "").endsWith(".apk")) {
-                                apkUrl = a.optString("browser_download_url", "");
-                                digest = a.optString("digest", "");
-                                size = a.optLong("size", 0);
-                                break;
-                            }
-                        }
-                    }
-                    final String fLatest = latest, fBody = body;
-                    final String fUrl = apkUrl, fDigest = digest;
-                    final long fSize = size;
-                    ui.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            busy = false;
-                            onChecked(fLatest, fBody, fUrl, fDigest, fSize);
-                        }
-                    });
-                } catch (final Exception e) {
-                    ui.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            busy = false;
-                            showError("检查更新失败，可能是网络不通或 GitHub 暂时访问不了。");
-                        }
-                    });
+                    info = fromVersionJson();
+                } catch (Throwable ignore) {
+                    info = null;
                 }
+                if (info == null) {
+                    try {
+                        info = fromGithub();
+                    } catch (Throwable ignore) {
+                        info = null;
+                    }
+                }
+                final Info fInfo = info;
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        busy = false;
+                        if (fInfo == null) {
+                            showError("检查更新失败，可能是网络不通，或版本服务暂时不可用。");
+                            return;
+                        }
+                        onChecked(fInfo);
+                    }
+                });
             }
         }).start();
     }
 
-    private void onChecked(String latest, String body, String apkUrl,
-                           String digest, long size) {
-        if (latest.length() == 0 || apkUrl.length() == 0) {
-            showError("没有找到可下载的安装包。");
-            return;
+    /** 通道 1：官方版本接口（大陆优先，说明与强制更新可由服务端控制） */
+    private Info fromVersionJson() throws Exception {
+        JSONObject j = new JSONObject(httpGet(VERSION_JSON, 6000, 10000));
+        Info info = new Info();
+        info.latest = clean(j.optString("latest_version", ""));
+        info.versionCode = j.optInt("version_code", 0);
+        info.primaryUrl = clean(j.optString("download_url", ""));
+        info.backupUrl = clean(j.optString("download_url_backup", ""));
+        info.sha256 = normSha(j.optString("sha256", ""));
+        info.size = j.optLong("size", 0);
+        info.notes = j.optString("notes", "");
+        info.force = j.optBoolean("force_update", false);
+        if (info.latest.length() == 0) throw new Exception("no latest_version");
+        if (info.primaryUrl.length() == 0 && info.backupUrl.length() == 0) throw new Exception("no download url");
+        if (info.primaryUrl.length() == 0) { info.primaryUrl = info.backupUrl; info.backupUrl = ""; }
+        return info;
+    }
+
+    /** 通道 2：GitHub Releases 最新版（兜底） */
+    private Info fromGithub() throws Exception {
+        JSONObject rel = new JSONObject(httpGet(API_LATEST, 10000, 20000));
+        String tag = rel.optString("tag_name", "");
+        Info info = new Info();
+        info.latest = clean(tag.startsWith("v") ? tag.substring(1) : tag);
+        info.notes = rel.optString("body", "");
+        info.force = false;
+        JSONArray assets = rel.optJSONArray("assets");
+        if (assets != null) {
+            for (int i = 0; i < assets.length(); i++) {
+                JSONObject a = assets.getJSONObject(i);
+                if (a.optString("name", "").endsWith(".apk")) {
+                    info.primaryUrl = clean(a.optString("browser_download_url", ""));
+                    info.sha256 = normSha(a.optString("digest", ""));
+                    info.size = a.optLong("size", 0);
+                    break;
+                }
+            }
         }
-        if (compareVersion(latest, currentVersion()) <= 0) {
+        if (info.latest.length() == 0 || info.primaryUrl.length() == 0) throw new Exception("no apk asset");
+        return info;
+    }
+
+    private void onChecked(final Info info) {
+        String curName = currentVersionName();
+        int curCode = currentVersionCode();
+        boolean newer;
+        if (info.versionCode > 0 && curCode > 0) {
+            newer = info.versionCode > curCode
+                    || (info.versionCode == curCode && compareVersion(info.latest, curName) > 0);
+        } else {
+            newer = compareVersion(info.latest, curName) > 0;
+        }
+        if (!newer) {
             new AlertDialog.Builder(act)
                     .setTitle("已是最新版本")
-                    .setMessage("当前版本 " + currentVersion() + "，暂时没有更新。")
+                    .setMessage("当前版本 " + curName + "，暂时没有更新。")
                     .setPositiveButton("好", null)
                     .show();
             return;
         }
-        String msg = "新版本 " + latest + "（当前 " + currentVersion() + "）";
-        if (size > 0) msg += "\n安装包约 " + Math.round(size / 1048576.0) + " MB";
-        if (body != null && body.trim().length() > 0) {
-            String b = body.trim();
-            if (b.length() > 600) b = b.substring(0, 600) + "…";
-            msg += "\n\n" + b;
+        StringBuilder msg = new StringBuilder();
+        msg.append("新版本 ").append(info.latest).append("（当前 ").append(curName).append("）");
+        long mb = info.size > 0 ? info.size : 0;
+        if (mb > 0) msg.append("\n安装包约 ").append(Math.round(mb / 1048576.0)).append(" MB");
+        if (info.force) {
+            msg.append("\n\n这是一次重要更新，建议尽快安装。也可以点「去下载页」用浏览器下载。");
         }
-        final String fUrl = apkUrl, fDigest = digest;
-        new AlertDialog.Builder(act)
-                .setTitle("发现新版本")
-                .setMessage(msg)
+        if (info.notes != null && info.notes.trim().length() > 0) {
+            String b = info.notes.trim();
+            if (b.length() > 600) b = b.substring(0, 600) + "…";
+            msg.append("\n\n").append(b);
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(act)
+                .setTitle(info.force ? "重要更新" : "发现新版本")
+                .setMessage(msg.toString())
                 .setPositiveButton("下载并安装", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface d, int w) {
-                        download(fUrl, fDigest);
+                        download(info);
                     }
-                })
-                .setNegativeButton("以后再说", null)
-                .show();
+                });
+        if (info.force) {
+            b.setNegativeButton("去下载页", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface d, int w) {
+                    try {
+                        act.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(RELEASE_PAGE)));
+                    } catch (Exception ignore) {}
+                }
+            });
+            b.setCancelable(false);
+        } else {
+            b.setNegativeButton("以后再说", null);
+        }
+        b.show();
     }
 
-    private void download(final String url, final String digest) {
+    private void download(final Info info) {
         if (busy) return;
         busy = true;
         final ProgressDialog pd = new ProgressDialog(act);
@@ -150,59 +235,88 @@ public class UpdateManager {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                try {
-                    File out = new File(act.getCacheDir(), "update.apk");
-                    HttpURLConnection c = open(url);
-                    long total = c.getContentLength();
-                    InputStream in = c.getInputStream();
-                    FileOutputStream fo = new FileOutputStream(out);
-                    MessageDigest md = MessageDigest.getInstance("SHA-256");
-                    byte[] buf = new byte[65536];
-                    long done = 0;
-                    int n;
-                    while ((n = in.read(buf)) > 0) {
-                        fo.write(buf, 0, n);
-                        md.update(buf, 0, n);
-                        done += n;
-                        if (total > 0) {
-                            final int pct = (int) (done * 100 / total);
-                            ui.post(new Runnable() {
-                                @Override
-                                public void run() { pd.setMessage(pct + "%"); }
-                            });
-                        }
+                String lastErr = "";
+                String[] urls = info.backupUrl.length() > 0 && !info.backupUrl.equals(info.primaryUrl)
+                        ? new String[]{info.primaryUrl, info.backupUrl}
+                        : new String[]{info.primaryUrl};
+                for (int attempt = 0; attempt < urls.length; attempt++) {
+                    try {
+                        downloadOnce(urls[attempt], info, pd, attempt > 0);
+                        ui.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                busy = false;
+                                pd.dismiss();
+                                install();
+                            }
+                        });
+                        return;
+                    } catch (Exception e) {
+                        lastErr = e.getMessage();
+                        if (lastErr == null) lastErr = e.toString();
                     }
-                    fo.flush();
-                    fo.close();
-                    in.close();
-                    if (digest != null && digest.startsWith("sha256:")) {
-                        String want = digest.substring(7).toLowerCase();
-                        String got = toHex(md.digest());
-                        if (!want.equals(got)) {
-                            out.delete();
-                            throw new Exception("sha256 mismatch");
-                        }
+                }
+                final String fe = lastErr;
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        busy = false;
+                        pd.dismiss();
+                        showError("下载失败或文件校验不通过，已取消安装。可以稍后重试，或到发布页手动下载。"
+                                + (fe != null && fe.length() > 0 && !fe.contains("sha256") ? "\n（" + fe + "）" : ""));
                     }
+                });
+            }
+        }).start();
+    }
+
+    private void downloadOnce(String url, Info info, ProgressDialog pd, final boolean isBackup) throws Exception {
+        File out = new File(act.getCacheDir(), "update.apk");
+        if (out.exists()) out.delete();
+        if (isBackup) {
+            ui.post(new Runnable() {
+                @Override
+                public void run() { pd.setMessage("主线路不可用，正在改走备用线路…"); }
+            });
+        }
+        HttpURLConnection c = open(url);
+        int code = c.getResponseCode();
+        if (code != 200) throw new Exception("HTTP " + code);
+        long total = c.getContentLength();
+        InputStream in = c.getInputStream();
+        FileOutputStream fo = new FileOutputStream(out);
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] buf = new byte[65536];
+        long done = 0;
+        int n;
+        try {
+            while ((n = in.read(buf)) > 0) {
+                fo.write(buf, 0, n);
+                md.update(buf, 0, n);
+                done += n;
+                if (total > 0) {
+                    final int pct = (int) Math.min(100, done * 100 / total);
                     ui.post(new Runnable() {
                         @Override
-                        public void run() {
-                            busy = false;
-                            pd.dismiss();
-                            install();
-                        }
-                    });
-                } catch (Exception e) {
-                    ui.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            busy = false;
-                            pd.dismiss();
-                            showError("下载失败或文件校验不通过，已取消安装。可以稍后重试，或到发布页手动下载。");
-                        }
+                        public void run() { pd.setMessage(pct + "%"); }
                     });
                 }
             }
-        }).start();
+            fo.flush();
+        } finally {
+            try { fo.close(); } catch (Exception ignore) {}
+            try { in.close(); } catch (Exception ignore) {}
+        }
+        String got = toHex(md.digest());
+        if (info.sha256.length() == 64) {
+            if (!info.sha256.equals(got)) {
+                out.delete();
+                throw new Exception("sha256 mismatch");
+            }
+        } else if (info.size > 0 && done != info.size) {
+            out.delete();
+            throw new Exception("size mismatch");
+        }
     }
 
     private void install() {
@@ -240,8 +354,10 @@ public class UpdateManager {
                 .setPositiveButton("打开发布页", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface d, int w) {
-                        act.startActivity(new Intent(Intent.ACTION_VIEW,
-                                Uri.parse(RELEASE_PAGE)));
+                        try {
+                            act.startActivity(new Intent(Intent.ACTION_VIEW,
+                                    Uri.parse(RELEASE_PAGE)));
+                        } catch (Exception ignore) {}
                     }
                 })
                 .setNegativeButton("关闭", null)
@@ -262,13 +378,24 @@ public class UpdateManager {
         c.setConnectTimeout(15000);
         c.setReadTimeout(60000);
         c.setRequestProperty("User-Agent", "zhuoshao-app");
-        c.setRequestProperty("Accept", "application/vnd.github+json");
+        c.setRequestProperty("Accept", "*/*");
         c.setInstanceFollowRedirects(true);
         return c;
     }
 
     private String httpGet(String url) throws Exception {
-        HttpURLConnection c = open(url);
+        return httpGet(url, 10000, 20000);
+    }
+
+    private String httpGet(String url, int connectMs, int readMs) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(connectMs);
+        c.setReadTimeout(readMs);
+        c.setRequestProperty("User-Agent", "zhuoshao-app");
+        c.setRequestProperty("Accept", "application/json");
+        c.setInstanceFollowRedirects(true);
+        int code = c.getResponseCode();
+        if (code != 200) throw new Exception("HTTP " + code);
         BufferedReader br = new BufferedReader(
                 new InputStreamReader(c.getInputStream(), "UTF-8"));
         StringBuilder sb = new StringBuilder();
@@ -276,6 +403,18 @@ public class UpdateManager {
         while ((line = br.readLine()) != null) sb.append(line);
         br.close();
         return sb.toString();
+    }
+
+    private static String clean(String s) {
+        return s == null ? "" : s.trim();
+    }
+
+    /** 接受 "sha256:abcd..." 或裸 64 位十六进制，统一成小写裸串；其它返回空 */
+    private static String normSha(String s) {
+        if (s == null) return "";
+        s = s.trim().toLowerCase();
+        if (s.startsWith("sha256:")) s = s.substring(7).trim();
+        return s.matches("[0-9a-f]{64}") ? s : "";
     }
 
     static int compareVersion(String a, String b) {

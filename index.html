@@ -3529,6 +3529,7 @@ const NATIVE = {
   cloudMe(t){ return this._cloud('me', [t]); },
   cloudPull(t){ return this._cloud('pull', [t]); },
   cloudPush(t, j){ return this._cloud('push', [t, j]); },
+  cloudDelete(t, p){ return this._cloud('deleteAccount', [t, p]); },
   /* 权限：第一次打开就一次问完，之后在「我的」里能复查 */
   perm: {
     has(){ return !!window.Zhuo; },
@@ -4346,13 +4347,14 @@ if(tab === 'set'){
     if(!cloudLogged){
       h += '<div class="set-row"><span class="st"><b>不登录也完全能用</b><span>不想注册就不注册，所有数据只存在这台手机上；乐意注册登录的，换手机也能把收藏、采购清单、自建菜谱和设置同步过去</span></span></div>'
         + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn sm" data-act="cloud-login">登录</button><button class="btn ghost sm" data-act="cloud-register">注册账号</button></div>'
-        + '<p class="set-note">账号只用于云同步，不需要手机号；密码在服务器上加密保存，随时可以退出登录。'+(NATIVE.cloudHas()?'':'<br><b>网页版暂不支持账号同步，请在 App 里使用。</b>')+'</p>';
+        + '<p class="set-note">账号只用于云同步，不需要手机号；密码在服务器上只保存加盐哈希，随时可以退出登录或注销账号。'+(NATIVE.cloudHas()?'':'<br><b>网页版暂不支持账号同步，请在 App 里使用。</b>')+'</p>';
     } else {
       const last = settings.cloudLast ? new Date(settings.cloudLast * 1000).toLocaleString() : '还没同步过';
       h += '<div class="set-row"><span class="st"><b>已登录：'+esc(settings.cloudUser)+'</b><span>'+(settings.cloudEmail?esc(settings.cloudEmail)+' · ':'')+'上次同步：'+last+'</span></span></div>'
         + '<div class="btnrow" style="margin:2px 0 9px"><button class="btn sm" data-act="cloud-push">上传本机到云端</button><button class="btn ghost sm" data-act="cloud-pull">从云端恢复</button></div>'
         + '<button class="set-btn" data-act="cloud-logout">退出登录</button>'
-        + '<p class="set-note">「上传」会把本机的收藏、采购清单、自建菜谱、设置和做菜进度覆盖保存到云端；「恢复」会用云端数据覆盖本机（会先确认）。不登录时完全不会联网。</p>';
+        + '<button class="set-btn danger" data-act="cloud-delete">注销账号并删除云端数据</button>'
+        + '<p class="set-note">「上传」会把本机的收藏、采购清单、自建菜谱、设置和做菜进度覆盖保存到云端；「恢复」会用云端数据覆盖本机（会先确认）。两边都是整份覆盖、以最后一次上传为准，不合并多端改动。不登录时完全不会联网。</p>';
     }
     h += '</div>';
 
@@ -4367,12 +4369,12 @@ if(tab === 'set'){
       + '</div>';
 
     h += '<div class="set-sec"><h3>关于掌勺</h3>'
-      + '<div class="set-row"><span class="st"><b>掌勺 2.1.0</b><span>'+(BUILTIN_CN.length+custom.length)+' 道菜 · '+BUILTIN_CN.reduce((a,r)=>a+r.steps.length,0)+' 步逐步图解 · 默认离线 · 联网功能均为可选</span></span></div>'
-      + '<button class="set-row" data-act="check-update"><span class="st"><b>检查更新</b><span>平时不联网，点了才连服务器看有没有新版</span></span><span class="go">'+ico('chevron',14)+'</span></button>'
+      + '<div class="set-row"><span class="st"><b>掌勺 2.1.1</b><span>'+(BUILTIN_CN.length+custom.length)+' 道菜 · '+BUILTIN_CN.reduce((a,r)=>a+r.steps.length,0)+' 步逐步图解 · 默认离线 · 联网功能均为可选</span></span></div>'
+      + '<button class="set-row" data-act="check-update"><span class="st"><b>检查更新</b><span>平时不联网，点了才查官方版本接口（连不上再查 GitHub）看有没有新版</span></span><span class="go">'+ico('chevron',14)+'</span></button>'
       + '<div class="set-row"><span class="st"><b>默认完全离线，数据只存在这台手机上</b><span>菜谱、图片、离线语音全装在 App 里，飞行模式也能看、能听、能计时；只有你主动选择在线语音、登录账号或点检查更新时才会联网</span></span></div>'
       + '<div class="set-row" style="display:block"><span class="st"><b>开源与商用授权</b><span>源码公开，欢迎学习、修改和非商业分享；任何商业用途（上架、售卖、内购、广告、随商品分发等）须先取得作者书面授权，详见 LICENSE 与 README。</span></span>'
-      + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao">项目主页</button><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao/blob/main/LICENSE">许可协议</button></div></div>'
-      + '<div class="set-row"><span class="st"><b>更新日志</b><span>2.1.0：语音可选「离线内置 / 在线联网」随时切换，在线连不上自动回退离线；新增可选账号注册登录与云同步（不登录完全不受影响）；新增「检查更新」。2.0.2：231 步图解全部补齐；新增简中 / 繁体 / English 切换与深色模式，设置页改版。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>'
+      + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao">项目主页</button><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao/blob/main/LICENSE">许可协议</button><button class="btn ghost sm" data-act="ext" data-url="https://hls.gt.tc/zhuoshao/privacy.html">隐私政策</button></div></div>'
+      + '<div class="set-row"><span class="st"><b>更新日志</b><span>2.1.1：新增「注销账号并删除云端数据」与隐私政策；登录令牌改为哈希存库（旧登录会失效，重新登录即可）；检查更新改为先查官方版本接口、GitHub 兜底；在线语音中途失败不再播半句；语音缓存 7 天自动清理；同步接口更严格校验。2.1.0：语音可选「离线内置 / 在线联网」随时切换，在线连不上自动回退离线；新增可选账号注册登录与云同步（不登录完全不受影响）；新增「检查更新」。2.0.2：231 步图解全部补齐；新增简中 / 繁体 / English 切换与深色模式，设置页改版。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>'
       + '</div>';
   }
 
@@ -4470,6 +4472,7 @@ function askConfirm(msg, okText, onOk){
   const d = $('#dlg');
   if(!d){ onOk(); return; }
   $('#dlgmsg').textContent = msg;
+  $('#dlgmsg').style.whiteSpace = 'pre-line';
   const ok = $('#dlgok'), no = $('#dlgno');
   ok.textContent = okText || '确定';
   function close(){ d.classList.remove('on'); ok.onclick = null; no.onclick = null; d.onclick = null; }
@@ -4516,7 +4519,7 @@ function cloudDlg(mode){
     + (login
       ? '<label class="cfl">账号<input id="cf-acc" maxlength="60" autocomplete="username" placeholder="用户名或邮箱" /></label>'
       : '<label class="cfl">用户名<input id="cf-user" maxlength="20" autocomplete="username" placeholder="2–20 位，中文 / 字母 / 数字" /></label>')
-    + '<label class="cfl">密码<input id="cf-pass" type="password" maxlength="64" autocomplete="' + (login ? 'current-password' : 'new-password') + '" placeholder="6–64 位" /></label>'
+    + '<label class="cfl">密码<input id="cf-pass" type="password" maxlength="128" autocomplete="' + (login ? 'current-password' : 'new-password') + '" placeholder="6–64 位" /></label>'
     + (login ? '' : '<label class="cfl">邮箱（可选）<input id="cf-email" maxlength="120" inputmode="email" placeholder="用来找回账号" /></label>')
     + '<p id="cf-msg" style="min-height:1.2em;font-size:.86rem;color:var(--red);margin:4px 0 8px"></p>'
     + '<div class="dlg-btns"><button id="cf-cancel" type="button">取消</button><button id="cf-ok" class="primary" type="button">' + (login ? '登录' : '注册并登录') + '</button></div></div>';
@@ -4538,9 +4541,60 @@ function cloudDlg(mode){
       const user = document.getElementById('cf-user').value.trim();
       const email = document.getElementById('cf-email').value.trim();
       if(!user){ btn.disabled = false; msg.style.color = 'var(--red)'; msg.textContent = '请填写用户名'; return; }
+      const pwLen = Array.from(pw).length;
+      if(pwLen < 6 || pwLen > 64){ btn.disabled = false; msg.style.color = 'var(--red)'; msg.textContent = '密码长度需为 6–64 位（按字符计）'; return; }
       btn.textContent = '注册中…';
       setTimeout(function(){ cloudAfterAuth(NATIVE.cloudRegister(user, pw, email), msg, btn, '注册并登录'); }, 50);
     }
+  };
+  I18N.apply(d);
+  setTimeout(function(){ const f = d.querySelector('input'); if(f) f.focus(); }, 150);
+}
+/* 2.1.1：注销账号并删除云端数据（第一步确认后进入这里，输入密码二次确认） */
+function cloudDeleteDlg(){
+  let d = document.getElementById('clouddlg');
+  if(!d){
+    d = document.createElement('div');
+    d.id = 'clouddlg'; d.className = 'dlg'; d.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(d);
+    d.addEventListener('click', function(e){ if(e.target === d) closeCloudDlg(); });
+  }
+  d.innerHTML = '<div class="dlg-box"><p style="font-weight:600;font-size:1.05rem">确认注销账号</p>'
+    + '<p style="font-size:.9rem;color:var(--ink2);margin:4px 0 8px">云端将永久删除账号「<b>' + esc(settings.cloudUser || '') + '</b>」及全部同步数据（登录令牌、收藏、采购清单、自建菜谱、设置、做菜进度），无法恢复。本机数据会保留在这台手机上。请输入密码确认：</p>'
+    + '<label class="cfl">密码<input id="cf-pass" type="password" maxlength="128" autocomplete="current-password" placeholder="输入登录密码" /></label>'
+    + '<p id="cf-msg" style="min-height:1.2em;font-size:.86rem;color:var(--red);margin:4px 0 8px"></p>'
+    + '<div class="dlg-btns"><button id="cf-cancel" type="button">取消</button><button id="cf-ok" class="danger" type="button">永久删除</button></div></div>';
+  d.classList.add('on');
+  const msg = document.getElementById('cf-msg');
+  document.getElementById('cf-cancel').onclick = closeCloudDlg;
+  document.getElementById('cf-ok').onclick = function(){
+    const btn = this;
+    const pw = document.getElementById('cf-pass').value;
+    if(!pw){ msg.textContent = '请输入密码确认注销'; return; }
+    if(!NATIVE.cloudHas()){ msg.textContent = '当前环境不支持账号功能，请在 App 里使用'; return; }
+    btn.disabled = true; msg.style.color = 'var(--ink3)'; msg.textContent = '正在注销…'; btn.textContent = '注销中…';
+    setTimeout(function(){
+      const res = NATIVE.cloudDelete(settings.cloudToken, pw);
+      if(res && res.ok){
+        settings.cloudToken = ''; settings.cloudUser = ''; settings.cloudEmail = ''; settings.cloudExp = 0; settings.cloudLast = 0;
+        LS.set('settings', settings);
+        closeCloudDlg();
+        render(true);
+        toast('账号已注销，云端数据已删除');
+        return;
+      }
+      if(res && /过期|重新登录/.test(res.error || '')){
+        settings.cloudToken = ''; settings.cloudUser = ''; settings.cloudEmail = ''; settings.cloudExp = 0;
+        LS.set('settings', settings);
+        closeCloudDlg();
+        render(true);
+        toast('登录已过期，请重新登录后再试', 3600);
+        return;
+      }
+      btn.disabled = false; btn.textContent = '永久删除';
+      msg.style.color = 'var(--red)';
+      msg.textContent = (res && res.error) || '注销失败，请稍后再试';
+    }, 50);
   };
   I18N.apply(d);
   setTimeout(function(){ const f = d.querySelector('input'); if(f) f.focus(); }, 150);
@@ -4896,6 +4950,15 @@ document.addEventListener('click', function(e){
       LS.set('settings', settings);
       render(true);
       toast('已退出登录');
+    });
+    return;
+  }
+  /* 2.1.1：注销账号并删除云端数据——两次确认（确认说明 → 输入密码），成功后清本机登录态，本机菜谱等数据保留 */
+  if(act === 'cloud-delete'){
+    if(!settings.cloudToken){ toast('请先登录'); return; }
+    if(!NATIVE.cloudHas()){ toast('网页版暂不支持账号功能，请在 App 里使用'); return; }
+    askConfirm('注销账号并删除云端数据？\n\n云端会永久删除：账号（用户名、邮箱、登录凭证）和全部同步数据（收藏、采购清单、自建菜谱、设置、做菜进度），删除后无法恢复。\n\n本机的收藏、清单和自建菜谱会保留在这台手机上，只是不再登录、不再同步。建议先导出本机备份。', '继续注销', function(){
+      cloudDeleteDlg();
     });
     return;
   }
