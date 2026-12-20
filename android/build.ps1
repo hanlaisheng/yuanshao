@@ -35,8 +35,10 @@ $javaFiles = Get-ChildItem -Recurse -Filter *.java -Path .\java | ForEach-Object
 if($LASTEXITCODE -ne 0){ throw "javac 失败" }
 
 Write-Host "[5/7] 转 dex"
-$classFiles = Get-ChildItem -Recurse -Filter *.class -Path build\classes | ForEach-Object { $_.FullName }
-& "$bt\d8.bat" --lib $platform --min-api 21 --output build\dex @classFiles
+# 2.2.0：类文件增多后逐一路径传给 d8 会超过 Windows 命令行长度上限，先打成 classes.jar 再转 dex
+& "$JavaHome\bin\jar.exe" cf build\classes.jar -C build\classes .
+if($LASTEXITCODE -ne 0){ throw "jar 打包 classes 失败" }
+& "$bt\d8.bat" --lib $platform --min-api 21 --output build\dex build\classes.jar
 if($LASTEXITCODE -ne 0){ throw "d8 失败" }
 
 Write-Host "[6/7] 写入 assets 与 classes.dex（路径统一用 /）"

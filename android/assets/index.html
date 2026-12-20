@@ -245,7 +245,7 @@ a{color:inherit;text-decoration:none}
 .page-h p{font-size:.84rem;color:var(--ink3);margin-top:3px}
 
 .seg{display:flex;gap:6px;background:#F0E7DA;border-radius:12px;padding:4px;margin:14px 18px 0}
-.seg button{flex:1;border-radius:9px;padding:8px;font-size:.86rem;color:var(--ink2)}
+.seg button{flex:1;border-radius:9px;padding:8px;font-size:.86rem;color:var(--ink2);min-height:48px}
 .seg button.on{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(74,50,30,.1);font-weight:600}
 
 /* ---------- 图谱 ---------- */
@@ -564,6 +564,56 @@ html[data-theme="dark"] .cfl input{background:#221A14;color:var(--ink)}
 .set-btn.danger{color:#B8402A;border-color:rgba(184,64,42,.3)}
 .set-btn:last-child{margin-bottom:4px}
 .pill2{flex:none;font-size:.7rem;padding:3px 8px;border-radius:99px;background:var(--red-soft);color:var(--red)}
+
+/* ---------- 2.2.0 设置页重构：顶部状态卡 / 折叠分组 / 搜索 / 更新红点 / 触控区 ---------- */
+.set-hero{margin:14px 18px 0;background:var(--card);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);border:1px solid rgba(42,31,25,.04);display:flex;flex-direction:column;gap:9px}
+.set-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.set-hero-id{display:flex;align-items:center;gap:10px;min-width:0}
+.set-hero-av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--red-soft);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+.set-hero-name{font-size:.95rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-hero-sub{font-size:.72rem;color:var(--ink3);margin-top:2px;line-height:1.45}
+.set-hero-meta{display:flex;flex-wrap:wrap;gap:6px}
+.set-chip{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;padding:5px 9px;border-radius:99px;background:#F3EADF;color:var(--ink2);border:none;line-height:1.2}
+.set-chip.ok{background:var(--green-soft);color:#2F7A48}
+.set-chip.warn{background:var(--red-soft);color:var(--red);font-weight:600}
+.set-chip.tap{cursor:pointer;min-height:32px}
+.ubadge{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--red);color:#fff;white-space:nowrap;line-height:1.2}
+.ub-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:4px;vertical-align:top}
+.upd-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 18px 0;padding:12px 14px;min-height:52px;border-radius:var(--r);background:var(--red-soft);border:1px solid rgba(185,74,44,.25);width:calc(100% - 36px);text-align:left;color:var(--ink)}
+.upd-banner b{display:block;font-size:.9rem;color:var(--red)}
+.upd-banner .upd-sub{display:block;font-size:.72rem;color:var(--ink2);margin-top:2px}
+.set-search{position:relative;margin:14px 18px 0}
+.set-search input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 44px 0 38px;font-size:.9rem;color:var(--ink);outline:none;-webkit-appearance:none}
+.set-search input::-webkit-search-cancel-button{display:none}
+.set-search .sic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink3);pointer-events:none;display:flex}
+#setQClear{position:absolute;right:0;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;color:var(--ink3);font-size:1.2rem;line-height:1}
+.set-empty{margin:14px 18px 0;padding:22px 14px;text-align:center;color:var(--ink3);font-size:.85rem;background:var(--card);border-radius:var(--r);border:1px dashed var(--line)}
+.set-sec.set-grp{padding:0;overflow:hidden}
+.set-gh{margin:0;font-size:1rem}
+.set-ghb{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 16px;text-align:left}
+.set-ghb .set-gt{flex:none;font-size:.8rem;color:var(--gold);letter-spacing:.1em;font-weight:600}
+.set-ghb .set-gs{flex:1;min-width:0;font-size:.72rem;color:var(--ink3);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-ghb .chev{flex:none;color:var(--ink3);display:flex;transition:transform .18s}
+.set-grp.open .set-ghb .chev{transform:rotate(180deg)}
+.set-gb{padding:0 16px 8px;border-top:1px solid var(--line)}
+.set-item{border-bottom:1px dashed var(--line)}
+.set-item:last-child{border-bottom:none}
+.set-item .set-row{border-bottom:none}
+.set-gb .set-row{min-height:50px}
+.set-gb .set-item .btnrow{margin:2px 0 10px !important}
+.segline button{min-height:48px}
+.set-gb .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.set-btn{min-height:48px}
+.set-ghb:active,.set-row:active{background:rgba(185,74,44,.05)}
+html[data-theme="dark"] .set-hero,html[data-theme="dark"] .set-search input{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .set-chip{background:#33281F;color:var(--ink2)}
+html[data-theme="dark"] .set-chip.ok{background:#20362A;color:#7FD196}
+html[data-theme="dark"] .set-chip.warn{background:var(--red-soft);color:#F0957E}
+html[data-theme="dark"] .upd-banner{background:#3A2119;border-color:rgba(226,106,72,.32)}
+html[data-theme="dark"] .upd-banner b{color:#F0957E}
+html[data-theme="dark"] .set-hero-av{background:#472A20;color:#F0957E}
+html[data-theme="dark"] .set-empty{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .set-gb{border-top-color:var(--line)}
 
 /* ---------- 深色模式 ---------- */
 html[data-theme="dark"]{
@@ -3095,7 +3145,10 @@ let settings = Object.assign({fs:1, contrast:0, auto:0, cookread:1, rate:0.95, m
   /* 2.0.2 新增 */
   lang:'zh-CN', theme:'system', keepon:1, ring:1, vib:1,
   /* 2.1.0 新增：语音模式（offline 内置离线 / online 在线联网）；账号云同步（均为可选，不选不联网） */
-  ttsMode:'offline', cloudToken:'', cloudUser:'', cloudEmail:'', cloudExp:0, cloudLast:0}, LS.get('settings', {}));
+  ttsMode:'offline', cloudToken:'', cloudUser:'', cloudEmail:'', cloudExp:0, cloudLast:0,
+  /* 2.2.0 新增：自动检查更新（默认开，只查版本号可关）、镜像源加速（默认开，可关）、首次升级告知、设置分组展开状态 */
+  autoUpdate:1, mirrorAccel:1, updNotice:0, setOpen:{voice:1}}, LS.get('settings', {}));
+if(!settings.setOpen || typeof settings.setOpen !== 'object') settings.setOpen = {voice:1};
 /* 做菜进度：中途退出也能接着做（只记"做了一半"的菜） */
 let prog = LS.get('prog', {});
 function saveProg(id, i, n){
@@ -3227,6 +3280,26 @@ const I18N = {
       {re:/^第(\d+)步 (.+)$/, en:(m,self)=>'Step '+m[1]+' · '+self.tr(m[2]), tw:(m,self)=>'第 '+m[1]+' 步 '+self.tr(m[2])},
       {re:/^已选 (\d+) 道.*$/, en:'', tw:''},
       {re:/^语言已切换.*$/, en:'', tw:''},
+      /* 2.2.0 更新状态徽标 / 分组摘要 / 设置页顶部状态卡（动态文本） */
+      {re:/^v([\d.]+) · (.+)$/, en:(m,self)=>'v'+m[1]+' · '+self.tr(m[2]), tw:(m,self)=>'v'+m[1]+' · '+self.tr(m[2])},
+      {re:/^(离线内置|在线联网) · 小勺 · (慢|正常|快)$/,
+        en:(m)=>(({离线内置:'Offline',在线联网:'Online'})[m[1]]||m[1])+' · Xiao Shao · '+(({慢:'Slow',正常:'Normal',快:'Fast'})[m[2]]||m[2]),
+        tw:(m,self)=>self.s2t(m[0])},
+      {re:/^常亮(开|关) · 响铃(开|关) · 震动(开|关)$/,
+        en:(m)=>{const b=x=>x==='开'?'on':'off'; return 'Screen '+b(m[1])+' · Ring '+b(m[2])+' · Vibration '+b(m[3]);},
+        tw:(m,self)=>self.s2t(m[0])},
+      {re:/^(简体中文|繁體中文|English) · (跟随系统|浅色|深色) · (标准|大|超大)$/,
+        en:(m)=>{const L={'简体中文':'Chinese (Simplified)','繁體中文':'Chinese (Traditional)','English':'English'}, T={'跟随系统':'Follow system','浅色':'Light','深色':'Dark'}, F={'标准':'Standard','大':'Large','超大':'Extra large'}; return (L[m[1]]||m[1])+' · '+(T[m[2]]||m[2])+' · '+(F[m[3]]||m[3]);},
+        tw:(m,self)=>self.s2t(m[0])},
+      {re:/^已登录 (.+)$/, en:(m)=>'Signed in as '+m[1], tw:(m)=>'已登入 '+m[1]},
+      {re:/^本机占用 (.+)$/, en:(m)=>'On-device storage: '+m[1], tw:(m)=>'本機佔用 '+m[1]},
+      {re:/^云同步：(.+)$/, en:(m)=>'Cloud sync: '+m[1], tw:(m)=>'雲同步：'+m[1]},
+      {re:/^去更新 · v(.+)$/, en:(m)=>'Update · v'+m[1], tw:(m)=>'去更新 · v'+m[1]},
+      {re:/^新版本 v(.+) 可用 · 点按查看$/, en:(m)=>'New version v'+m[1]+' available · tap to view', tw:(m)=>'新版本 v'+m[1]+' 可用 · 點按查看'},
+      {re:/^已忽略 v(.+) · 有新版本再提醒$/, en:(m)=>'Ignored v'+m[1]+' · you’ll be reminded for newer versions', tw:(m)=>'已忽略 v'+m[1]+' · 有新版本再提醒'},
+      {re:/^已是最新 · 上次检查 (.+)$/, en:(m)=>'Up to date · last checked '+m[1], tw:(m)=>'已是最新 · 上次檢查 '+m[1]},
+      {re:/^新版本 v(.+) 可用$/, en:(m)=>'New version v'+m[1]+' available', tw:(m)=>'新版本 v'+m[1]+' 可用'},
+      {re:/^新版本 v(.+)$/, en:(m)=>'New version v'+m[1], tw:(m)=>'新版本 v'+m[1]},
       /* 数字 + 单位（英文模式下把“600 克”这类份量也顺手翻了；食材名仍保留中文） */
       {re:/^(\d+(?:\.\d+)?) (克|毫升|升|个|片|段|块|小块|瓣|粒|根|颗|把|小把|盒|碗|张|条|只|头|朵|汤匙|茶匙|小勺|大勺|勺|滴|斤|两|厘米)$/,
         en:(m)=>m[1]+' '+({'克':'g','毫升':'ml','升':'L','个':'pcs','片':'slices','段':'sticks','块':'pcs','小块':'small pcs','瓣':'cloves','粒':'pcs','根':'stalks','颗':'pcs','把':'bunches','小把':'small bunch','盒':'box','碗':'bowl','张':'sheets','条':'strips','只':'pcs','头':'heads','朵':'florets','汤匙':'tbsp','茶匙':'tsp','小勺':'tsp','大勺':'tbsp','勺':'spoon','滴':'drops','斤':'jin','两':'liang','厘米':'cm'}[m[2]]||m[2]),
@@ -3388,7 +3461,9 @@ function resolvedTheme(){
   try{ return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }catch(e){ return 'light'; }
 }
 function applyTheme(){
-  document.documentElement.setAttribute('data-theme', resolvedTheme());
+  const dark = resolvedTheme() === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  try{ if(typeof NATIVE !== 'undefined' && NATIVE.barTheme) NATIVE.barTheme(dark); }catch(e){}
 }
 /* 本机占用：只统计掌勺自己写在 localStorage 里的数据 */
 function storageUsage(){
@@ -3535,6 +3610,20 @@ const NATIVE = {
   cloudPull(t){ return this._cloud('pull', [t]); },
   cloudPush(t, j){ return this._cloud('push', [t, j]); },
   cloudDelete(t, p){ return this._cloud('deleteAccount', [t, p]); },
+  /* 2.2.0：可选更新检查与下载（仅 App 内可用；原生层负责节流/下载/校验/安装） */
+  updHas(){ try{ return !!(window.AndroidApp && window.AndroidApp.getUpdateState && window.AndroidApp.checkUpdate); }catch(e){ return false; } },
+  updState(){
+    try{
+      if(!this.updHas()) return null;
+      const raw = window.AndroidApp.getUpdateState();
+      const o = JSON.parse(raw || '{}');
+      return (o && typeof o === 'object') ? o : null;
+    }catch(e){ return null; }
+  },
+  updSilent(){ try{ if(this.updHas() && window.AndroidApp.silentCheckUpdate) window.AndroidApp.silentCheckUpdate(); }catch(e){} },
+  updCheck(){ try{ if(this.updHas()) window.AndroidApp.checkUpdate(); }catch(e){} },
+  updPrefs(auto, mirror){ try{ if(this.updHas() && window.AndroidApp.setUpdatePrefs) window.AndroidApp.setUpdatePrefs(!!auto, !!mirror); }catch(e){} },
+  barTheme(dark){ try{ if(window.AndroidApp && window.AndroidApp.setSystemBarTheme) window.AndroidApp.setSystemBarTheme(!!dark); }catch(e){} },
   /* 权限：第一次打开就一次问完，之后在「我的」里能复查 */
   perm: {
     has(){ return !!window.Zhuo; },
@@ -3803,6 +3892,7 @@ function finishWelcome(){
   LS.set('settings', settings);
   state.view = 'home';
   render();
+  setTimeout(maybeShowUpdateNotice, 700);
 }
 function viewWelcome(){
   const nof = NATIVE.perm.notif(), bat = NATIVE.perm.batt();
@@ -3831,7 +3921,7 @@ function viewWelcome(){
     + '<button class="wl-skip" data-act="perm-done">先这样，直接开始用</button>'
     + '</div>';
 
-  h += '<p class="wl-note">掌勺默认完全离线：菜谱、图、语音全在手机里，飞行模式也能用；只有你主动选在线语音、登录账号或点检查更新时才会联网。<br>'
+  h += '<p class="wl-note">掌勺默认完全离线：菜谱、图、语音全在手机里，飞行模式也能用；只有你主动选在线语音或登录账号时才联网。检查更新默认开启（只查版本号，可随时在设置中关闭），关闭后绝不自动联网。<br>'
     + '做菜时手上沾油，不用点屏幕：按手机侧面的音量键、或者整屏左右滑动就能翻步骤，每一步会自动念给你听。</p>';
   h += '</div>';
   return h;
@@ -4231,6 +4321,114 @@ function graphSVG(r){
 }
 
 /* ---------------- 视图：我的 ---------------- */
+/* =========================================================
+   2.2.0 更新状态与设置页工具
+   - 原生层负责联网检查/下载/校验/安装，并把状态 JSON 推给 __updateState；
+   - 前端只根据 state.badge 渲染红点 + 文字徽标（不只靠颜色）；
+   - 设置页 6 组折叠 + 搜索全部在前端完成，不改原生。
+   ========================================================= */
+const APP_VER = '2.2.0';
+const UPDATE = { state: null };
+function updBadgeOn(){ return !!(UPDATE.state && UPDATE.state.badge && UPDATE.state.latest); }
+function updBadgeLabel(){ return updBadgeOn() ? ('新版本 v' + UPDATE.state.latest) : ''; }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function fmtDateYmd(ts){
+  try{
+    const d = new Date(ts);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }catch(e){ return ''; }
+}
+function updSummary(){
+  const s = UPDATE.state;
+  if(s && s.badge && s.latest) return '新版本 v' + s.latest + ' 可用 · 点按查看';
+  if(s && s.hasUpdate && s.ignored && s.latest) return '已忽略 v' + s.latest + ' · 有新版本再提醒';
+  if(s && s.lastSuccess) return '已是最新 · 上次检查 ' + fmtDateYmd(s.lastSuccess);
+  return '点按检查官方版本接口';
+}
+function updPrefsPush(){
+  if(!NATIVE.updHas || !NATIVE.updHas()) return;
+  NATIVE.updPrefs(settings.autoUpdate !== 0, settings.mirrorAccel !== 0);
+}
+function refreshUpdateState(){
+  if(!NATIVE.updHas || !NATIVE.updHas()) return;
+  const s = NATIVE.updState();
+  if(s && typeof s === 'object') UPDATE.state = s;
+}
+function updateBadgeDom(){
+  const lab = updBadgeLabel();
+  const hb = $('#setHeroUpd');
+  if(hb) hb.innerHTML = lab ? '<span class="ubadge">' + esc(lab) + '</span>' : '<span class="set-chip">v' + APP_VER + '</span>';
+  const rb = $('#updRowBadge');
+  if(rb) rb.innerHTML = lab ? '<span class="ubadge">' + esc(lab) + '</span>' : '';
+  const dot = $('#setTabDot');
+  if(dot) dot.classList.toggle('hide', !lab);
+  const gs = $('#sg-update .set-gs');
+  if(gs) gs.textContent = 'v' + APP_VER + ' · ' + updSummary();
+}
+/* 原生层检查完/下载状态变化时回调（参数可以是 JSON 字符串或对象） */
+window.__updateState = function(json){
+  let s = json;
+  if(typeof json === 'string'){ try{ s = JSON.parse(json); }catch(e){ return; } }
+  if(!s || typeof s !== 'object') return;
+  UPDATE.state = s;
+  if(state.view === 'mine'){
+    if(document.activeElement && document.activeElement.id === 'setQ'){
+      updateBadgeDom();
+      applySetFilter();
+    } else {
+      render(true);
+    }
+  }
+};
+function syncSetGroup(g){
+  const grp = (typeof g === 'string') ? document.getElementById('sg-' + g) : g;
+  if(!grp) return;
+  const open = !!(settings.setOpen && settings.setOpen[grp.dataset.g]);
+  grp.classList.toggle('open', open);
+  grp.classList.remove('searching');
+  const btn = $('.set-ghb', grp); if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const body = $('.set-gb', grp); if(body) body.style.display = open ? '' : 'none';
+}
+function applySetFilter(){
+  if(state.view !== 'mine' || state.tab !== 'set') return;
+  const q = String(state.setQ || '').trim().toLowerCase();
+  let total = 0;
+  $$('#app .set-grp').forEach(function(g){
+    let shown = 0;
+    $$('.set-item', g).forEach(function(it){
+      const hay = ((it.textContent || '') + ' ' + (it.getAttribute('data-kw') || '')).toLowerCase();
+      const hit = !q || hay.indexOf(q) >= 0;
+      it.classList.toggle('hide', !hit);
+      if(hit) shown++;
+    });
+    g.classList.toggle('hide', !!q && shown === 0);
+    if(shown > 0) total++;
+    if(q){
+      g.classList.add('open');
+      g.classList.add('searching');
+      const btn = $('.set-ghb', g); if(btn) btn.setAttribute('aria-expanded', 'true');
+      const body = $('.set-gb', g); if(body) body.style.display = '';
+    } else {
+      syncSetGroup(g);
+    }
+  });
+  const emp = $('#setEmpty'); if(emp) emp.classList.toggle('hide', !q || total > 0);
+  const clr = $('#setQClear'); if(clr) clr.classList.toggle('hide', !String(state.setQ || '').length);
+}
+/* 2.2.0 首次升级告知：只说明自动检查与镜像加速的联网范围，可一键去设置关闭；只弹一次 */
+function maybeShowUpdateNotice(){
+  if(!NATIVE.has() || settings.updNotice || state.view === 'welcome') return;
+  settings.updNotice = 1; LS.set('settings', settings);
+  askConfirm('掌勺默认仍然完全离线。\n\n更新检查：从 2.2.0 起，启动或打开设置时会静默查询一次版本号（每 24 小时最多一次、不带账号或设备标识），用来提示新版本红点；可在「设置 → 更新与关于」随时关闭，关闭后绝不自动联网。\n\n镜像加速：开启「使用镜像源加速」时，下载安装包会经过第三方公共镜像代理，对方能看到你的 IP 和下载行为；关闭后只走官方 / GitHub 直连。无论哪个源，安装包都必须通过 SHA-256 校验才会安装。', '去设置', function(){
+    state.view = 'mine'; state.tab = 'set'; settings.tab = 'set';
+    settings.setOpen = Object.assign({}, settings.setOpen || {}, {update: 1});
+    LS.set('settings', settings);
+    refreshUpdateState();
+    render();
+    setTimeout(function(){ const el = $('#sg-update'); if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 120);
+  }, '知道了');
+}
+
 function viewMine(){
   const tab = state.tab;
   const favList = favs.map(byId).filter(Boolean);
@@ -4243,11 +4441,17 @@ function viewMine(){
     + '<div><b>'+favs.length+'</b><span>收藏</span></div>'
     + '<div><b>'+shop.filter(x=>!x.done).length+'</b><span>待采购</span></div>'
     + '</div></div>';
+  /* 2.2.0：有新版本时在「我的」顶部出横幅（文字 + 红点徽标，不只靠颜色） */
+  if(tab !== 'set' && updBadgeOn()){
+    h += '<button class="upd-banner" data-act="go-update">'
+      + '<span><b>新版本 v' + esc(UPDATE.state.latest) + ' 可用</b><span class="upd-sub">点这里查看并更新；也可以稍后在设置里忽略这个版本</span></span>'
+      + '<span class="ubadge">去更新</span></button>';
+  }
   h += '<div class="seg">'
     + '<button class="'+(tab==='fav'?'on':'')+'" data-act="tab" data-t="fav">收藏</button>'
     + '<button class="'+(tab==='shop'?'on':'')+'" data-act="tab" data-t="shop">采购清单</button>'
     + '<button class="'+(tab==='in'?'on':'')+'" data-act="tab" data-t="in">导入菜谱</button>'
-    + '<button class="'+(tab==='set'?'on':'')+'" data-act="tab" data-t="set">设置</button>'
+    + '<button class="'+(tab==='set'?'on':'')+'" data-act="tab" data-t="set">设置'+(updBadgeOn()?'<span class="ub-dot" id="setTabDot" aria-label="有新版本"></span>':'')+'</button>'
     + '</div>';
 
   if(tab === 'fav'){
@@ -4302,26 +4506,47 @@ function viewMine(){
 if(tab === 'set'){
     const curLang = settings.lang || 'zh-CN';
     const curTheme = settings.theme || 'system';
-    const onOff = v => '<span class="sw'+(v?' on':'')+'"></span>';
-    h += '<div class="set-sec"><h3>语言与显示</h3>'
-      + '<div class="set-row" style="display:block"><span class="st"><b>界面语言</b><span>繁體中文完整可用；English 已翻译界面、菜名和简介，食材与步骤正文暂保留中文</span></span>'
-      + '<div class="segline">'
-      + [['zh-CN','简体中文'],['zh-TW','繁體中文'],['en','English']].map(x=>'<button class="'+(curLang===x[0]?'on':'')+'" data-act="lang" data-v="'+x[0]+'">'+x[1]+'</button>').join('')
-      + '</div></div>'
-      + '<div class="set-row" style="display:block"><span class="st"><b>外观主题</b><span>深色模式夜里看不刺眼；跟随系统会随手机的深浅色自动切换</span></span>'
-      + '<div class="segline">'
-      + [['system','跟随系统'],['light','浅色'],['dark','深色']].map(x=>'<button class="'+(curTheme===x[0]?'on':'')+'" data-act="theme" data-v="'+x[0]+'">'+x[1]+'</button>').join('')
-      + '</div></div>'
-      + '<div class="set-row" style="display:block"><span class="st"><b>字体大小</b><span>给爸妈用就调到超大</span></span>'
-      + '<div class="segline">'
-      + [1,2,3].map(v=>'<button class="'+(settings.fs===v?'on':'')+'" data-act="fs" data-v="'+v+'">'+(v===1?'标准':v===2?'大':'超大')+'</button>').join('')
-      + '</div></div>'
-      + '<button class="set-row" data-act="toggle" data-k="contrast"><span class="st"><b>高对比度</b><span>光线暗或眼花时字更黑、底更亮</span></span>'+onOff(settings.contrast)+'</button>'
-      + '</div>';
-
     const onlineMode = settings.ttsMode === 'online';
-    h += '<div class="set-sec"><h3>语音朗读</h3>'
-      + '<div class="set-row" style="display:block"><span class="st"><b>朗读方式</b><span>乐意用离线就离线，乐意用联网就联网，随时可切</span></span>'
+    const cloudLogged = !!(settings.cloudToken && settings.cloudUser && !(settings.cloudExp && settings.cloudExp * 1000 < Date.now()));
+    const onOff = v => '<span class="sw'+(v?' on':'')+'"></span>';
+    const rateLabel = Math.abs(settings.rate - 0.8) < 0.01 ? '慢' : Math.abs(settings.rate - 1.15) < 0.01 ? '快' : '正常';
+    const langLabel = curLang === 'en' ? 'English' : curLang === 'zh-TW' ? '繁體中文' : '简体中文';
+    const themeLabel = curTheme === 'dark' ? '深色' : curTheme === 'light' ? '浅色' : '跟随系统';
+    const fsLabel = settings.fs === 2 ? '大' : settings.fs === 3 ? '超大' : '标准';
+    const openMap = settings.setOpen || {voice:1};
+    const qNow = String(state.setQ || '').trim();
+    const isOpen = g => qNow ? true : !!openMap[g];
+    const kwAttr = s => s ? ' data-kw="'+esc(s)+'"' : '';
+    const it = (inner, kw) => '<div class="set-item"'+kwAttr(kw)+'>'+inner+'</div>';
+    const grp = (g, title, summary, inner) =>
+      '<div class="set-sec set-grp'+(isOpen(g)?' open':'')+'" id="sg-'+g+'" data-g="'+g+'">'
+      + '<h3 class="set-gh"><button class="set-ghb" type="button" data-act="set-grp" data-g="'+g+'" aria-expanded="'+(isOpen(g)?'true':'false')+'"><span class="set-gt">'+title+'</span><span class="set-gs">'+esc(summary)+'</span><span class="chev">'+ico('chevron',14)+'</span></button></h3>'
+      + '<div class="set-gb"'+(isOpen(g)?'':' style="display:none"')+'>'+inner+'</div></div>';
+
+    /* ---------- 顶部状态卡：账号 / 云同步 / 版本与更新 ---------- */
+    h += '<div class="set-hero">'
+      + '<div class="set-hero-top"><div class="set-hero-id">'
+      + '<div class="set-hero-av">'+(cloudLogged ? esc(String(settings.cloudUser||'我').slice(0,1)) : '客')+'</div>'
+      + '<div style="min-width:0"><div class="set-hero-name">'+(cloudLogged ? '已登录：'+esc(settings.cloudUser) : '未登录 · 访客模式')+'</div>'
+      + '<div class="set-hero-sub">'+(cloudLogged ? '云同步：'+(settings.cloudLast ? new Date(settings.cloudLast*1000).toLocaleString() : '还没同步过') : '数据只存在这台手机里，不登录也完全能用')+'</div>'
+      + '</div></div>'
+      + '<div id="setHeroUpd">'+(updBadgeOn() ? '<span class="ubadge">'+esc(updBadgeLabel())+'</span>' : '<span class="set-chip">v'+APP_VER+'</span>')+'</div>'
+      + '</div>'
+      + '<div class="set-hero-meta">'
+      + '<span class="set-chip">掌勺 '+APP_VER+'</span>'
+      + '<span class="set-chip'+(onlineMode?'':' ok')+'">'+(onlineMode ? '在线语音（需联网）' : '离线语音（不联网）')+'</span>'
+      + '<span class="set-chip'+(cloudLogged?' ok':'')+'">'+(cloudLogged ? '云同步已登录' : '云同步未登录')+'</span>'
+      + '</div></div>';
+
+    /* ---------- 设置搜索 ---------- */
+    h += '<div class="set-search"><span class="sic">'+ico('search',16)+'</span>'
+      + '<input id="setQ" type="search" value="'+esc(state.setQ||'')+'" placeholder="搜索设置，比如：语音、主题、账号、更新" autocomplete="off" aria-label="搜索设置" />'
+      + '<button id="setQClear" type="button" class="'+(String(state.setQ||'').length?'':'hide')+'" data-act="set-search-clear" aria-label="清空搜索">×</button></div>';
+    h += '<div id="setEmpty" class="set-empty hide">没有找到相关设置</div>';
+
+    /* ---------- 1. 朗读与语音 ---------- */
+    let voiceHtml = '';
+    voiceHtml += it('<div class="set-row" style="display:block"><span class="st"><b>朗读方式</b><span>乐意用离线就离线，乐意用联网就联网，随时可切</span></span>'
       + '<div class="segline">'
       + '<button class="'+(onlineMode?'':'on')+'" data-act="ttsmode" data-v="offline">离线内置</button>'
       + '<button class="'+(onlineMode?'on':'')+'" data-act="ttsmode" data-v="online">在线联网</button>'
@@ -4330,57 +4555,79 @@ if(tab === 'set'){
         ? '<div class="ttsline"><span class="tdot ttsdot ok"></span><b>在线语音</b><span>自然中文女声 · 经掌勺服务器获取</span></div>'
           + '<p class="set-note">在线语音由掌勺服务器提供，声音更自然清晰，需要联网；第一次听某一步要下载约 1 秒，之后有缓存几乎秒出。没网或连不上会自动切回离线语音。'+(NATIVE.cloudHas()?'':'<br><b>当前是网页版：在线语音在 App 里最稳，浏览器里可能受跨站限制。</b>')+'</p>'
         : '<div class="ttsline"><span class="tdot ttsdot'+(NATIVE.ttsReady()?' ok':'')+'"></span><b id="ttsstate">'+(NATIVE.ttsReady()?'已就绪':'加载中')+'</b><span>小勺 · 中文女声（Matcha）</span></div>'
-          + '<p class="set-note">内置离线引擎：模型 130MB 装在 App 里，不联网、不用装手机语音包。整句边合成边播，只在标点处换气，不会半句被切掉。目前只支持中文（简体、繁体都能读）。</p>')
-      + '<div class="set-row" style="display:block"><span class="st"><b>语速</b><span>慢一点听得清，快一点省时间</span></span>'
+          + '<p class="set-note">内置离线引擎：模型 130MB 装在 App 里，不联网、不用装手机语音包。整句边合成边播，只在标点处换气，不会半句被切掉。目前只支持中文（简体、繁体都能读）。</p>'), 'tts 朗读 语音 声音 voice');
+    voiceHtml += it('<div class="set-row" style="display:block"><span class="st"><b>语速</b><span>慢一点听得清，快一点省时间</span></span>'
       + '<div class="segline">'
       + [[0.8,'慢'],[0.95,'正常'],[1.15,'快']].map(x=>'<button class="'+(Math.abs(settings.rate-x[0])<0.01?'on':'')+'" data-act="rate" data-v="'+x[0]+'">'+x[1]+'</button>').join('')
-      + '</div></div>'
-      + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="try-voice">试听这句</button><button class="btn ghost sm" data-act="stop-speak">停止</button></div>'
-      + '<button class="set-row" data-act="toggle" data-k="auto"><span class="st"><b>进菜谱自动念</b><span>打开菜谱就念第一步（默认关，省得吵）</span></span>'+onOff(settings.auto)+'</button>'
-      + '<button class="set-row" data-act="toggle" data-k="cookread"><span class="st"><b>做菜时念每一步</b><span>翻到哪一步就念哪一步，手上沾油不用碰屏幕</span></span>'+onOff(settings.cookread!==0)+'</button>'
-      + '</div>';
+      + '</div></div>', 'rate speed 语速 快慢');
+    voiceHtml += it('<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="try-voice">试听这句</button><button class="btn ghost sm" data-act="stop-speak">停止</button></div>', '试听 停止 try stop');
+    voiceHtml += it('<button class="set-row" data-act="toggle" data-k="auto"><span class="st"><b>进菜谱自动念</b><span>打开菜谱就念第一步（默认关，省得吵）</span></span>'+onOff(settings.auto)+'</button>', '自动朗读 auto');
+    voiceHtml += it('<button class="set-row" data-act="toggle" data-k="cookread"><span class="st"><b>做菜时念每一步</b><span>翻到哪一步就念哪一步，手上沾油不用碰屏幕</span></span>'+onOff(settings.cookread!==0)+'</button>', '做菜 朗读 cookread');
+    h += grp('voice', '朗读与语音', (onlineMode?'在线联网':'离线内置') + ' · 小勺 · ' + rateLabel, voiceHtml);
 
-    h += '<div class="set-sec"><h3>做菜与提醒</h3>'
-      + '<button class="set-row" data-act="toggle" data-k="keepon"><span class="st"><b>做菜时屏幕常亮</b><span>做菜模式下不自动熄屏，边看边做</span></span>'+onOff(settings.keepon!==0)+'</button>'
-      + '<button class="set-row" data-act="toggle" data-k="ring"><span class="st"><b>计时结束响铃</b><span>到点响三声铃；关掉后只弹提示</span></span>'+onOff(settings.ring!==0)+'</button>'
-      + '<button class="set-row" data-act="toggle" data-k="vib"><span class="st"><b>计时结束震动</b><span>手机放在围裙兜里也能感觉到</span></span>'+onOff(settings.vib!==0)+'</button>'
-      + '<button class="set-row" data-act="welcome"><span class="st"><b>权限设置</b><span>通知、后台计时、电池优化，一项项检查</span></span><span class="go">'+ico('chevron',14)+'</span></button>'
-      + '</div>';
+    /* ---------- 2. 做菜偏好 ---------- */
+    let cookHtml = '';
+    cookHtml += it('<button class="set-row" data-act="toggle" data-k="keepon"><span class="st"><b>做菜时屏幕常亮</b><span>做菜模式下不自动熄屏，边看边做</span></span>'+onOff(settings.keepon!==0)+'</button>', '常亮 屏幕 keepon');
+    cookHtml += it('<button class="set-row" data-act="toggle" data-k="ring"><span class="st"><b>计时结束响铃</b><span>到点响三声铃；关掉后只弹提示</span></span>'+onOff(settings.ring!==0)+'</button>', '响铃 计时 ring');
+    cookHtml += it('<button class="set-row" data-act="toggle" data-k="vib"><span class="st"><b>计时结束震动</b><span>手机放在围裙兜里也能感觉到</span></span>'+onOff(settings.vib!==0)+'</button>', '震动 计时 vib');
+    cookHtml += it('<button class="set-row" data-act="welcome"><span class="st"><b>权限设置</b><span>通知、后台计时、电池优化，一项项检查</span></span><span class="go">'+ico('chevron',14)+'</span></button>', '权限 通知 电池 permission');
+    h += grp('cook', '做菜偏好', '常亮'+(settings.keepon!==0?'开':'关') + ' · 响铃'+(settings.ring!==0?'开':'关') + ' · 震动'+(settings.vib!==0?'开':'关'), cookHtml);
 
-    const cloudLogged = !!(settings.cloudToken && settings.cloudUser && !(settings.cloudExp && settings.cloudExp * 1000 < Date.now()));
-    h += '<div class="set-sec"><h3>账号与云同步（可选）</h3>';
+    /* ---------- 3. 显示与语言 ---------- */
+    let dispHtml = '';
+    dispHtml += it('<div class="set-row" style="display:block"><span class="st"><b>界面语言</b><span>繁體中文完整可用；English 已翻译界面、菜名和简介，食材与步骤正文暂保留中文</span></span>'
+      + '<div class="segline">'
+      + [['zh-CN','简体中文'],['zh-TW','繁體中文'],['en','English']].map(x=>'<button class="'+(curLang===x[0]?'on':'')+'" data-act="lang" data-v="'+x[0]+'">'+x[1]+'</button>').join('')
+      + '</div></div>', '语言 多语言 简体 繁体 english language');
+    dispHtml += it('<div class="set-row" style="display:block"><span class="st"><b>外观主题</b><span>深色模式夜里看不刺眼；跟随系统会随手机的深浅色自动切换</span></span>'
+      + '<div class="segline">'
+      + [['system','跟随系统'],['light','浅色'],['dark','深色']].map(x=>'<button class="'+(curTheme===x[0]?'on':'')+'" data-act="theme" data-v="'+x[0]+'">'+x[1]+'</button>').join('')
+      + '</div></div>', '主题 外观 深色 浅色 夜间 theme dark');
+    dispHtml += it('<div class="set-row" style="display:block"><span class="st"><b>字体大小</b><span>给爸妈用就调到超大</span></span>'
+      + '<div class="segline">'
+      + [1,2,3].map(v=>'<button class="'+(settings.fs===v?'on':'')+'" data-act="fs" data-v="'+v+'">'+(v===1?'标准':v===2?'大':'超大')+'</button>').join('')
+      + '</div></div>', '字体 字号 大小 font');
+    dispHtml += it('<button class="set-row" data-act="toggle" data-k="contrast"><span class="st"><b>高对比度</b><span>光线暗或眼花时字更黑、底更亮</span></span>'+onOff(settings.contrast)+'</button>', '对比度 高对比度 contrast');
+    h += grp('display', '显示与语言', langLabel + ' · ' + themeLabel + ' · ' + fsLabel, dispHtml);
+
+    /* ---------- 4. 账号与同步（可选） ---------- */
+    let accHtml = '';
     if(!cloudLogged){
-      h += '<div class="set-row"><span class="st"><b>不登录也完全能用</b><span>不想注册就不注册，所有数据只存在这台手机上；乐意注册登录的，换手机也能把收藏、采购清单、自建菜谱和设置同步过去</span></span></div>'
-        + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn sm" data-act="cloud-login">登录</button><button class="btn ghost sm" data-act="cloud-register">注册账号</button></div>'
-        + '<p class="set-note">账号只用于云同步，不需要手机号；密码在服务器上只保存加盐哈希，随时可以退出登录或注销账号。'+(NATIVE.cloudHas()?'':'<br><b>网页版暂不支持账号同步，请在 App 里使用。</b>')+'</p>';
+      accHtml += it('<div class="set-row"><span class="st"><b>不登录也完全能用</b><span>不想注册就不注册，所有数据只存在这台手机上；乐意注册登录的，换手机也能把收藏、采购清单、自建菜谱和设置同步过去</span></span></div>', '账号 登录 注册 云同步 account');
+      accHtml += it('<div class="btnrow" style="margin:2px 0 10px"><button class="btn sm" data-act="cloud-login">登录</button><button class="btn ghost sm" data-act="cloud-register">注册账号</button></div>', '登录 注册 账号 login register');
+      accHtml += it('<p class="set-note">账号只用于云同步，不需要手机号；密码在服务器上只保存加盐哈希，随时可以退出登录或注销账号。'+(NATIVE.cloudHas()?'':'<br><b>网页版暂不支持账号同步，请在 App 里使用。</b>')+'</p>', '账号 隐私 密码 account');
     } else {
       const last = settings.cloudLast ? new Date(settings.cloudLast * 1000).toLocaleString() : '还没同步过';
-      h += '<div class="set-row"><span class="st"><b>已登录：'+esc(settings.cloudUser)+'</b><span>'+(settings.cloudEmail?esc(settings.cloudEmail)+' · ':'')+'上次同步：'+last+'</span></span></div>'
-        + '<div class="btnrow" style="margin:2px 0 9px"><button class="btn sm" data-act="cloud-push">上传本机到云端</button><button class="btn ghost sm" data-act="cloud-pull">从云端恢复</button></div>'
-        + '<button class="set-btn" data-act="cloud-logout">退出登录</button>'
-        + '<button class="set-btn danger" data-act="cloud-delete">注销账号并删除云端数据</button>'
-        + '<p class="set-note">「上传」会把本机的收藏、采购清单、自建菜谱、设置和做菜进度覆盖保存到云端；「恢复」会用云端数据覆盖本机（会先确认）。两边都是整份覆盖、以最后一次上传为准，不合并多端改动。不登录时完全不会联网。</p>';
+      accHtml += it('<div class="set-row"><span class="st"><b>已登录：'+esc(settings.cloudUser)+'</b><span>'+(settings.cloudEmail?esc(settings.cloudEmail)+' · ':'')+'上次同步：'+last+'</span></span></div>', '账号 登录 account');
+      accHtml += it('<div class="btnrow" style="margin:2px 0 9px"><button class="btn sm" data-act="cloud-push">上传本机到云端</button><button class="btn ghost sm" data-act="cloud-pull">从云端恢复</button></div>', '同步 上传 恢复 cloud sync');
+      accHtml += it('<button class="set-btn" data-act="cloud-logout">退出登录</button>', '退出 登录 logout');
+      accHtml += it('<button class="set-btn danger" data-act="cloud-delete">注销账号并删除云端数据</button>', '注销 删除账号 delete');
+      accHtml += it('<p class="set-note">「上传」会把本机的收藏、采购清单、自建菜谱、设置和做菜进度覆盖保存到云端；「恢复」会用云端数据覆盖本机（会先确认）。两边都是整份覆盖、以最后一次上传为准，不合并多端改动。不登录时完全不会联网。</p>', '同步 覆盖 cloud');
     }
-    h += '</div>';
+    h += grp('account', '账号与同步', cloudLogged ? ('已登录 ' + settings.cloudUser) : '未登录 · 不登录也完全能用', accHtml);
 
-    h += '<div class="set-sec"><h3>数据与存储</h3>'
-      + '<div class="set-row"><span class="st"><b>本机占用</b><span>收藏、采购清单、自建菜谱和设置共 ' + storageUsage() + '</span></span></div>'
-      + '<div class="btnrow" style="margin:2px 0 9px"><button class="btn ghost sm" data-act="export">导出备份</button><button class="btn ghost sm" data-act="file">导入备份</button></div>'
-      + '<input type="file" id="fileIn2" accept=".json,.txt" class="hide" />'
-      + '<p class="set-note">备份是一个 JSON 文件，包含你导入的菜谱、收藏和清单。换手机时导出再导入就行。</p>'
-      + (shop.length ? '<button class="set-btn" data-act="shop-clear">清空采购清单（'+shop.length+' 项）</button>' : '')
-      + (custom.length ? '<button class="set-btn danger" data-act="clear-custom">清空我导入的 '+custom.length+' 道菜谱</button>' : '')
-      + '<button class="set-btn" data-act="reset-settings">恢复默认设置</button>'
-      + '</div>';
+    /* ---------- 5. 数据与存储 ---------- */
+    let dataHtml = '';
+    dataHtml += it('<div class="set-row"><span class="st"><b>本机占用</b><span>收藏、采购清单、自建菜谱和设置共 ' + storageUsage() + '</span></span></div>', '存储 占用 空间 storage');
+    dataHtml += it('<div class="btnrow" style="margin:2px 0 9px"><button class="btn ghost sm" data-act="export">导出备份</button><button class="btn ghost sm" data-act="file">导入备份</button></div>'
+      + '<input type="file" id="fileIn2" accept=".json,.txt" class="hide" />', '备份 导出 导入 backup export import');
+    dataHtml += it('<p class="set-note">备份是一个 JSON 文件，包含你导入的菜谱、收藏和清单。换手机时导出再导入就行。</p>', '备份 backup');
+    if(shop.length) dataHtml += it('<button class="set-btn" data-act="shop-clear">清空采购清单（'+shop.length+' 项）</button>', '清空 采购清单 shop');
+    if(custom.length) dataHtml += it('<button class="set-btn danger" data-act="clear-custom">清空我导入的 '+custom.length+' 道菜谱</button>', '清空 自建菜谱 custom');
+    dataHtml += it('<button class="set-btn" data-act="reset-settings">恢复默认设置</button>', '重置 恢复默认 reset');
+    h += grp('data', '数据与存储', '本机占用 ' + storageUsage(), dataHtml);
 
-    h += '<div class="set-sec"><h3>关于掌勺</h3>'
-      + '<div class="set-row"><span class="st"><b>掌勺 2.1.1</b><span>'+(BUILTIN_CN.length+custom.length)+' 道菜 · '+BUILTIN_CN.reduce((a,r)=>a+r.steps.length,0)+' 步逐步图解 · 默认离线 · 联网功能均为可选</span></span></div>'
-      + '<button class="set-row" data-act="check-update"><span class="st"><b>检查更新</b><span>平时不联网，点了才查官方版本接口（连不上再查 GitHub）看有没有新版</span></span><span class="go">'+ico('chevron',14)+'</span></button>'
-      + '<div class="set-row"><span class="st"><b>默认完全离线，数据只存在这台手机上</b><span>菜谱、图片、离线语音全装在 App 里，飞行模式也能看、能听、能计时；只有你主动选择在线语音、登录账号或点检查更新时才会联网</span></span></div>'
-      + '<div class="set-row" style="display:block"><span class="st"><b>开源与商用授权</b><span>源码公开，欢迎学习、修改和非商业分享；任何商业用途（上架、售卖、内购、广告、随商品分发等）须先取得作者书面授权，详见 LICENSE 与 README。</span></span>'
-      + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao">项目主页</button><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao/blob/main/LICENSE">许可协议</button><button class="btn ghost sm" data-act="ext" data-url="' + ZS_SERVER_CFG.privacyUrl + '">隐私政策</button></div></div>'
-      + '<div class="set-row"><span class="st"><b>更新日志</b><span>2.1.1：新增「注销账号并删除云端数据」与隐私政策；登录令牌改为哈希存库（旧登录会失效，重新登录即可）；检查更新改为先查官方版本接口、GitHub 兜底；在线语音中途失败不再播半句；语音缓存 7 天自动清理；同步接口更严格校验。2.1.0：语音可选「离线内置 / 在线联网」随时切换，在线连不上自动回退离线；新增可选账号注册登录与云同步（不登录完全不受影响）；新增「检查更新」。2.0.2：231 步图解全部补齐；新增简中 / 繁体 / English 切换与深色模式，设置页改版。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>'
-      + '</div>';
+    /* ---------- 6. 更新与关于 ---------- */
+    let updHtml = '';
+    updHtml += it('<div class="set-row"><span class="st"><b>掌勺 '+APP_VER+'</b><span>'+(BUILTIN_CN.length+custom.length)+' 道菜 · '+BUILTIN_CN.reduce((a,r)=>a+r.steps.length,0)+' 步逐步图解 · 默认离线 · 联网功能均为可选</span></span></div>', '版本 关于 version about');
+    updHtml += it('<button class="set-row" data-act="toggle" data-k="autoUpdate"><span class="st"><b>自动检查更新</b><span>启动或打开设置时静默查一次版本号（每 24 小时最多一次，不带账号或设备标识）；关掉后绝不自动联网</span></span>'+onOff(settings.autoUpdate!==0)+'</button>', '自动 检查 更新 联网 auto update');
+    updHtml += it('<button class="set-row" data-act="toggle" data-k="mirrorAccel"><span class="st"><b>使用镜像源加速</b><span>下载更新时优先走国内公共镜像，速度更快，但镜像方能看到你的 IP 和下载行为；关闭后只走官方 / GitHub 直连。所有源都强制 SHA-256 校验</span></span>'+onOff(settings.mirrorAccel!==0)+'</button>', '镜像 加速 源 下载 mirror');
+    updHtml += it('<button class="set-row" data-act="check-update"><span class="st"><b>检查更新</b><span>'+esc(updSummary())+'</span></span><span id="updRowBadge">'+(updBadgeOn()?'<span class="ubadge">'+esc(updBadgeLabel())+'</span>':'')+'</span><span class="go">'+ico('chevron',14)+'</span></button>', '检查更新 新版本 红点 update check');
+    updHtml += it('<div class="set-row"><span class="st"><b>默认完全离线，数据只存在这台手机上</b><span>菜谱、图片、离线语音全装在 App 里，飞行模式也能看、能听、能计时；只有你主动选择在线语音、登录账号、点检查更新，或打开了「自动检查更新」（默认开，可关）时才会联网</span></span></div>', '离线 隐私 offline');
+    updHtml += it('<div class="set-row" style="display:block"><span class="st"><b>开源与商用授权</b><span>源码公开，欢迎学习、修改和非商业分享；任何商业用途（上架、售卖、内购、广告、随商品分发等）须先取得作者书面授权，详见 LICENSE 与 README。</span></span>'
+      + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao">项目主页</button><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao/blob/main/LICENSE">许可协议</button><button class="btn ghost sm" data-act="ext" data-url="' + ZS_SERVER_CFG.privacyUrl + '">隐私政策</button></div></div>', '开源 商用 授权 许可 隐私 license privacy');
+    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.2.0：更新提醒红点与自动检查开关、以后再说忽略；多源下载、国内镜像与镜像开关、断点续传/暂停继续、移动网络二次确认、失败自动换源、SHA-256 强制校验；设置页重构为顶部状态卡 + 6 组折叠 + 搜索 + 大触控区；隐私政策同步更新。2.1.1：新增「注销账号并删除云端数据」与隐私政策；登录令牌改为哈希存库；检查更新先查官方接口、GitHub 兜底；在线语音中途失败不再播半句。2.1.0：可选「离线内置 / 在线联网」语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.2.0 changelog');
+    h += grp('update', '更新与关于', 'v' + APP_VER + ' · ' + updSummary(), updHtml);
   }
 
   h += '<div style="height:24px"></div>';
@@ -4473,13 +4720,14 @@ function closeImg(){
 }
 
 /* 应用内确认弹窗：比系统英文 confirm 体面，也能自定义按钮文字 */
-function askConfirm(msg, okText, onOk){
+function askConfirm(msg, okText, onOk, noText){
   const d = $('#dlg');
   if(!d){ onOk(); return; }
   $('#dlgmsg').textContent = msg;
   $('#dlgmsg').style.whiteSpace = 'pre-line';
   const ok = $('#dlgok'), no = $('#dlgno');
   ok.textContent = okText || '确定';
+  no.textContent = noText || '取消';
   function close(){ d.classList.remove('on'); ok.onclick = null; no.onclick = null; d.onclick = null; }
   no.onclick = close;
   d.onclick = function(e){ if(e.target === d) close(); };
@@ -4655,6 +4903,7 @@ function render(keepScroll){
   I18N.apply($('#bars'));
   I18N.apply($('#dlg'));
   I18N.apply($('#lb'));
+  if(state.view === 'mine' && state.tab === 'set') applySetFilter();
 }
 
 /* ---------------- 视图切换（带历史记录，安卓返回键可用） ---------------- */
@@ -4717,7 +4966,7 @@ document.addEventListener('click', function(e){
   }
 
   if(act === 'nav'){
-    state.q = '';
+    state.q = ''; state.setQ = '';
     go(t.dataset.v);
     return;
   }
@@ -4852,7 +5101,45 @@ document.addEventListener('click', function(e){
     toast(added ? '已加入采购清单 '+added+' 样' : '这些食材已经在清单里了');
     return;
   }
-  if(act === 'tab'){ state.tab = t.dataset.t; settings.tab = state.tab; LS.set('settings', settings); render(); return; }
+  if(act === 'tab'){
+    state.tab = t.dataset.t; settings.tab = state.tab; LS.set('settings', settings);
+    if(state.tab === 'set'){ state.setQ = ''; refreshUpdateState(); }
+    render();
+    if(state.tab === 'set') NATIVE.updSilent();
+    return;
+  }
+  /* 2.2.0 设置页：分组折叠 / 搜索清空 / 去更新 */
+  if(act === 'set-grp'){
+    const g = t.dataset.g;
+    if(!settings.setOpen || typeof settings.setOpen !== 'object') settings.setOpen = {voice:1};
+    const now = !settings.setOpen[g];
+    settings.setOpen[g] = now ? 1 : 0;
+    LS.set('settings', settings);
+    const grpEl = t.closest('.set-grp');
+    if(grpEl && !(state.setQ && String(state.setQ).trim())){
+      grpEl.classList.toggle('open', now);
+      t.setAttribute('aria-expanded', now ? 'true' : 'false');
+      const gb = $('.set-gb', grpEl); if(gb) gb.style.display = now ? '' : 'none';
+    }
+    return;
+  }
+  if(act === 'set-search-clear'){
+    state.setQ = '';
+    const inp = $('#setQ'); if(inp){ inp.value = ''; try{ inp.focus(); }catch(e){} }
+    applySetFilter();
+    return;
+  }
+  if(act === 'go-update'){
+    state.view = 'mine'; state.tab = 'set'; settings.tab = 'set'; state.setQ = '';
+    if(!settings.setOpen || typeof settings.setOpen !== 'object') settings.setOpen = {voice:1};
+    settings.setOpen.update = 1;
+    LS.set('settings', settings);
+    refreshUpdateState();
+    render();
+    NATIVE.updSilent();
+    setTimeout(function(){ const el = $('#sg-update'); if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 120);
+    return;
+  }
   if(act === 'gdish'){ state.gid = t.dataset.id; render(true); return; }
   if(act === 'gmode'){ state.gmode = t.dataset.m; render(true); return; }
   if(act === 'gopen'){
@@ -4890,8 +5177,27 @@ document.addEventListener('click', function(e){
   if(act === 'shop-clear'){ shop = []; LS.set('shop', shop); render(true); return; }
   if(act === 'toggle'){
     const k = t.dataset.k;
-    settings[k] = settings[k] ? 0 : 1;
-    LS.set('settings', settings); render(true);
+    const prev = settings[k];
+    settings[k] = prev ? 0 : 1;
+    LS.set('settings', settings);
+    if(k === 'autoUpdate'){
+      updPrefsPush();
+      render(true);
+      if(settings.autoUpdate){
+        NATIVE.updSilent();
+        toast('已开启自动检查更新（每天最多查一次版本号）');
+      } else {
+        toast('已关闭自动检查更新，以后不会自动联网');
+      }
+      return;
+    }
+    if(k === 'mirrorAccel'){
+      updPrefsPush();
+      render(true);
+      toast(settings.mirrorAccel ? '已开启镜像源加速（下载更快，仍强制 SHA-256 校验）' : '已关闭镜像源加速，只走官方 / GitHub 直连');
+      return;
+    }
+    render(true);
     if(k === 'contrast') toast(settings.contrast ? '高对比度已开' : '高对比度已关');
     else if(k === 'ring') toast(settings.ring ? '计时响铃已开' : '计时响铃已关，到点只弹提示');
     else if(k === 'vib') toast(settings.vib ? '震动提醒已开' : '震动提醒已关');
@@ -4917,10 +5223,12 @@ document.addEventListener('click', function(e){
   }
   if(act === 'reset-settings'){
     askConfirm('恢复默认设置？字体、主题、语言、语音和提醒开关都会回到初始状态；收藏、采购清单和自建菜谱不受影响。', '恢复默认', function(){
-      const keep = {mineTab:settings.mineTab, tab:settings.tab, welcome:settings.welcome,
+      const keep = {mineTab:settings.mineTab, tab:settings.tab, welcome:settings.welcome, updNotice:settings.updNotice,
         cloudToken:settings.cloudToken, cloudUser:settings.cloudUser, cloudEmail:settings.cloudEmail, cloudExp:settings.cloudExp, cloudLast:settings.cloudLast};
-      settings = Object.assign({fs:1, contrast:0, auto:0, cookread:1, rate:0.95, lang:'zh-CN', theme:'system', keepon:1, ring:1, vib:1, ttsMode:'offline'}, keep);
+      settings = Object.assign({fs:1, contrast:0, auto:0, cookread:1, rate:0.95, lang:'zh-CN', theme:'system', keepon:1, ring:1, vib:1, ttsMode:'offline',
+        autoUpdate:1, mirrorAccel:1, setOpen:{voice:1}}, keep);
       LS.set('settings', settings);
+      updPrefsPush();
       applyLang(); applyTheme(); render(true);
       toast('已恢复默认设置');
     });
@@ -5016,7 +5324,8 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'check-update'){
-    if(window.AndroidApp && window.AndroidApp.checkUpdate){ window.AndroidApp.checkUpdate(); }
+    if(NATIVE.updHas()){ NATIVE.updCheck(); }
+    else if(window.AndroidApp && window.AndroidApp.checkUpdate){ window.AndroidApp.checkUpdate(); }
     else { toast('网页版直接刷新就是最新版'); }
     return;
   }
@@ -5039,6 +5348,11 @@ document.addEventListener('click', function(e){
 
 let qTimer = null;
 document.addEventListener('input', function(e){
+  if(e.target.id === 'setQ'){
+    state.setQ = e.target.value;
+    applySetFilter();
+    return;
+  }
   if(e.target.id === 'q'){
     const val = e.target.value;
     clearTimeout(qTimer);
@@ -5368,17 +5682,25 @@ if(window.matchMedia){
     });
   }catch(e){}
 }
+/* 2.2.0：启动时把自动检查/镜像开关同步给原生层，读取已有更新状态（不联网），随后由原生层做 24h 节流的静默检查 */
+updPrefsPush();
+refreshUpdateState();
 render();
 I18N.apply($('#bars'));
 I18N.apply($('#dlg'));
 I18N.apply($('#toast'));
 I18N.apply($('#lb'));
+/* 自动检查更新：只有用户没关掉（默认开）才会在启动时静默查一次版本号（原生层 24h 节流、失败静默） */
+setTimeout(function(){
+  NATIVE.updSilent();
+  maybeShowUpdateNotice();
+}, 900);
 
 /* 内置语音引擎趁启动后空闲时早点预热：等用户点朗读时多半已经就绪，设置页的"加载中"也会自己变"已就绪" */
 setTimeout(function(){ NATIVE.ttsWarm(); }, 800);
 window.__ttsReady = function(){
   $$('.ttsdot').forEach(el=>el.classList.add('ok'));
-  const st = $('#ttsstate'); if(st) st.textContent = '已就绪';
+  const st = $('#ttsstate'); if(st){ st.textContent = '已就绪'; I18N.apply(st); }
 };
 window.addEventListener('beforeunload', ()=>voice.stop());
 

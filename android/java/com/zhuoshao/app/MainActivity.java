@@ -6,6 +6,7 @@ import android.content.ClipboardManager;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.net.Uri;
@@ -16,6 +17,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
 import android.view.KeyEvent;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -319,7 +321,7 @@ public class MainActivity extends Activity {
             });
         }
 
-        /** 可选在线更新：只有用户手动点「检查更新」才联网 */
+        /** 手动检查更新（2.2.0：多源下载、断点续传、暂停/继续、移动网络确认、SHA-256 强校验） */
         @JavascriptInterface
         public void checkUpdate() {
             ui.post(new Runnable() {
@@ -333,6 +335,56 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String appVersion() {
             return new UpdateManager(MainActivity.this).currentVersion();
+        }
+
+        /** 2.2.0 静默检查更新：仅查版本号；原生层负责 24h 节流、自动开关与失败静默，结果经 __updateState 回推前端 */
+        @JavascriptInterface
+        public void silentCheckUpdate() {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    new UpdateManager(MainActivity.this).silentCheck();
+                }
+            });
+        }
+
+        /** 2.2.0 读取更新状态（是否有新版本 / 是否已忽略 / 是否显示红点徽标） */
+        @JavascriptInterface
+        public String getUpdateState() {
+            return new UpdateManager(MainActivity.this).getState();
+        }
+
+        /** 2.2.0 同步设置里的「自动检查更新」「使用镜像源加速」开关（原生层持久化） */
+        @JavascriptInterface
+        public void setUpdatePrefs(final boolean auto, final boolean mirror) {
+            new UpdateManager(MainActivity.this).setPrefs(auto, mirror);
+        }
+
+        /** 2.2.0 随前端深色/浅色主题同步系统状态栏、导航栏底色与图标明暗（避免深色页面顶部一条白条） */
+        @JavascriptInterface
+        public void setSystemBarTheme(final boolean dark) {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        android.view.Window w = getWindow();
+                        int bar = Color.parseColor(dark ? "#1B1512" : "#FAF6EF");
+                        w.setStatusBarColor(bar);
+                        w.setNavigationBarColor(bar);
+                        if (Build.VERSION.SDK_INT >= 30) {
+                            WindowInsetsController ic = w.getInsetsController();
+                            if (ic != null) {
+                                int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                                ic.setSystemBarsAppearance(dark ? 0 : light, light);
+                            }
+                        } else {
+                            int f = w.getDecorView().getSystemUiVisibility();
+                            int lightFlags = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+                            w.getDecorView().setSystemUiVisibility(dark ? (f & ~lightFlags) : (f | lightFlags));
+                        }
+                    } catch (Throwable ignored) {}
+                }
+            });
         }
     }
 

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.zhuoshao.app"
-    android:versionCode="17"
-    android:versionName="2.1.1">
+    android:versionCode="18"
+    android:versionName="2.2.0">
 
     <!-- 安卓 11 起，要声明想找哪些 App，否则查不到抖音 / B 站 / 下厨房 -->
     <queries>
@@ -15,8 +15,10 @@
 
     <!-- 只用于计时器的震动反馈 -->
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- 默认完全离线；仅用户主动选择「在线语音 / 账号云同步 / 检查更新」时才联网 -->
+    <!-- 默认完全离线；仅用户主动选择「在线语音 / 账号云同步 / 检查更新」或开启自动检查更新（默认开，可关）时联网 -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 2.2.0：下载更新前在本机判断当前是否移动网络（只读网络类型，不用于其他用途） -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- 应用内更新下载完成后拉起系统安装器 -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- 安卓 13 起的通知权限，用于计时提醒 -->

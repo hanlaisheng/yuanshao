@@ -2,7 +2,7 @@
 
 > 把菜谱、步骤图、计时器和**离线语音**一起装进手机：不联网也能看、能听、能计时，连系统语音包都不用装。**乐意用离线就离线，乐意用联网就联网，乐意注册登录就用账号云同步——全部由你选。**
 
-- 版本：**2.1.1**（2.0 起内置 Matcha-TTS 中文语音引擎；2.0.2 补全 231 步图解、三语言与新版设置页；2.1.0 新增可切换的在线联网语音、可选账号注册登录与云同步、检查更新；**2.1.1 新增注销账号并删除云端数据、隐私政策、登录令牌哈希存库、双通道检查更新、在线语音失败不播半句与 7 天缓存**）
+- 版本：**2.2.0**（2.0 起内置 Matcha-TTS 中文语音引擎；2.0.2 补全 231 步图解、三语言与新版设置页；2.1.0 新增可切换的在线联网语音、可选账号注册登录与云同步、检查更新；2.1.1 新增注销账号并删除云端数据、隐私政策、登录令牌哈希存库、双通道检查更新、在线语音失败不播半句与 7 天缓存；**2.2.0 更新提醒红点与自动检查开关、多源/镜像/断点续传/暂停继续/移动网络确认/SHA-256 强制校验、设置页 6 组折叠 + 搜索 + 大触控区、隐私政策同步更新**）
 - 内置 51 道家常菜，231 个步骤**每一步都有步骤图**（`assets/` 共 282 张 jpg：51 张封面 + 231 张步骤图）
 - 同时提供两种形态：**安卓 App**（`android/`）和**网页版 / PWA**（根目录的 `index.html`）
 - 开源但**非商业免费使用，任何商业用途须事先取得作者书面授权**（详见 [`LICENSE`](./LICENSE) 与下文「许可与商用授权」）
@@ -20,11 +20,69 @@
 | 语音朗读（可选两种方式） | **离线内置**（默认）：Matcha-TTS + Vocos 约 125MB 模型，纯本地推理、不联网；**在线联网**：经掌勺服务器获取更自然清晰的女声 mp3 并缓存到手机，首次约 1 秒、之后几乎秒出；没网或连不上**自动切回离线**并从当前句接着念 |
 | 多语言 | 简体中文 / 繁體中文 / English 随时切换，单选即生效并记住；切回中文时所有界面文字完整还原（2.1.0 修复了英文切回中文后个别静态文字残留英文的问题） |
 | 外观与适老 | 跟随系统 / 浅色 / 深色三档主题；三档字号、高对比度、语速三档（慢 / 正常 / 快）、试试听 |
-| 设置页 | 六大分组：语言与显示、语音朗读（含「朗读方式：离线内置 / 在线联网」）、做菜与提醒、账号与云同步（可选）、数据与存储、关于与更新日志 |
+| 设置页 | 2.2.0 重构：顶部状态卡（账号 / 云同步 / 版本与更新状态）+ 6 组可折叠分组（朗读与语音、做菜偏好、显示与语言、账号与同步、数据与存储、更新与关于），每组标题带当前状态一句话摘要；内置设置搜索；可点击区域 ≥48dp；深色适配；三语言同步；未做功能只留结构位不放入口 |
 | 账号与云同步（可选） | 不注册不登录也完全能用。乐意注册的可用用户名 / 邮箱 + 密码注册登录；登录后在设置页手动「上传本机到云端 / 从云端恢复」，同步收藏、采购清单、自建菜谱、设置与做菜进度；可随时退出登录；**2.1.1 起可在 App 内「注销账号并删除云端数据」（两次确认 + 密码校验，云端数据永久删除，本机数据保留）** |
-| 检查更新（可选） | 关于页点「检查更新」才联网：**2.1.1 起先查官方版本接口 `api.hls.gt.tc/zhuoshao/version.json`，连不上再兜底查 GitHub Releases**；支持 `force_update` 强制更新（不可取消，仍可去下载页）；下载支持主/备两条地址并校验 SHA-256，通过后调起系统安装器；平时完全不联网 |
-| 隐私与安全 | 2.1.1：新增 [`PRIVACY.md`](./PRIVACY.md) 与在线版 <https://hls.gt.tc/zhuoshao/privacy.html>（App 关于页有「隐私政策」按钮）；登录令牌在服务器上只存 SHA-256 哈希（旧登录会失效，重新登录即可）；密码长度按字符计 6–64 位；同步接口逐字段类型校验 |
-| 默认离线 | 菜谱、图片、离线语音全部打包在 App 内；只有你主动选择在线语音、登录账号或点检查更新时才会联网 |
+| 检查更新（2.2.0） | **自动检查**（默认开，启动/打开设置时静默只查版本号，24h 最多一次、不带标识、可在设置关闭；关掉后绝不自动联网）+ 手动「检查更新」；有新版本时「我的」顶部横幅 + 设置 tab 小红点 + 设置状态卡与检查更新行「新版本 vX」文字徽标（不只靠颜色）；可「以后再说」忽略该版本（更高版本再提醒），`force_update` 不可忽略、弹窗不可取消；**多源下载**：官方国内直链 → 国内公共镜像（可远程配置，默认 `gh.monlor.com` / `gh-proxy.org` / `gh-proxy.com`，设置可关）→ GitHub 直连，失败自动换源并提示当前源；**Range 断点续传、暂停/继续、换源续下、移动网络二次确认、进度百分比/速度/剩余时间**；无论哪个源都强制 **SHA-256** 校验，通过后调起系统安装器 |
+| 隐私与安全 | 2.2.0：[`PRIVACY.md`](./PRIVACY.md) / `privacy.html` / `server/zhuoshao/privacy.html` 三份同步更新——补充自动检查更新说明、镜像代理暴露 IP 与下载行为的告知；2.1.1 起登录令牌在服务器上只存 SHA-256 哈希、密码长度按字符计 6–64 位、同步接口逐字段类型校验 |
+| 默认离线 | 菜谱、图片、离线语音全部打包在 App 内。2.2.0 起「自动检查更新」默认开启（只查版本号、无标识、24h 最多一次、可在设置关闭）；除此之外只有你主动选择在线语音、登录账号或点检查更新/下载时才联网 |
+
+## 2.2.0 新增（更新体验与设置页重构）
+
+1. **更新提醒（带文字，不只靠颜色）**：「我的」页顶部横幅「新版本 v2.2.0 可用 · 去更新」+ 设置 tab 小红点 + 设置顶部状态卡徽标 + 「检查更新」行徽标「新版本 vX.Y.Z」。点「去更新」直达「更新与关于」分组并展开。
+2. **自动检查更新**：默认开启；App 启动或打开设置时静默请求一次官方版本接口**只查版本号**，原生层（`zhuoshao_update` SharedPreferences）24 小时节流、失败静默；不携带账号 / 令牌 / 设备标识。设置 → 更新与关于可关，**关掉后绝不自动联网**（开关同步到原生层持久化，重开 App 也遵守）。首次升级弹一次性告知说明（只弹一次，可去设置）。
+3. **以后再说 / 强制更新**：发现新版本可点「以后再说」忽略该版本（更高版本会重新提醒，原生层存 `ignored_version` / `ignored_code`）；`force_update=true` 时不可忽略、弹窗不可取消，仍可「去下载页」。
+4. **多源下载（`ApkDownloader.java`，纯 Java 可 JVM 单测）**：
+   - 源顺序：官方国内直链（`download_url`）→ 国内镜像（`mirror_prefixes` + GitHub 直链）→ GitHub Release 直连；`version.json` 可用 `download_urls`（有序数组，元素为 URL 字符串或 `{url,name,mirror}` 对象）与 `mirror_prefixes` 远程配置覆盖；关闭「使用镜像源加速」后过滤全部镜像源，只走官方 / GitHub 直连。
+   - 任一下载源失败（HTTP 非 200/206、返回 text/html 反爬页、大小与版本信息不符、SHA-256 不过、连接提前断开）自动换下一源，弹窗提示「线路 i/n · 来源名」与「上一个源不可用，已自动切换线路（保留已下载部分继续）」并 Toast 当前源；**保留已下载部分跨源续下**。
+   - **Range 断点续传**：请求 `Range: bytes=pos-`，校验 206 `Content-Range` 起点；若服务器忽略 Range 返回 200 则删除残留从头下；同源提前中断最多续传重试 2 次；`416` 处理。
+   - **暂停 / 继续 / 取消**：程序化下载对话框显示「百分比 · 已下/总大小 · 速度 · 剩余时间 · 当前线路」与进度条；暂停断开当前连接并保留文件，继续时从已有字节处 Range 续下；取消立即删除临时文件。
+   - **移动网络二次确认**：`ConnectivityManager` 检测到蜂窝网络且非 Wi-Fi / 以太网时先弹「正在使用移动网络…是否继续下载？」（新增只读权限 `ACCESS_NETWORK_STATE`）。
+   - **SHA-256 强制校验**：`version.json` 的 `sha256`（或 GitHub asset `digest`）必须为 64 位十六进制才允许下载；所有源下完后校验大小 + SHA-256，不通过删除文件并换源；镜像只解决可用性，永远不是信任根。下载 UA 使用浏览器 UA 以兼容公共代理。
+5. **镜像源实测（2026-12-20，本机中国网络）**：
+
+   | 源 | 实测结果 | 结论 |
+   |---|---|---|
+   | 官方国内直链 `api.hls.gt.tc/zhuoshao/zhuoshao-2.1.1.apk` | 404（运维尚未放包） | 保留为第一优先，放包后自动生效 |
+   | GitHub 直连 | 12–18s 超时 0 字节（302 后卡在 `release-assets.githubusercontent.com`） | 仅作最后兜底 |
+   | 清华 TUNA / 北外 BFSU / 中科大 USTC 的 `github-release/hanlaisheng/zhuoshao` | 全部 404 | **高校镜像只收录精选仓库、不代理任意仓库 Release，无法用作通用源** |
+   | `https://gh.monlor.com/` + GitHub 直链 | 1MB 约 390KB/s、4MB 约 863KB/s；`Range: bytes=1048576-5242879` → 206 4,194,304 B（4.86s），Content-Range 正确 | **默认镜像 1** |
+   | `https://gh-proxy.org/` | 1MB 221KB/s、4MB 仅 6.6KB/s 不稳定；支持 Range 206 | 默认镜像 2（备用） |
+   | `https://gh-proxy.com/` | 206 4MB 可下但速度 34–475KB/s 波动，偶尔返回 85KB text/html 反爬页 | 默认镜像 3（备用；代码会拒绝 text/html） |
+   | ghfast.top、ghproxy.net、github.moeyy.xyz、ghproxy.com 旧域、ghproxy.cc、gh.llkk.cc、hub.gitmirror.com、ghproxy.cfd、gh.ddlc.top、ghfile.geekertao.top、github.akams.cn、gitproxy.click、ghcat.com、ghproxy.cn、gh-proxy.net、mirror.ghproxy.com 等 | 连接即败 / 超时 / 429 / 404 / 返回 HTML 反爬页 / 0 字节 | 不采用 |
+
+   > 隐私提示：公共 gh 代理是第三方，下载时对方能看到你的 IP 与下载行为；App 设置里可一键关闭镜像加速，隐私政策已同步告知。
+6. **设置页重构**：顶部状态卡（账号 / 云同步上次时间 / 版本 2.2.0 + 更新徽标）；6 组折叠（**朗读与语音 → 做菜偏好 → 显示与语言 → 账号与同步 → 数据与存储 → 更新与关于**），默认只展开第一组并记住展开状态；每组标题显示当前状态摘要（如「离线内置 · 小勺 · 正常」「常亮开 · 响铃开 · 震动开」「未登录 · 不登录也完全能用」「v2.2.0 · 已是最新 · 上次检查 …」）；真实可用的设置搜索（过滤到具体设置项，无结果提示「没有找到相关设置」）；所有按钮 / 行 / 分段按钮 / 搜索框触控区 ≥48dp；深色模式适配；三语言同步（en-ui 词典 + 重建 hant-data）；未做功能（资源包管理 / 在线语音缓存清理 / 单位设置）只留结构位、不放入口。
+   - **分组顺序理由**：把最高频的「怎么听」（朗读与语音）放第一，其次做菜时的提醒偏好、显示与语言、账号同步；「数据与存储」与「更新与关于」低频且含破坏性操作（清空 / 恢复默认 / 注销）沉底，降低误触。
+   - **折叠而非二级页理由**：设置项总数约 25 个，折叠可一屏看到 6 组标题 + 状态摘要、无需跳转即可展开任意组；搜索可直达具体项，比多级页面更少点击。
+7. **`version.json` 推荐模板（2.2.0，兼容 2.1.1 旧字段）**：
+
+```json
+{
+  "latest_version": "2.2.0",
+  "version_code": 18,
+  "download_url": "https://api.hls.gt.tc/zhuoshao/zhuoshao-2.2.0.apk",
+  "download_url_backup": "https://github.com/hanlaisheng/zhuoshao/releases/download/v2.2.0/zhuoshao-2.2.0.apk",
+  "download_urls": [
+    {"url": "https://api.hls.gt.tc/zhuoshao/zhuoshao-2.2.0.apk", "name": "官方国内直链", "mirror": false},
+    {"url": "https://gh.monlor.com/https://github.com/hanlaisheng/zhuoshao/releases/download/v2.2.0/zhuoshao-2.2.0.apk", "name": "镜像 gh.monlor.com", "mirror": true},
+    {"url": "https://gh-proxy.org/https://github.com/hanlaisheng/zhuoshao/releases/download/v2.2.0/zhuoshao-2.2.0.apk", "name": "镜像 gh-proxy.org", "mirror": true},
+    {"url": "https://gh-proxy.com/https://github.com/hanlaisheng/zhuoshao/releases/download/v2.2.0/zhuoshao-2.2.0.apk", "name": "镜像 gh-proxy.com", "mirror": true},
+    {"url": "https://github.com/hanlaisheng/zhuoshao/releases/download/v2.2.0/zhuoshao-2.2.0.apk", "name": "GitHub Release", "mirror": false}
+  ],
+  "mirror_prefixes": ["https://gh.monlor.com/", "https://gh-proxy.org/", "https://gh-proxy.com/"],
+  "sha256": "06B3183845D7570CDF1C7A9121D6042088899F53CB500B221AE2FE1240CDE71B",
+  "size": 167928127,
+  "force_update": false,
+  "notes": "2.2.0：更新提醒红点与自动检查开关、多源/断点续传/暂停继续/SHA-256 校验、设置页重构。"
+}
+```
+
+   - `download_urls` 可省略（此时按 `download_url` → `mirror_prefixes + GitHub 直链` → `download_url_backup / GitHub 直链` 生成）；`mirror_prefixes: []` 表示不用镜像；`sha256` 必须是 64 位十六进制，否则客户端拒绝下载并回退 GitHub API 的 `digest`。
+8. **增量更新评估（只实测，不改现有 APK 包结构；完整数据与资源包分离评估见《压力测试报告》第八节）**：用 `bsdiff4 1.4.4` 对正式包实测，补丁应用后重建的 SHA-256 与目标包完全一致：
+   - 2.1.0 → 2.1.1：补丁 **292,173 B（0.279MB，占新包 0.17%）**；PC 端 diff 58.79s / 峰值内存 2,901MB，apply 0.49s / 峰值 501MB。
+   - 2.1.1 → 2.2.0：补丁 **240,559 B（0.229MB，占新包 0.143%）**；diff 48.66s / 峰值内存 2,902MB，apply 0.49s / 峰值 504MB。
+   - 结论：diff 必须放发版机/服务器（内存 ~2.9GB、约 49s），apply 可端侧做（约 0.5s、约 504MB 内存、需约 2 倍 APK 临时空间）；建议 2.3.0 在 `version.json` 增加按 `from_version_code` 的 `patches` 并用 bspatch 接入，补丁下载复用现有下载器，重建后仍强制校验完整目标包 SHA-256，失败自动回退全量下载。
+   - 资源包分离评估：语音模型 `assets/tts2/` 压缩后约 114.29MB、原生库 arm64/armv7 压缩后约 9.60/8.74MB、图片约 26.88MB；拆出语音模型可把基础包降到约 46MB，但会破坏「装完即完全离线、飞行模式能用」，且 0.23MB 增量补丁已解决升级流量，故 2.2.x 保持单包、本版不做分离。
 
 ## 2.1.1 新增与修复（按《掌勺改进综述》P0 + P1 落地）
 
@@ -63,15 +121,16 @@
    - 全部手动触发，不会在后台偷偷同步。
 3. **检查更新（可选）**：关于页「检查更新」→ 读取 GitHub Releases 最新版（`hanlaisheng/zhuoshao`），有新版下载 APK 到应用缓存、校验 SHA-256 后通过 `ApkProvider` 调起系统安装器（需用户授权「安装未知应用」）。网页版只提示刷新页面。
 
-### 权限与隐私（2.1.1 更新）
+### 权限与隐私（2.2.0 更新）
 
 | 权限 | 用途 | 不授权 / 不用时的影响 |
 |---|---|---|
-| `INTERNET` | 仅用于：① 你切到「在线联网语音」时下载朗读音频；② 你注册/登录并点上传/恢复/注销账号时联网；③ 你点「检查更新」 | 不主动联网；不选这些功能时与离线版无差别 |
-| `REQUEST_INSTALL_PACKAGES` | 仅「检查更新」下载新版 APK 后调起系统安装界面 | 不影响任何其他功能 |
-| 通知 / 精确闹钟 / 忽略电池优化 / 震动 | 2.0.2 已有：计时到点响铃震动 | 见设置页「做菜与提醒 → 权限」 |
+| `INTERNET` | 仅用于：① 你切到「在线联网语音」时下载朗读音频；② 你注册/登录并点上传/恢复/注销账号时联网；③ 自动检查更新（默认开，只查版本号，可在设置关闭）或你点「检查更新」/ 下载安装包 | 关闭自动检查且不用可选联网功能时与离线版无差别 |
+| `ACCESS_NETWORK_STATE`（2.2.0 新增） | 仅用于下载更新前在本机判断当前是否移动网络，以弹二次确认 | 不读取内容、不上传，只读网络类型 |
+| `REQUEST_INSTALL_PACKAGES` | 仅「检查更新」下载新版 APK 并通过 SHA-256 校验后调起系统安装界面 | 不影响任何其他功能 |
+| 通知 / 精确闹钟 / 忽略电池优化 / 震动 | 2.0.2 已有：计时到点响铃震动 | 见设置页「做菜偏好 → 权限设置」 |
 
-- **完整隐私政策见 [`PRIVACY.md`](./PRIVACY.md)（在线版 <https://hls.gt.tc/zhuoshao/privacy.html>，App 关于页有入口）。**
+- **完整隐私政策见 [`PRIVACY.md`](./PRIVACY.md)（在线版 <https://hls.gt.tc/zhuoshao/privacy.html>，App 设置 → 更新与关于有入口）。2.2.0 已同步说明自动检查更新与镜像代理隐私影响；仓库内 `PRIVACY.md`、`privacy.html`、`server/zhuoshao/privacy.html` 均为 2.2.0 版本，线上页面需运维上传新版后生效。**
 - 默认**不上传**任何数据；在线语音只把**正在朗读的那句步骤文本**发给服务器换取音频（服务器转发给 Google 翻译 TTS 接口并缓存 mp3，不记录账号关联）；只有你主动注册登录并点上传，才会把收藏 / 清单 / 自建菜谱 / 设置 / 进度存到服务器。
 - 服务器地址统一配置（2.1.1 收敛）：客户端只需改 `android/java/com/zhuoshao/app/AppConfig.java` 里的 `API_BASE`（在线语音 / 账号 / 同步 / 注销共用）与 `VERSION_JSON_URL`（检查更新官方版本接口，单个配置项）；网页版改根目录 `index.html` 的 `ZS_SERVER_CFG`（`apiBase` / `privacyUrl`）。Java 其他文件与 `UpdateManager` 不再写死业务地址。
 - 密码用 PHP `password_hash`（bcrypt）加盐存储，不存明文；登录令牌为 256 位随机数、有效期 30 天，**服务器只保存令牌的 SHA-256 哈希**（2.1.1 起），退出登录删除当前令牌哈希，注销账号删除全部令牌、同步快照与账号行。
@@ -157,7 +216,7 @@ assets/i18n/               多语言数据：en-data.js（英文菜名/简介/�
 压力测试报告.md            渲染 / 大数据量 / 语音队列 / 打断风暴等压测记录
 时长与热量校核表.md        菜谱时长与热量核对
 android/                   安卓工程（不依赖 Gradle）
-  AndroidManifest.xml      minSdk 21 / targetSdk 34；2.1.1：versionCode 17 / versionName 2.1.1；声明 INTERNET、REQUEST_INSTALL_PACKAGES（仅用户主动选用在线功能时才会联网）
+  AndroidManifest.xml      minSdk 21 / targetSdk 34；2.2.0：versionCode 18 / versionName 2.2.0；声明 INTERNET、ACCESS_NETWORK_STATE（仅判断是否移动网络）、REQUEST_INSTALL_PACKAGES 等
   build.ps1                一键构建脚本：aapt2 → javac → d8 → 写 assets/jniLibs → zipalign → 签名
   java/com/zhuoshao/app/
     MainActivity.java      WebView + 原生桥（存文件、外链、剪贴板、常亮、做菜模式、闹钟、语音、在线语音桥 ZhuoOnline、云账号桥 ZhuoCloud、检查更新）
@@ -165,8 +224,9 @@ android/                   安卓工程（不依赖 Gradle）
     OnlineApi.java         在线接口客户端（HttpURLConnection，自动求解站点 JS 反爬挑战 Cookie，超时 9s/25s）
     OnlineTtsPlayer.java   在线语音播放器（下载缓存 mp3 + MediaPlayer 调速 + 播完/失败回调前端）
     CloudBridge.java       账号与云同步桥（注册/登录/退出/拉取/上传/注销 deleteAccount，全部返回 JSON 字符串）
-    AppConfig.java         2.1.1：服务端地址统一配置（API_BASE / VERSION_JSON_URL / GitHub 兜底与发布页）；迁移只改这里
-    UpdateManager.java     检查更新（2.1.1：先官方 version.json、GitHub 兜底；比较 version_code；force_update 不可取消；主备地址下载 + SHA-256/大小校验）
+    AppConfig.java         2.2.0：服务端地址、GitHub 仓库/Releases 地址、默认镜像前缀（DEFAULT_MIRROR_PREFIXES）、自动检查间隔 24h 统一配置；迁移只改这里
+    UpdateManager.java     更新管理（2.2.0：自动检查节流 + 状态 JSON/红点徽标；以后再说忽略；多源/移动网络确认/暂停继续/进度速度剩余时间/失败换源；强制 SHA-256；官方 version.json + GitHub 兜底）
+    ApkDownloader.java     纯 Java 多源下载器（2.2.0：Range 断点续传、换源续下、暂停/继续/取消、拒绝 HTML 反爬页与大小不符、SHA-256 强制校验；可 JVM 单测）
     ApkProvider.java       FileProvider 供系统安装器读取下载好的 APK
   assets/
     index.html / sw.js   与根目录同步的前端
@@ -182,10 +242,10 @@ server/tools/              测试账号残留清理与令牌哈希核对脚本�
 
 ## 下载安装包
 
-到 [Releases](https://github.com/hanlaisheng/zhuoshao/releases) 页面下载最新的 `zhuoshao-2.1.1.apk`（约 160MB，arm64-v8a + armeabi-v7a，安卓 5.0 及以上；2.1.0、2.0.2 等旧版也保留在同一页面）。
+到 [Releases](https://github.com/hanlaisheng/zhuoshao/releases) 页面下载最新的 `zhuoshao-2.2.0.apk`（约 160MB，arm64-v8a + armeabi-v7a，安卓 5.0 及以上；2.1.1、2.1.0、2.0.2 等旧版也保留在同一页面）。
 
-- 2.1.1 安装包：`zhuoshao-2.1.1.apk`，字节数 `167,903,551`，SHA-256 `2D4FA8CA6ABE3549915D023386DB7015A933C67E0EA752BE79F197F95140A7D9`（`versionCode 17` / `versionName 2.1.1`）。
-- 直接下载：<https://github.com/hanlaisheng/zhuoshao/releases/download/v2.1.1/zhuoshao-2.1.1.apk>（备用：<https://api.hls.gt.tc/zhuoshao/zhuoshao-2.1.1.apk>）。
+- 2.2.0 安装包：`zhuoshao-2.2.0.apk`，字节数 `167,928,127`，SHA-256 `06B3183845D7570CDF1C7A9121D6042088899F53CB500B221AE2FE1240CDE71B`（`versionCode 18` / `versionName 2.2.0`，签名证书 SHA-256 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`，与 2.1.1 同签名，可直接覆盖安装）。
+- 直接下载：<https://github.com/hanlaisheng/zhuoshao/releases/download/v2.2.0/zhuoshao-2.2.0.apk>（备用：<https://api.hls.gt.tc/zhuoshao/zhuoshao-2.2.0.apk>，需运维先把包放到线上；未放包时 App 会自动用镜像 / GitHub 源）。
 
 ## 构建安卓 App
 
@@ -195,7 +255,7 @@ server/tools/              测试账号残留清理与令牌哈希核对脚本�
 cd android
 .\build.ps1 -Sdk "D:\Android\Sdk" `
             -JavaHome "C:\path\to\jdk-17" `
-            -OutName "掌勺-2.1.1.apk" `
+            -OutName "掌勺-2.2.0.apk" `
             -Abis "arm64-v8a,armeabi-v7a"
 ```
 
@@ -207,7 +267,7 @@ cd android
 ## 网页版
 
 直接用浏览器打开 `index.html` 即可（离线朗读走浏览器自带的 `speechSynthesis`；设置里切到「在线联网」时会尝试用 `<audio>` 播放在线语音接口，浏览器可能受跨站限制，App 内最稳；账号云同步与检查更新只在 App 内可用，网页版会给出说明）。
-部署到任意静态托管（如 GitHub Pages）后，首次打开会被 Service Worker（2.1.1 缓存名 `zhuoshao-v8`）缓存，之后断网也能用。
+部署到任意静态托管（如 GitHub Pages）后，首次打开会被 Service Worker（2.2.0 缓存名 `zhuoshao-v9`）缓存，之后断网也能用。
 
 ## 修改读音 / 换模型
 
@@ -238,13 +298,13 @@ cd android
 | 把代码 / 菜谱文字 / 步骤图 / 语音资源用于商业产品 | **须作者书面授权** |
 
 - 联系方式：通过 [GitHub 仓库](https://github.com/hanlaisheng/zhuoshao/issues) 联系作者 `hanlaisheng`，说明用途、范围与主体信息，拿到书面授权后再使用。
-- App 与网页版内「我的 → 设置 → 关于掌勺 → 开源与商用授权」也同步写明了这一点，并附「项目主页」「许可协议」两个入口。
+- App 与网页版内「我的 → 设置 → 更新与关于 → 开源与商用授权」也同步写明了这一点，并附「项目主页」「许可协议」「隐私政策」入口。
 - 免责声明：菜谱中的食材、份量、时间与热量仅供参考，不构成健康或医疗建议；按「现状」提供，使用风险自担。
 
 ## 数据与隐私
 
-- **默认离线**：不注册、不登录、不切在线语音、不点检查更新时，App 不发起任何网络请求，所有数据（收藏、采购清单、自定义菜谱、设置、进度）只存在本机；菜谱、图片、离线语音模型全部在安装包内。
-- **可选联网**：在线语音只把当前朗读的那句文本发给掌勺服务器换取 mp3；账号密码加盐哈希后存服务器，**登录令牌只存 SHA-256 哈希**；云同步数据存服务器 SQLite（整份覆盖、不保留历史版本）。服务器源码公开在 `server/`，可自建。
-- **删除数据**：App 设置 → 账号与云同步 →「注销账号并删除云端数据」（两次确认 + 密码）会永久删除云端账号、全部登录令牌与同步快照，本机数据保留；「退出登录」只清本机令牌与当前会话，不删云端快照。忘记密码可通过 GitHub Issues 联系作者协助。
+- **默认离线**：不注册、不登录、不切在线语音、不下载更新时，所有数据（收藏、采购清单、自定义菜谱、设置、进度）只存在本机；菜谱、图片、离线语音模型全部在安装包内。2.2.0 起「自动检查更新」默认开启（仅查版本号、无标识、24 小时最多一次、可在设置关闭；关闭后不自动联网）。
+- **可选联网**：在线语音只把当前朗读的那句文本发给掌勺服务器换取 mp3；账号密码加盐哈希后存服务器，**登录令牌只存 SHA-256 哈希**；云同步数据存服务器 SQLite（整份覆盖、不保留历史版本）。开启镜像加速下载更新时，第三方公共镜像代理可见 IP 与下载行为；关闭后只走官方 / GitHub 直连，所有下载强制 SHA-256 校验。服务器源码公开在 `server/`，可自建。
+- **删除数据**：App 设置 → 账号与同步 →「注销账号并删除云端数据」（两次确认 + 密码）会永久删除云端账号、全部登录令牌与同步快照，本机数据保留；「退出登录」只清本机令牌与当前会话，不删云端快照。忘记密码可通过 GitHub Issues 联系作者协助。
 - 换手机前可在「我的 → 设置 → 数据与存储」导出 JSON 备份；注册并登录后也可用「上传本机到云端 / 从云端恢复」在设备间迁移。
 - 完整条款见 [`PRIVACY.md`](./PRIVACY.md)。
