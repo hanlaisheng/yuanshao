@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.zhuoshao.app"
-    android:versionCode="15"
-    android:versionName="2.0.2">
+    android:versionCode="16"
+    android:versionName="2.1.0">
 
     <!-- 安卓 11 起，要声明想找哪些 App，否则查不到抖音 / B 站 / 下厨房 -->
     <queries>
@@ -13,8 +13,12 @@
     </queries>
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
 
-    <!-- 只用于计时器的震动反馈；不申请网络权限，所以装完是真的断网可用 -->
+    <!-- 只用于计时器的震动反馈 -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- 默认完全离线；仅用户主动选择「在线语音 / 账号云同步 / 检查更新」时才联网 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 应用内更新下载完成后拉起系统安装器 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- 安卓 13 起的通知权限，用于计时提醒 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- 让用户可以把本 App 加进电池优化白名单，锁屏时计时才不会被系统掐掉 -->
@@ -39,5 +43,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="com.zhuoshao.app.apkprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

@@ -43,6 +43,8 @@ public class MainActivity extends Activity {
     private OfflineTtsEngine voice;
     /** 权限（麦克风 / 通知 / 后台计时） */
     private ToolsBridge tools;
+    /** 可选在线语音播放器（用户选「在线」时才用，不选不联网） */
+    private OnlineTtsPlayer onlineTts;
     private static WebView sWeb;
 
     /** 选文件（导入菜谱）用的回调，WebView 靠它把文件交回给网页 */
@@ -128,6 +130,9 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new VoiceBridge(), "ZhuoVoice");
         tools = new ToolsBridge(this);
         web.addJavascriptInterface(tools, "Zhuo");
+        onlineTts = new OnlineTtsPlayer(this);
+        web.addJavascriptInterface(onlineTts, "ZhuoOnline");
+        web.addJavascriptInterface(new CloudBridge(), "ZhuoCloud");
         sWeb = web;
         voice = new OfflineTtsEngine(this);
         setContentView(web);
@@ -312,6 +317,22 @@ public class MainActivity extends Activity {
                     cancelAlarmNow();
                 }
             });
+        }
+
+        /** 可选在线更新：只有用户手动点「检查更新」才联网 */
+        @JavascriptInterface
+        public void checkUpdate() {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    new UpdateManager(MainActivity.this).check();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String appVersion() {
+            return new UpdateManager(MainActivity.this).currentVersion();
         }
     }
 
@@ -531,6 +552,13 @@ public class MainActivity extends Activity {
             } catch (Throwable ignored) {
             }
             voice = null;
+        }
+        if (onlineTts != null) {
+            try {
+                onlineTts.shutdown();
+            } catch (Throwable ignored) {
+            }
+            onlineTts = null;
         }
         if (web != null) {
             web.destroy();

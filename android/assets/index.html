@@ -471,6 +471,12 @@ body.cooking.baron .ck-body{padding-bottom:104px}
   background:#fff;color:var(--ink2);font-size:.98rem;font-weight:600
 }
 .dlg-btns button.danger{background:var(--red);border-color:var(--red);color:#fff}
+.dlg-btns button.primary{background:var(--red);border-color:var(--red);color:#fff}
+/* 2.1：账号弹窗输入框 */
+.cfl{display:block;font-size:.86rem;color:var(--ink3);margin:0 0 8px}
+.cfl input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:1rem;outline:none;font-family:inherit}
+.cfl input:focus{border-color:var(--gold)}
+html[data-theme="dark"] .cfl input{background:#221A14;color:var(--ink)}
 @media (min-width:600px){
   .grid{grid-template-columns:1fr 1fr 1fr}
   .ck-body{max-width:640px;margin:0 auto;width:100%}
@@ -3081,7 +3087,9 @@ let favs   = LS.get('fav', []);
 let shop   = LS.get('shop', []);
 let settings = Object.assign({fs:1, contrast:0, auto:0, cookread:1, rate:0.95, mineTab:'fav', tab:'fav', welcome:0,
   /* 2.0.2 新增 */
-  lang:'zh-CN', theme:'system', keepon:1, ring:1, vib:1}, LS.get('settings', {}));
+  lang:'zh-CN', theme:'system', keepon:1, ring:1, vib:1,
+  /* 2.1.0 新增：语音模式（offline 内置离线 / online 在线联网）；账号云同步（均为可选，不选不联网） */
+  ttsMode:'offline', cloudToken:'', cloudUser:'', cloudEmail:'', cloudExp:0, cloudLast:0}, LS.get('settings', {}));
 /* 做菜进度：中途退出也能接着做（只记"做了一半"的菜） */
 let prog = LS.get('prog', {});
 function saveProg(id, i, n){
@@ -3160,7 +3168,9 @@ const I18N = {
   lang: 'zh-CN',
   map: {},        // 当前语言的精确词条表
   rules: [],      // 带数字/动态内容的句式规则
-  _out: (typeof WeakMap !== 'undefined') ? new WeakMap() : null,
+  /* 2.1.0 修复：记住每个文本节点 / 提示属性的原始中文，切语言时从原文重新翻译，避免英→中残留英文 */
+  _zh: (typeof WeakMap !== 'undefined') ? new WeakMap() : null,
+  _zhA: (typeof WeakMap !== 'undefined') ? new WeakMap() : null,
   init(){
     const en = {};
     const base = {};
@@ -3193,6 +3203,14 @@ const I18N = {
       {re:/^计时 (\d+) 小时$/, en:'Timer $1 hr', tw:'計時 $1 小時'},
       {re:/^计时 (\d+) 小时 (\d+) 分$/, en:'Timer $1 hr $2 min', tw:'計時 $1 小時 $2 分'},
       {re:/^共 (\d+) 步，总耗时约 (\d+) 分钟$/, en:'$1 steps · about $2 min in total', tw:'共 $1 步，總耗時約 $2 分鐘'},
+      {re:/^上次同步：(.+)$/, en:(m,self)=>'Last sync: '+self.tr(m[1]), tw:(m)=>'上次同步：'+m[1]},
+      {re:/^(.+) · 上次同步：(.+)$/, en:(m,self)=>m[1]+' · Last sync: '+self.tr(m[2]), tw:(m,self)=>m[1]+' · 上次同步：'+self.tr(m[2])},
+      {re:/^已登录：(.+)$/, en:(m)=>'Signed in as '+m[1], tw:(m)=>'已登入：'+m[1]},
+      {re:/^已上传到云端（第 (\d+) 版）$/, en:'Uploaded to cloud (v$1)', tw:'已上傳到雲端（第 $1 版）'},
+      {re:/^已从云端恢复（第 (\d+) 版）$/, en:'Restored from cloud (v$1)', tw:'已從雲端還原（第 $1 版）'},
+      {re:/^在线语音连不上（(.+)），已自动切回离线语音$/, en:'Online voice unreachable ($1) — switched back to offline voice', tw:'線上語音連不上（$1），已自動切回離線語音'},
+      {re:/^(\d+) 道菜 · (\d+) 步逐步图解 · 默认离线 · 联网功能均为可选$/, en:'$1 dishes · $2 step-by-step photos · offline by default · online features optional', tw:'$1 道菜 · $2 步逐步圖解 · 預設離線 · 聯網功能均為選用'},
+      {re:/^(\d+) 道菜 · (\d+) 步逐步圖解 · 預設離線 · 聯網功能均為選用$/, tw:(m)=>m[0]},
       {re:/^共 (\d+) 步，总耗时约 (\d+) 小时$/, en:'$1 steps · about $2 hr in total', tw:'共 $1 步，總耗時約 $2 小時'},
       {re:/^共 (\d+) 步，总耗时约 (\d+) 小时 (\d+) 分$/, en:'$1 steps · about $2 hr $3 min in total', tw:'共 $1 步，總耗時約 $2 小時 $3 分'},
       {re:/^还有 (\d+) 道，点这里继续看$/, en:'Show $1 more', tw:'還有 $1 道，點這裡繼續看'},
@@ -3277,20 +3295,31 @@ const I18N = {
   trNode(node){
     if(!node || node.nodeType !== 3) return;
     const cur = node.nodeValue;
-    if(!cur || this.lang === 'zh-CN' || !/[\u3400-\u9fff]/.test(cur)) return;
-    if(this._out && this._out.get(node) === cur) return;
-    const out = this.convert(cur);
-    if(out !== cur){ if(this._out) this._out.set(node, out); node.nodeValue = out; }
+    let src = this._zh ? this._zh.get(node) : undefined;
+    if(src === undefined){
+      if(!cur || !/[\u3400-\u9fff]/.test(cur)) return;
+      src = cur;
+      if(this._zh) this._zh.set(node, src);
+    }
+    const out = (this.lang === 'zh-CN') ? src : this.convert(src);
+    if(out !== cur && out != null) node.nodeValue = out;
   },
   trAttr(el, name){
     const cur = el.getAttribute(name);
-    if(!cur || !/[\u3400-\u9fff]/.test(cur)) return;
-    const out = this.convert(cur);
+    if(cur === null) return;
+    let m = this._zhA ? this._zhA.get(el) : null;
+    let src = m ? m[name] : undefined;
+    if(src === undefined){
+      if(!cur || !/[\u3400-\u9fff]/.test(cur)) return;
+      src = cur;
+      if(this._zhA){ if(!m){ m = {}; this._zhA.set(el, m); } m[name] = src; }
+    }
+    const out = (this.lang === 'zh-CN') ? src : this.convert(src);
     if(out !== cur){ try{ el.setAttribute(name, out); }catch(e){} }
   },
   SKIP: {SCRIPT:1, STYLE:1, TEXTAREA:1, CODE:1},
   walk(root){
-    if(this.lang === 'zh-CN' || !root) return;
+    if(!root) return;
     if(root.nodeType === 3){ this.trNode(root); return; }
     if(root.nodeType !== 1) return;
     if(this.SKIP[root.tagName] || root.hasAttribute('data-noi18n')) return;
@@ -3317,8 +3346,7 @@ const I18N = {
     for(let i=0;i<arr.length;i++) this.trNode(arr[i]);
   },
   apply(root){
-    if(this.lang === 'zh-CN') return;
-    this.walk(root || $('#app'));
+    this.walk(root || document.body);
   }
 };
 I18N.init();
@@ -3346,6 +3374,7 @@ function applyLang(){
   I18N.setLang(l);
   document.documentElement.lang = (l === 'zh-TW') ? 'zh-Hant' : l;
   document.documentElement.setAttribute('data-lang', l);
+  try{ I18N.apply(document.body); }catch(e){}
 }
 /* 主题：跟随系统 / 浅色 / 深色 */
 function resolvedTheme(){
@@ -3409,6 +3438,18 @@ window.__ttsErr = function(msg){
   voice.stop();
   toast(msg || '语音引擎没起来，完全退出掌勺再开一次试试', 5000);
 };
+/* 2.1：在线语音失败（没网 / 服务暂时不可用）→ 自动切回离线内置语音，并从当前这句接着念 */
+window.__ttsOnlineFail = function(reason){
+  if(!voice.playing) return;
+  const q = voice.queue.slice(), i = voice.i;
+  voice.stop();
+  if(settings.ttsMode === 'online'){
+    settings.ttsMode = 'offline'; LS.set('settings', settings);
+    toast('在线语音连不上' + (reason ? '（' + reason + '）' : '') + '，已自动切回离线语音', 3600);
+  }
+  if(state.view === 'mine') render(true);
+  if(q.length) setTimeout(function(){ voice.play(q.slice(i)); }, 80);
+};
 
 /* 原生小工具：装成 APK 时能存文件、保持常亮、做菜模式、响铃 */
 const NATIVE = {
@@ -3447,7 +3488,47 @@ const NATIVE = {
   },
   /* 预取下一段：先把音频合成好放缓存，翻到下一步几乎秒出 */
   ttsPrefetch(text, rate){ try{ if(window.ZhuoVoice && window.ZhuoVoice.prefetch) window.ZhuoVoice.prefetch(text, rate || 1); }catch(e){} },
-  ttsStop(){ try{ if(window.ZhuoVoice) window.ZhuoVoice.stop(); }catch(e){} },
+  ttsStop(){
+    try{ if(window.ZhuoVoice) window.ZhuoVoice.stop(); }catch(e){}
+    try{ if(window.ZhuoOnline && window.ZhuoOnline.stop) window.ZhuoOnline.stop(); }catch(e){}
+  },
+  /* 2.1：可选在线语音（自然女声，经掌勺服务器获取；仅用户选「在线」时调用） */
+  onlineTts(){ try{ return !!(window.ZhuoOnline && window.ZhuoOnline.available && window.ZhuoOnline.available()); }catch(e){ return false; } },
+  onlineSpeak(text, rate){
+    try{
+      if(window.ZhuoOnline){
+        const lang = /[\u3400-\u9fff]/.test(text) ? 'zh-CN' : 'en';
+        window.ZhuoOnline.speak(text, rate || 1, lang);
+        return true;
+      }
+    }catch(e){}
+    return false;
+  },
+  onlinePrefetch(text, rate){
+    try{
+      if(window.ZhuoOnline){
+        const lang = /[\u3400-\u9fff]/.test(text) ? 'zh-CN' : 'en';
+        if(window.ZhuoOnline.prefetch) window.ZhuoOnline.prefetch(text, rate || 1, lang);
+      }
+    }catch(e){}
+  },
+  onlineStop(){ try{ if(window.ZhuoOnline && window.ZhuoOnline.stop) window.ZhuoOnline.stop(); }catch(e){} },
+  /* 2.1：可选账号与云同步（不登录不会调用） */
+  cloudHas(){ try{ return !!(window.ZhuoCloud && window.ZhuoCloud.available && window.ZhuoCloud.available()); }catch(e){ return false; } },
+  _cloud(fn, args){
+    try{
+      if(!window.ZhuoCloud || !window.ZhuoCloud[fn]) return {ok:false, error:'当前环境不支持账号功能'};
+      const r = window.ZhuoCloud[fn].apply(window.ZhuoCloud, args || []);
+      return JSON.parse(r || '{}');
+    }catch(e){ return {ok:false, error:'客户端调用失败'}; }
+  },
+  cloudPing(){ return this._cloud('ping'); },
+  cloudRegister(u, p, e){ return this._cloud('register', [u, p, e]); },
+  cloudLogin(a, p){ return this._cloud('login', [a, p]); },
+  cloudLogout(t){ return this._cloud('logout', [t]); },
+  cloudMe(t){ return this._cloud('me', [t]); },
+  cloudPull(t){ return this._cloud('pull', [t]); },
+  cloudPush(t, j){ return this._cloud('push', [t, j]); },
   /* 权限：第一次打开就一次问完，之后在「我的」里能复查 */
   perm: {
     has(){ return !!window.Zhuo; },
@@ -3494,12 +3575,16 @@ window.__permRefresh = function(){
 
 /* 2.0：预录音频全部下架，每一句都由内置离线引擎现合成。
    音色只有一种（Matcha 中文女声），断句、气口都交给引擎，前端只管排队。 */
+/* 2.1：当前是否用在线语音（用户可在设置里随时切回离线） */
+function ttsOnlineOn(){ return settings.ttsMode === 'online'; }
+function ttsReadyNow(){ return ttsOnlineOn() ? true : NATIVE.ttsReady(); }
 const voice = {
   synth: window.speechSynthesis || null,
-  playing:false, queue:[], i:0,
+  playing:false, queue:[], i:0, _audio:null,
   stop(){
     this.playing = false; this.queue = []; this.i = 0;
     if(this._pfTimer){ clearTimeout(this._pfTimer); this._pfTimer = null; }
+    if(this._audio){ try{ this._audio.onended = null; this._audio.onerror = null; this._audio.pause(); this._audio.src = ''; }catch(e){} this._audio = null; }
     if(this.synth) this.synth.cancel();
     NATIVE.ttsStop();
     $$('.speaking').forEach(el=>el.classList.remove('speaking'));
@@ -3531,7 +3616,7 @@ const voice = {
         it.el.scrollIntoView({block:'center', behavior:'smooth'});
       }
     }
-    $('#speaktx').textContent = (it.label ? it.label + ' · ' : '') + (NATIVE.ttsReady()?'朗读中 ':'准备语音 ') + (this.i+1) + '/' + this.queue.length;
+    $('#speaktx').textContent = (it.label ? it.label + ' · ' : '') + (ttsReadyNow()?'朗读中 ':'准备语音 ') + (this.i+1) + '/' + this.queue.length;
     this._say(it);
   },
   /* 只走内置引擎；没装成 App 时（浏览器里打开网页）才退回系统语音 */
@@ -3540,6 +3625,28 @@ const voice = {
     const rate = settings.rate || 0.95;
     const text = it.text ? sayJoin([it.text]) : '';
     if(!text){ this.i++; setTimeout(()=>this._next(), 40); return; }
+    /* 2.1：在线语音（可选）——App 里由原生播放器下载缓存并播放；网页版退回 <audio> 直连服务器 */
+    if(ttsOnlineOn()){
+      if(NATIVE.has() && NATIVE.onlineTts()){
+        if(NATIVE.onlineSpeak(text, rate)){
+          const nx = this.queue[this.i + 1];
+          if(nx && nx.text) NATIVE.onlinePrefetch(sayJoin([nx.text]), rate);
+          return;
+        }
+      } else if(!NATIVE.has()){
+        const lang = /[\u3400-\u9fff]/.test(text) ? 'zh-CN' : 'en';
+        const url = 'https://hls.gt.tc/zhuoshao/api/tts.php?lang=' + lang + '&text=' + encodeURIComponent(text.slice(0, 480));
+        try{
+          if(this._audio){ try{ this._audio.onended = null; this._audio.onerror = null; this._audio.pause(); }catch(e){} }
+          const a = new Audio(url); this._audio = a;
+          a.onended = ()=>{ if(!self.playing || self._audio !== a) return; self.i++; setTimeout(()=>self._next(), 120); };
+          a.onerror = ()=>{ if(!self.playing || self._audio !== a) return; window.__ttsOnlineFail('播放失败'); };
+          const pr = a.play();
+          if(pr && pr.catch) pr.catch(()=>{ if(self.playing && self._audio === a) window.__ttsOnlineFail('播放失败'); });
+          return;
+        }catch(e){}
+      }
+    }
     if(NATIVE.tts(text, rate)){
       if(!NATIVE.ttsReady() && !this._warmTip){
         this._warmTip = true;
@@ -4206,9 +4313,18 @@ if(tab === 'set'){
       + '<button class="set-row" data-act="toggle" data-k="contrast"><span class="st"><b>高对比度</b><span>光线暗或眼花时字更黑、底更亮</span></span>'+onOff(settings.contrast)+'</button>'
       + '</div>';
 
+    const onlineMode = settings.ttsMode === 'online';
     h += '<div class="set-sec"><h3>语音朗读</h3>'
-      + '<div class="ttsline"><span class="tdot ttsdot'+(NATIVE.ttsReady()?' ok':'')+'"></span><b id="ttsstate">'+(NATIVE.ttsReady()?'已就绪':'加载中')+'</b><span>小勺 · 中文女声（Matcha）</span></div>'
-      + '<p class="set-note">内置离线引擎：模型 130MB 装在 App 里，不联网、不用装手机语音包。整句边合成边播，只在标点处换气，不会半句被切掉。目前只支持中文（简体、繁体都能读）。</p>'
+      + '<div class="set-row" style="display:block"><span class="st"><b>朗读方式</b><span>乐意用离线就离线，乐意用联网就联网，随时可切</span></span>'
+      + '<div class="segline">'
+      + '<button class="'+(onlineMode?'':'on')+'" data-act="ttsmode" data-v="offline">离线内置</button>'
+      + '<button class="'+(onlineMode?'on':'')+'" data-act="ttsmode" data-v="online">在线联网</button>'
+      + '</div></div>'
+      + (onlineMode
+        ? '<div class="ttsline"><span class="tdot ttsdot ok"></span><b>在线语音</b><span>自然中文女声 · 经掌勺服务器获取</span></div>'
+          + '<p class="set-note">在线语音由掌勺服务器提供，声音更自然清晰，需要联网；第一次听某一步要下载约 1 秒，之后有缓存几乎秒出。没网或连不上会自动切回离线语音。'+(NATIVE.cloudHas()?'':'<br><b>当前是网页版：在线语音在 App 里最稳，浏览器里可能受跨站限制。</b>')+'</p>'
+        : '<div class="ttsline"><span class="tdot ttsdot'+(NATIVE.ttsReady()?' ok':'')+'"></span><b id="ttsstate">'+(NATIVE.ttsReady()?'已就绪':'加载中')+'</b><span>小勺 · 中文女声（Matcha）</span></div>'
+          + '<p class="set-note">内置离线引擎：模型 130MB 装在 App 里，不联网、不用装手机语音包。整句边合成边播，只在标点处换气，不会半句被切掉。目前只支持中文（简体、繁体都能读）。</p>')
       + '<div class="set-row" style="display:block"><span class="st"><b>语速</b><span>慢一点听得清，快一点省时间</span></span>'
       + '<div class="segline">'
       + [[0.8,'慢'],[0.95,'正常'],[1.15,'快']].map(x=>'<button class="'+(Math.abs(settings.rate-x[0])<0.01?'on':'')+'" data-act="rate" data-v="'+x[0]+'">'+x[1]+'</button>').join('')
@@ -4225,6 +4341,21 @@ if(tab === 'set'){
       + '<button class="set-row" data-act="welcome"><span class="st"><b>权限设置</b><span>通知、后台计时、电池优化，一项项检查</span></span><span class="go">'+ico('chevron',14)+'</span></button>'
       + '</div>';
 
+    const cloudLogged = !!(settings.cloudToken && settings.cloudUser && !(settings.cloudExp && settings.cloudExp * 1000 < Date.now()));
+    h += '<div class="set-sec"><h3>账号与云同步（可选）</h3>';
+    if(!cloudLogged){
+      h += '<div class="set-row"><span class="st"><b>不登录也完全能用</b><span>不想注册就不注册，所有数据只存在这台手机上；乐意注册登录的，换手机也能把收藏、采购清单、自建菜谱和设置同步过去</span></span></div>'
+        + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn sm" data-act="cloud-login">登录</button><button class="btn ghost sm" data-act="cloud-register">注册账号</button></div>'
+        + '<p class="set-note">账号只用于云同步，不需要手机号；密码在服务器上加密保存，随时可以退出登录。'+(NATIVE.cloudHas()?'':'<br><b>网页版暂不支持账号同步，请在 App 里使用。</b>')+'</p>';
+    } else {
+      const last = settings.cloudLast ? new Date(settings.cloudLast * 1000).toLocaleString() : '还没同步过';
+      h += '<div class="set-row"><span class="st"><b>已登录：'+esc(settings.cloudUser)+'</b><span>'+(settings.cloudEmail?esc(settings.cloudEmail)+' · ':'')+'上次同步：'+last+'</span></span></div>'
+        + '<div class="btnrow" style="margin:2px 0 9px"><button class="btn sm" data-act="cloud-push">上传本机到云端</button><button class="btn ghost sm" data-act="cloud-pull">从云端恢复</button></div>'
+        + '<button class="set-btn" data-act="cloud-logout">退出登录</button>'
+        + '<p class="set-note">「上传」会把本机的收藏、采购清单、自建菜谱、设置和做菜进度覆盖保存到云端；「恢复」会用云端数据覆盖本机（会先确认）。不登录时完全不会联网。</p>';
+    }
+    h += '</div>';
+
     h += '<div class="set-sec"><h3>数据与存储</h3>'
       + '<div class="set-row"><span class="st"><b>本机占用</b><span>收藏、采购清单、自建菜谱和设置共 ' + storageUsage() + '</span></span></div>'
       + '<div class="btnrow" style="margin:2px 0 9px"><button class="btn ghost sm" data-act="export">导出备份</button><button class="btn ghost sm" data-act="file">导入备份</button></div>'
@@ -4236,11 +4367,12 @@ if(tab === 'set'){
       + '</div>';
 
     h += '<div class="set-sec"><h3>关于掌勺</h3>'
-      + '<div class="set-row"><span class="st"><b>掌勺 2.0.2</b><span>'+(BUILTIN_CN.length+custom.length)+' 道菜 · '+BUILTIN_CN.reduce((a,r)=>a+r.steps.length,0)+' 步逐步图解 · 完全离线 · 不申请联网权限</span></span></div>'
-      + '<div class="set-row"><span class="st"><b>数据只存在这台手机上</b><span>菜谱、图片、语音全装在 App 里，飞行模式也能看、能听、能计时；换手机前记得导出一次备份</span></span></div>'
+      + '<div class="set-row"><span class="st"><b>掌勺 2.1.0</b><span>'+(BUILTIN_CN.length+custom.length)+' 道菜 · '+BUILTIN_CN.reduce((a,r)=>a+r.steps.length,0)+' 步逐步图解 · 默认离线 · 联网功能均为可选</span></span></div>'
+      + '<button class="set-row" data-act="check-update"><span class="st"><b>检查更新</b><span>平时不联网，点了才连服务器看有没有新版</span></span><span class="go">'+ico('chevron',14)+'</span></button>'
+      + '<div class="set-row"><span class="st"><b>默认完全离线，数据只存在这台手机上</b><span>菜谱、图片、离线语音全装在 App 里，飞行模式也能看、能听、能计时；只有你主动选择在线语音、登录账号或点检查更新时才会联网</span></span></div>'
       + '<div class="set-row" style="display:block"><span class="st"><b>开源与商用授权</b><span>源码公开，欢迎学习、修改和非商业分享；任何商业用途（上架、售卖、内购、广告、随商品分发等）须先取得作者书面授权，详见 LICENSE 与 README。</span></span>'
       + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao">项目主页</button><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao/blob/main/LICENSE">许可协议</button></div></div>'
-      + '<div class="set-row"><span class="st"><b>更新日志</b><span>2.0.2：231 步图解全部补齐（新画 47 张步骤实拍图）；新增简体中文 / 繁體中文 / English 切换；设置页分组改版，新增深色模式、屏幕常亮、响铃与震动开关、本机占用与一键清理；明确开源许可——商用须经作者同意。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>'
+      + '<div class="set-row"><span class="st"><b>更新日志</b><span>2.1.0：语音可选「离线内置 / 在线联网」随时切换，在线连不上自动回退离线；新增可选账号注册登录与云同步（不登录完全不受影响）；新增「检查更新」。2.0.2：231 步图解全部补齐；新增简中 / 繁体 / English 切换与深色模式，设置页改版。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>'
       + '</div>';
   }
 
@@ -4345,6 +4477,93 @@ function askConfirm(msg, okText, onOk){
   d.onclick = function(e){ if(e.target === d) close(); };
   ok.onclick = function(){ close(); onOk(); };
   d.classList.add('on');
+}
+
+/* ---------------- 2.1：可选账号弹窗与云同步 ---------------- */
+function closeCloudDlg(){
+  const d = document.getElementById('clouddlg');
+  if(d) d.classList.remove('on');
+}
+function cloudAfterAuth(res, msg, btn, kind){
+  if(res && res.ok && res.token){
+    settings.cloudToken = res.token;
+    settings.cloudUser = (res.user && res.user.name) || '';
+    settings.cloudEmail = (res.user && res.user.email) || '';
+    settings.cloudExp = res.exp || 0;
+    settings.cloudLast = settings.cloudLast || 0;
+    LS.set('settings', settings);
+    closeCloudDlg();
+    render(true);
+    toast(kind === '登录' ? '登录成功' : '注册成功，已自动登录');
+    return;
+  }
+  if(btn){ btn.disabled = false; btn.textContent = kind; }
+  if(msg){
+    msg.style.color = 'var(--red)';
+    msg.textContent = (res && res.error) || '操作失败，请稍后再试';
+  }
+}
+function cloudDlg(mode){
+  const login = mode === 'login';
+  let d = document.getElementById('clouddlg');
+  if(!d){
+    d = document.createElement('div');
+    d.id = 'clouddlg'; d.className = 'dlg'; d.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(d);
+    d.addEventListener('click', function(e){ if(e.target === d) closeCloudDlg(); });
+  }
+  d.innerHTML = '<div class="dlg-box"><p style="font-weight:600;font-size:1.05rem">' + (login ? '登录掌勺账号' : '注册掌勺账号') + '</p>'
+    + (login
+      ? '<label class="cfl">账号<input id="cf-acc" maxlength="60" autocomplete="username" placeholder="用户名或邮箱" /></label>'
+      : '<label class="cfl">用户名<input id="cf-user" maxlength="20" autocomplete="username" placeholder="2–20 位，中文 / 字母 / 数字" /></label>')
+    + '<label class="cfl">密码<input id="cf-pass" type="password" maxlength="64" autocomplete="' + (login ? 'current-password' : 'new-password') + '" placeholder="6–64 位" /></label>'
+    + (login ? '' : '<label class="cfl">邮箱（可选）<input id="cf-email" maxlength="120" inputmode="email" placeholder="用来找回账号" /></label>')
+    + '<p id="cf-msg" style="min-height:1.2em;font-size:.86rem;color:var(--red);margin:4px 0 8px"></p>'
+    + '<div class="dlg-btns"><button id="cf-cancel" type="button">取消</button><button id="cf-ok" class="primary" type="button">' + (login ? '登录' : '注册并登录') + '</button></div></div>';
+  d.classList.add('on');
+  const msg = document.getElementById('cf-msg');
+  document.getElementById('cf-cancel').onclick = closeCloudDlg;
+  document.getElementById('cf-ok').onclick = function(){
+    const btn = this;
+    const pw = document.getElementById('cf-pass').value;
+    if(!pw){ msg.textContent = '请填写密码'; return; }
+    if(!NATIVE.cloudHas()){ msg.textContent = '当前环境不支持账号功能，请在 App 里使用'; return; }
+    btn.disabled = true; msg.style.color = 'var(--ink3)'; msg.textContent = '正在连接服务器…';
+    if(login){
+      const acc = document.getElementById('cf-acc').value.trim();
+      if(!acc){ btn.disabled = false; msg.style.color = 'var(--red)'; msg.textContent = '请填写账号'; return; }
+      btn.textContent = '登录中…';
+      setTimeout(function(){ cloudAfterAuth(NATIVE.cloudLogin(acc, pw), msg, btn, '登录'); }, 50);
+    } else {
+      const user = document.getElementById('cf-user').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      if(!user){ btn.disabled = false; msg.style.color = 'var(--red)'; msg.textContent = '请填写用户名'; return; }
+      btn.textContent = '注册中…';
+      setTimeout(function(){ cloudAfterAuth(NATIVE.cloudRegister(user, pw, email), msg, btn, '注册并登录'); }, 50);
+    }
+  };
+  I18N.apply(d);
+  setTimeout(function(){ const f = d.querySelector('input'); if(f) f.focus(); }, 150);
+}
+function cloudPayload(){
+  const s = Object.assign({}, settings);
+  delete s.cloudToken; delete s.cloudUser; delete s.cloudEmail; delete s.cloudExp; delete s.cloudLast;
+  return {fav: favs, shop: shop, custom: custom, settings: s, prog: prog};
+}
+function applyCloudPayload(d){
+  if(!d || typeof d !== 'object') return false;
+  if(Array.isArray(d.fav)) favs = d.fav.filter(function(x){ return typeof x === 'string'; });
+  if(Array.isArray(d.shop)) shop = d.shop.filter(function(x){ return x && x.name; });
+  if(Array.isArray(d.custom)) custom = d.custom.filter(function(x){ return x && x.id && x.name && Array.isArray(x.steps); });
+  if(d.prog && typeof d.prog === 'object' && !Array.isArray(d.prog)) prog = d.prog;
+  if(d.settings && typeof d.settings === 'object' && !Array.isArray(d.settings)){
+    const keep = {cloudToken: settings.cloudToken, cloudUser: settings.cloudUser, cloudEmail: settings.cloudEmail, cloudExp: settings.cloudExp, cloudLast: settings.cloudLast};
+    settings = Object.assign({}, settings, d.settings, keep);
+    if(!settings.lang) settings.lang = 'zh-CN';
+  }
+  LS.set('fav', favs); LS.set('shop', shop); LS.set('custom', custom); LS.set('prog', prog); LS.set('settings', settings);
+  applyLang(); applyTheme(); render(true);
+  return true;
 }
 
 function navBar(){
@@ -4639,8 +4858,9 @@ document.addEventListener('click', function(e){
   }
   if(act === 'reset-settings'){
     askConfirm('恢复默认设置？字体、主题、语言、语音和提醒开关都会回到初始状态；收藏、采购清单和自建菜谱不受影响。', '恢复默认', function(){
-      const keep = {mineTab:settings.mineTab, tab:settings.tab, welcome:settings.welcome};
-      settings = Object.assign({fs:1, contrast:0, auto:0, cookread:1, rate:0.95, lang:'zh-CN', theme:'system', keepon:1, ring:1, vib:1}, keep);
+      const keep = {mineTab:settings.mineTab, tab:settings.tab, welcome:settings.welcome,
+        cloudToken:settings.cloudToken, cloudUser:settings.cloudUser, cloudEmail:settings.cloudEmail, cloudExp:settings.cloudExp, cloudLast:settings.cloudLast};
+      settings = Object.assign({fs:1, contrast:0, auto:0, cookread:1, rate:0.95, lang:'zh-CN', theme:'system', keepon:1, ring:1, vib:1, ttsMode:'offline'}, keep);
       LS.set('settings', settings);
       applyLang(); applyTheme(); render(true);
       toast('已恢复默认设置');
@@ -4655,6 +4875,83 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'try-voice'){ voice.play([{text:'掌勺提醒您：热锅凉油，小火慢炖，做饭没那么难。', label:'试听'}]); return; }
+  /* 2.1：离线 / 在线朗读方式切换 */
+  if(act === 'ttsmode'){
+    const v = t.dataset.v === 'online' ? 'online' : 'offline';
+    if(settings.ttsMode === v) return;
+    voice.stop();
+    settings.ttsMode = v; LS.set('settings', settings);
+    render(true);
+    toast(v === 'online' ? '已切换为在线语音（需要联网）' : '已切换为离线语音（不联网也能听）');
+    return;
+  }
+  /* 2.1：可选账号与云同步 */
+  if(act === 'cloud-login'){ cloudDlg('login'); return; }
+  if(act === 'cloud-register'){ cloudDlg('register'); return; }
+  if(act === 'cloud-logout'){
+    askConfirm('退出登录？退出后本机数据不受影响，只是不再同步到云端。', '退出登录', function(){
+      const tk = settings.cloudToken;
+      try{ if(tk && NATIVE.cloudHas()) NATIVE.cloudLogout(tk); }catch(e){}
+      settings.cloudToken = ''; settings.cloudUser = ''; settings.cloudEmail = ''; settings.cloudExp = 0;
+      LS.set('settings', settings);
+      render(true);
+      toast('已退出登录');
+    });
+    return;
+  }
+  if(act === 'cloud-push'){
+    if(!settings.cloudToken){ toast('请先登录'); return; }
+    if(!NATIVE.cloudHas()){ toast('网页版暂不支持账号同步，请在 App 里使用'); return; }
+    toast('正在上传到云端…', 1800);
+    setTimeout(function(){
+      const res = NATIVE.cloudPush(settings.cloudToken, JSON.stringify(cloudPayload()));
+      if(res && res.ok){
+        settings.cloudLast = res.updated || Math.floor(Date.now() / 1000);
+        LS.set('settings', settings);
+        if(state.view === 'mine') render(true);
+        toast('已上传到云端（第 ' + (res.rev || 1) + ' 版）');
+      } else if(res && /过期|重新登录/.test(res.error || '')){
+        settings.cloudToken = ''; settings.cloudUser = ''; settings.cloudEmail = ''; settings.cloudExp = 0; LS.set('settings', settings);
+        render(true);
+        toast('登录已过期，请重新登录后再同步', 3600);
+      } else {
+        toast((res && res.error) || '上传失败，请检查网络后重试', 3600);
+      }
+    }, 60);
+    return;
+  }
+  if(act === 'cloud-pull'){
+    if(!settings.cloudToken){ toast('请先登录'); return; }
+    if(!NATIVE.cloudHas()){ toast('网页版暂不支持账号同步，请在 App 里使用'); return; }
+    askConfirm('从云端恢复会覆盖本机现有的收藏、采购清单、自建菜谱、设置和做菜进度，确定继续吗？', '从云端恢复', function(){
+      toast('正在从云端读取…', 1800);
+      setTimeout(function(){
+        const res = NATIVE.cloudPull(settings.cloudToken);
+        if(res && res.ok){
+          if(!res.data){ toast('云端还没有备份，请先点「上传本机到云端」'); return; }
+          settings.cloudLast = res.updated || settings.cloudLast;
+          LS.set('settings', settings);
+          if(applyCloudPayload(res.data)){
+            if(!settings.cloudLast){ settings.cloudLast = res.updated || Math.floor(Date.now() / 1000); LS.set('settings', settings); }
+            render(true);
+            toast('已从云端恢复（第 ' + (res.rev || 1) + ' 版）');
+          } else toast('云端数据格式不对，未改动本机数据');
+        } else if(res && /过期|重新登录/.test(res.error || '')){
+          settings.cloudToken = ''; settings.cloudUser = ''; settings.cloudEmail = ''; settings.cloudExp = 0; LS.set('settings', settings);
+          render(true);
+          toast('登录已过期，请重新登录后再同步', 3600);
+        } else {
+          toast((res && res.error) || '读取失败，请检查网络后重试', 3600);
+        }
+      }, 60);
+    });
+    return;
+  }
+  if(act === 'check-update'){
+    if(window.AndroidApp && window.AndroidApp.checkUpdate){ window.AndroidApp.checkUpdate(); }
+    else { toast('网页版直接刷新就是最新版'); }
+    return;
+  }
   if(act === 'export'){
     const data = {app:'掌勺', v:1, date:new Date().toISOString(), custom:custom, fav:favs, shop:shop};
     const txt = JSON.stringify(data, null, 2);
