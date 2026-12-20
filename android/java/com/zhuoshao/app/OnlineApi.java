@@ -22,7 +22,8 @@ import javax.crypto.spec.SecretKeySpec;
  */
 public class OnlineApi {
 
-    public static final String BASE = "https://hls.gt.tc/zhuoshao/api/";
+    /** 2.1.1：地址统一在 AppConfig.API_BASE，这里保留常量名兼容旧调用点 */
+    public static final String BASE = AppConfig.API_BASE;
     private static final String UA =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36";
     private static volatile String cookie = "";

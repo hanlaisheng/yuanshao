@@ -1,11 +1,28 @@
 <?php
 /**
  * 掌勺在线服务 · 公共库（PHP 7.4+ / 8.x）
- * 放在站点 zhuoshao/api/ 下；数据（SQLite、缓存、限流）都在 zhuoshao/data/，该目录由 .htaccess 禁止外网访问。
+ * 放在站点 zhuoshao/api/ 下；数据（SQLite、缓存、限流）默认在 zhuoshao/data/，该目录由 .htaccess / Nginx 规则禁止外网访问。
+ * 2.1.1：配置与数据目录分离——可选 api/config.php（复制 config.sample.php 为 config.php）返回配置数组：
+ *   data_dir       数据目录（默认 ../data；可指向 Web 根外的私有目录）
+ *   tts_ttl        在线语音缓存保留秒数（默认 7 天）
+ *   tts_cache_max  在线语音缓存上限（默认 300）
  */
 if (!defined('ZS_SERVER')) define('ZS_SERVER', 1);
 
-$ZS_DATA_DIR = dirname(__DIR__) . '/data';
+$ZS_CONFIG = array();
+$zsCfgFile = __DIR__ . '/config.php';
+if (is_file($zsCfgFile)) {
+    $zsCfg = include $zsCfgFile;
+    if (is_array($zsCfg)) $ZS_CONFIG = $zsCfg;
+}
+if (!empty($ZS_CONFIG['data_dir'])) {
+    $zsDataDir = (string)$ZS_CONFIG['data_dir'];
+    $zsAbs = (strlen($zsDataDir) > 0 && ($zsDataDir[0] === '/' || $zsDataDir[0] === '\\' || preg_match('#^[A-Za-z]:[\\\\/]#', $zsDataDir)));
+    if (!$zsAbs) $zsDataDir = dirname(__DIR__) . '/' . $zsDataDir;
+    $ZS_DATA_DIR = rtrim($zsDataDir, '/\\');
+} else {
+    $ZS_DATA_DIR = dirname(__DIR__) . '/data';
+}
 if (!is_dir($ZS_DATA_DIR)) @mkdir($ZS_DATA_DIR, 0775, true);
 
 function zs_cors() {

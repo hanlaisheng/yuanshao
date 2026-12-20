@@ -38,11 +38,10 @@ import java.security.MessageDigest;
  */
 public class UpdateManager {
 
-    private static final String VERSION_JSON = "https://api.hls.gt.tc/zhuoshao/version.json";
-    private static final String API_LATEST =
-            "https://api.github.com/repos/hanlaisheng/zhuoshao/releases/latest";
-    private static final String RELEASE_PAGE =
-            "https://github.com/hanlaisheng/zhuoshao/releases/latest";
+    /** 2.1.1：三个地址统一在 AppConfig 配置，迁移服务器只改 AppConfig */
+    private static final String VERSION_JSON = AppConfig.VERSION_JSON_URL;
+    private static final String API_LATEST = AppConfig.GITHUB_LATEST_API;
+    private static final String RELEASE_PAGE = AppConfig.RELEASE_PAGE;
 
     private final Activity act;
     private final Handler ui = new Handler(Looper.getMainLooper());

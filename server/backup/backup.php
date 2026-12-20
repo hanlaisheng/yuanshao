@@ -29,8 +29,25 @@ function argval($argv, $name, $default = '') {
     return $default;
 }
 
-$defaultDb = dirname(__DIR__) . '/zhuoshao/data/zhuoshao.sqlite';
-if (!is_file($defaultDb)) $defaultDb = dirname(__DIR__) . '/data/zhuoshao.sqlite';
+/* 2.1.1：自动识别 api/config.php 的 data_dir（配置与数据目录分离），否则按默认目录结构找库 */
+$zsCfgCandidates = array(
+    dirname(__DIR__) . '/api/config.php',          // 部署布局：站点/zhuoshao/backup → 站点/zhuoshao/api/config.php
+    dirname(__DIR__) . '/zhuoshao/api/config.php', // 仓库布局：server/backup → server/zhuoshao/api/config.php
+);
+$zsDataDir = '';
+foreach ($zsCfgCandidates as $zsCf) {
+    if (!is_file($zsCf)) continue;
+    $zsC = include $zsCf;
+    if (is_array($zsC) && !empty($zsC['data_dir'])) {
+        $zsD = rtrim((string)$zsC['data_dir'], '/\\');
+        $zsAbs = (strlen($zsD) > 0 && ($zsD[0] === '/' || $zsD[0] === '\\' || preg_match('#^[A-Za-z]:[\\\\/]#', $zsD)));
+        $zsBase = dirname(dirname($zsCf)); // zhuoshao/ 目录
+        $zsDataDir = $zsAbs ? $zsD : rtrim($zsBase . '/' . $zsD, '/\\');
+    }
+    break;
+}
+$defaultDb = ($zsDataDir !== '' ? $zsDataDir : dirname(__DIR__) . '/zhuoshao/data') . '/zhuoshao.sqlite';
+if (!is_file($defaultDb) && $zsDataDir === '') $defaultDb = dirname(__DIR__) . '/data/zhuoshao.sqlite';
 $dbPath = argval($argv, 'db', $defaultDb);
 $outDir = argval($argv, 'out', getenv('ZS_BACKUP_DIR') ?: '');
 $keep = (int)argval($argv, 'keep', '30');

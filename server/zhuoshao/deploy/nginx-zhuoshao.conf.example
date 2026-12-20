@@ -1,0 +1,49 @@
+# ============================================================
+# 掌勺服务端 · Nginx 配置示例（2.1.1）
+# 目标：拒绝外网访问数据目录与内部脚本；api/*.php 正常执行。
+# 用法：把下面两个 location 放进你的 server { ... } 块里（按实际路径前缀微调）。
+# Apache 主机请看 data/.htaccess（仓库已自带），并在 api/ 下放同款规则（可选）。
+# ============================================================
+
+# 1) 数据目录：SQLite、在线语音缓存、限流计数一律禁止外网访问
+#    如果已在 api/config.php 把 data_dir 指到 Web 根目录之外，这条规则依然建议保留作为纵深防御。
+location ^~ /zhuoshao/data/ {
+    deny all;
+    return 403;
+}
+
+# 2) 服务端内部脚本/配置：禁止直接访问
+location ^~ /zhuoshao/backup/ {
+    deny all;
+    return 403;
+}
+location ^~ /zhuoshao/tools/ {
+    deny all;
+    return 403;
+}
+location = /zhuoshao/api/config.php {
+    deny all;
+    return 403;
+}
+location ~ ^/zhuoshao/api/config\.sample\.php$ {
+    deny all;
+    return 403;
+}
+
+# 3) 允许访问的公开内容（按你的站点整体配置调整；示意）：
+#    /zhuoshao/api/{auth,lib,sync,tts}.php —— PHP 正常执行
+#      注意：lib.php 被直接访问只会返回空白（不定义 ZS_SERVER 时提前退出更稳妥，部署时也可拒绝）
+#    /zhuoshao/privacy.html                —— 隐私政策网页
+#    /zhuoshao/version.json                —— 若 version.json 放在本目录，可静态访问
+location = /zhuoshao/api/lib.php {
+    deny all;
+    return 403;
+}
+
+# 4) 参考：PHP-FPM（具体 socket / fastcgi_pass 按主机实际填写）
+# location ~ ^/zhuoshao/api/(auth|sync|tts)\.php$ {
+#     add_header Cache-Control "no-store";
+#     include fastcgi_params;
+#     fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+#     fastcgi_pass unix:/run/php/php-fpm.sock;
+# }

@@ -685,6 +685,12 @@ html[data-theme="dark"] .set-sec,html[data-theme="dark"] .rowlist,html[data-them
    单文件离线应用：菜谱数据 + 图解 + 流程 + 语音 + 图谱 + 导入
    ========================================================= */
 
+/* 2.1.1 服务端地址统一配置（网页版）。迁移服务器时只改这里：apiBase / privacyUrl */
+const ZS_SERVER_CFG = {
+  apiBase: 'https://hls.gt.tc/zhuoshao/api/',
+  privacyUrl: 'https://hls.gt.tc/zhuoshao/privacy.html'
+};
+
 let BUILTIN = [
 {
   id:'hongshaorou', name:'红烧肉', sub:'肥而不腻、入口即化，最经典的那一口',
@@ -3248,8 +3254,7 @@ const I18N = {
       {re:/^收藏、采购清单、自建菜谱和设置共 (.+)$/, en:'Favorites, shopping list, custom recipes and settings: $1', tw:'收藏、採購清單、自建菜譜和設定共 $1'},
       {re:/^(\d+) 道家常菜 · 大字大图 · 每步都能读出来$/, en:'$1 home dishes · big text & photos · every step read aloud', tw:'$1 道家常菜 · 大字大圖 · 每步都能讀出來'},
       {re:/^包含 (\d+) 道你导入的菜谱$/, en:'Includes $1 recipes you imported', tw:'包含 $1 道你匯入的菜譜'},
-      {re:/^(\d+) 道菜 · (\d+) 步逐步图解 · 完全离线 · 不申请联网权限$/, en:'$1 dishes · $2 step-by-step photos · fully offline · no network permission', tw:'$1 道菜 · $2 步逐步圖解 · 完全離線 · 不申請聯網權限'},
-      {re:/^(\d+) 道家常菜，一步一图一语音。声音、计时、字大，一个人也能把饭做好。$/, en:'$1 home dishes — one photo and one voice per step. Voice, timers, big text: you can cook a good meal on your own.', tw:'$1 道家常菜，一步一圖一語音。聲音、計時、字大，一個人也能把飯做好。'},
+            {re:/^(\d+) 道家常菜，一步一图一语音。声音、计时、字大，一个人也能把饭做好。$/, en:'$1 home dishes — one photo and one voice per step. Voice, timers, big text: you can cook a good meal on your own.', tw:'$1 道家常菜，一步一圖一語音。聲音、計時、字大，一個人也能把飯做好。'},
       {re:/^(\d+) 道家常菜，一步一图一语音。.*$/, en:(m)=>m[1]+' home dishes — one photo and one voice per step.', tw:(m)=>m[1]+' 道家常菜，一步一圖一語音。'}
     ];
   },
@@ -3636,7 +3641,7 @@ const voice = {
         }
       } else if(!NATIVE.has()){
         const lang = /[\u3400-\u9fff]/.test(text) ? 'zh-CN' : 'en';
-        const url = 'https://hls.gt.tc/zhuoshao/api/tts.php?lang=' + lang + '&text=' + encodeURIComponent(text.slice(0, 480));
+        const url = ZS_SERVER_CFG.apiBase + 'tts.php?lang=' + lang + '&text=' + encodeURIComponent(text.slice(0, 480));
         try{
           if(this._audio){ try{ this._audio.onended = null; this._audio.onerror = null; this._audio.pause(); }catch(e){} }
           const a = new Audio(url); this._audio = a;
@@ -3826,7 +3831,7 @@ function viewWelcome(){
     + '<button class="wl-skip" data-act="perm-done">先这样，直接开始用</button>'
     + '</div>';
 
-  h += '<p class="wl-note">掌勺不申请联网权限，菜谱、图、语音全在手机里，飞行模式也能用。<br>'
+  h += '<p class="wl-note">掌勺默认完全离线：菜谱、图、语音全在手机里，飞行模式也能用；只有你主动选在线语音、登录账号或点检查更新时才会联网。<br>'
     + '做菜时手上沾油，不用点屏幕：按手机侧面的音量键、或者整屏左右滑动就能翻步骤，每一步会自动念给你听。</p>';
   h += '</div>';
   return h;
@@ -4373,7 +4378,7 @@ if(tab === 'set'){
       + '<button class="set-row" data-act="check-update"><span class="st"><b>检查更新</b><span>平时不联网，点了才查官方版本接口（连不上再查 GitHub）看有没有新版</span></span><span class="go">'+ico('chevron',14)+'</span></button>'
       + '<div class="set-row"><span class="st"><b>默认完全离线，数据只存在这台手机上</b><span>菜谱、图片、离线语音全装在 App 里，飞行模式也能看、能听、能计时；只有你主动选择在线语音、登录账号或点检查更新时才会联网</span></span></div>'
       + '<div class="set-row" style="display:block"><span class="st"><b>开源与商用授权</b><span>源码公开，欢迎学习、修改和非商业分享；任何商业用途（上架、售卖、内购、广告、随商品分发等）须先取得作者书面授权，详见 LICENSE 与 README。</span></span>'
-      + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao">项目主页</button><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao/blob/main/LICENSE">许可协议</button><button class="btn ghost sm" data-act="ext" data-url="https://hls.gt.tc/zhuoshao/privacy.html">隐私政策</button></div></div>'
+      + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao">项目主页</button><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao/blob/main/LICENSE">许可协议</button><button class="btn ghost sm" data-act="ext" data-url="' + ZS_SERVER_CFG.privacyUrl + '">隐私政策</button></div></div>'
       + '<div class="set-row"><span class="st"><b>更新日志</b><span>2.1.1：新增「注销账号并删除云端数据」与隐私政策；登录令牌改为哈希存库（旧登录会失效，重新登录即可）；检查更新改为先查官方版本接口、GitHub 兜底；在线语音中途失败不再播半句；语音缓存 7 天自动清理；同步接口更严格校验。2.1.0：语音可选「离线内置 / 在线联网」随时切换，在线连不上自动回退离线；新增可选账号注册登录与云同步（不登录完全不受影响）；新增「检查更新」。2.0.2：231 步图解全部补齐；新增简中 / 繁体 / English 切换与深色模式，设置页改版。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>'
       + '</div>';
   }

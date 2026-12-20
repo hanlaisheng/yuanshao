@@ -32,7 +32,7 @@
 
 1. **注销账号并删除云端数据**：设置 → 账号与云同步 → 已登录时点红色「注销账号并删除云端数据」→ 第一次确认说明 → 输入登录密码二次确认。服务端 `auth.php?action=delete` 校验 Bearer 令牌 + 密码（`password_verify`，10 次 / 10 分钟限流）后，在同一事务内删除该账号的 `users` 行、全部 `tokens`、`sync` 快照，并清理该账号相关限流文件；成功后 App 清空本机登录态并提示「账号已注销，云端数据已删除」，本机收藏 / 清单 / 自建菜谱 / 设置 / 进度保留。
 2. **隐私政策**：仓库根目录 [`PRIVACY.md`](./PRIVACY.md)（完整条款）与 [`privacy.html`](./privacy.html)（已发布到 <https://hls.gt.tc/zhuoshao/privacy.html>）；App「关于掌勺」新增「隐私政策」按钮。写明收集什么、存在哪里、保留多久（令牌 30 天；同步快照至覆盖或删号；语音缓存 7 天、上限约 300 清到约 220；限流文件仅窗口期）、共享方（Google 翻译 TTS、GitHub、托管商）与删除方式。
-3. **登录令牌改为哈希存库**：`lib.php` 新增 `zs_token_key($tok)=hash('sha256',$tok)`，发令牌与校验令牌都用哈希；旧明文令牌自然失效，重新登录即可（更新说明已写明）。
+3. **登录令牌改为哈希存库**：`lib.php` 新增 `zs_token_key($tok)=hash('sha256',$tok)`，发令牌与校验令牌都用哈希；旧明文令牌自然失效，重新登录即可（更新说明已写明）。运维可用 `server/tools/verify_token_hashes.php` 只读核对数据库内令牌是否全部为 64 位哈希（PASS/FAIL，不打印令牌）。
 4. **备份脚本与恢复文档**：`server/backup/backup.php`（仅 CLI，`VACUUM INTO` 一致性备份 + `integrity_check`，轮转保留默认 30 份，拒绝写进 `data/`）；`server/backup/RESTORE.md`（备份、cron 定时示例、恢复演练、真实恢复步骤、敏感提示）。
 5. **清理线上测试残留**：`server/tools/cleanup_test_accounts.php`（仅 CLI，默认 dry-run，`--apply` 才删除 `zs_test_*` 账号及其 tokens / sync，事务执行；提示先跑 `backup.php`）与等价 SQL `cleanup_test_accounts.sql`。**由运维执行，豆不改线上运维。**
 
@@ -43,6 +43,7 @@
 8. **同步接口加固**：`sync.php` GET 增加限流 120 次 / 5 分钟 / 账号；POST 逐字段类型与大小校验（收藏 ≤2000 个字符串各 ≤80 字节；采购清单 ≤1000 项；自建菜谱 ≤500 道、每道 JSON ≤60KB；设置必须是对象 ≤80 键且值为标量 ≤200 字符；进度 ≤500 项、JSON ≤80KB；错误返回 400 具体原因并保持 rev 不变）；总大小 ≤300KB、剔除 cloud 字段、rev+1 覆盖不变。
 9. **注册密码长度按字符计**：服务端改用 `mb_strlen`（6–64 位，错误文案「密码长度需为 6–64 位（按字符计）。」）；前端 `maxlength=128` 并按 `Array.from(pw).length` 校验，支持中文等多字节密码。
 10. **中文文案与英文 / 繁体**：2.1.1 新增所有界面与弹窗均已补英文词条并重建繁体数据（繁体将「注销」译为「註銷」而非「登出」）；`sw.js` 缓存版本升到 `zhuoshao-v8`。
+11. **可移植性（为迁移做准备，本版不迁移）**：服务端新增可选 `api/config.php`（`config.sample.php` 示例），把 `data_dir` 与 `tts_ttl` / `tts_cache_max` 从代码中分离；`deploy/DEPLOY.md` 写清 PHP 扩展依赖（pdo_sqlite / curl / openssl / mbstring / json）、Apache（`data/.htaccess` + `api/.htaccess`）与 Nginx（`deploy/nginx-zhuoshao.conf.example`）两套拒绝外网规则、验证清单与迁移步骤；客户端地址收敛到 `AppConfig.java`（`API_BASE`、`VERSION_JSON_URL`）与网页版 `ZS_SERVER_CFG`；新增 `server/tools/verify_token_hashes.php` 供运维只读核对令牌哈希。
 
 > 详细交接（含 P2 评估、实测记录、验收清单）以《掌勺-2.1.1-给灵月的交接信息》单独交付，不放入仓库。
 
@@ -72,7 +73,7 @@
 
 - **完整隐私政策见 [`PRIVACY.md`](./PRIVACY.md)（在线版 <https://hls.gt.tc/zhuoshao/privacy.html>，App 关于页有入口）。**
 - 默认**不上传**任何数据；在线语音只把**正在朗读的那句步骤文本**发给服务器换取音频（服务器转发给 Google 翻译 TTS 接口并缓存 mp3，不记录账号关联）；只有你主动注册登录并点上传，才会把收藏 / 清单 / 自建菜谱 / 设置 / 进度存到服务器。
-- 服务器地址：`https://hls.gt.tc/zhuoshao/`（源码就是本仓库 `server/zhuoshao/`，可自建；换地址需改 `android/java/com/zhuoshao/app/OnlineApi.java` 的 `BASE` 并重打包；检查更新官方版本接口地址在 `UpdateManager.java`，改域名时一并调整）。
+- 服务器地址统一配置（2.1.1 收敛）：客户端只需改 `android/java/com/zhuoshao/app/AppConfig.java` 里的 `API_BASE`（在线语音 / 账号 / 同步 / 注销共用）与 `VERSION_JSON_URL`（检查更新官方版本接口，单个配置项）；网页版改根目录 `index.html` 的 `ZS_SERVER_CFG`（`apiBase` / `privacyUrl`）。Java 其他文件与 `UpdateManager` 不再写死业务地址。
 - 密码用 PHP `password_hash`（bcrypt）加盐存储，不存明文；登录令牌为 256 位随机数、有效期 30 天，**服务器只保存令牌的 SHA-256 哈希**（2.1.1 起），退出登录删除当前令牌哈希，注销账号删除全部令牌、同步快照与账号行。
 - 服务器端数据：SQLite（`server/zhuoshao/data/zhuoshao.sqlite`，目录用 `.htaccess` 禁止外网访问）+ 语音缓存 `data/tts-cache/`（7 天 TTL，上限约 300 清到约 220）+ 限流计数 `data/ratelimit/`（只存 `md5(键)`、时间戳与次数）。备份与恢复见 `server/backup/RESTORE.md`。
 
@@ -115,24 +116,32 @@
 
 ```
 server/zhuoshao/
-  api/lib.php    公共库：CORS、JSON、SQLite 连接（自动建表 users/tokens/sync）、Bearer 解析、令牌 SHA-256 哈希（zs_token_key）、IP 限流
+  api/lib.php    公共库：CORS、JSON、SQLite 连接（自动建表 users/tokens/sync）、Bearer 解析、令牌 SHA-256 哈希（zs_token_key）、IP 限流；可选读取同目录 config.php（data_dir / tts_ttl / tts_cache_max）
   api/auth.php   注册 / 登录 / 退出 / 当前用户 / 注销账号并删除云端数据（password_hash 30 天令牌；注销需 Bearer + 密码二次校验，事务删 users/tokens/sync 并清限流文件）
   api/sync.php   GET 拉取（120 次/5 分钟/账号）/ POST 覆盖保存（逐字段类型与大小校验：fav/shop/custom/settings/prog，剔除 settings 中的 cloudToken 等、总 ≤300KB、rev+1）
-  api/tts.php    GET/POST 在线语音：?probe=1 探活；?text=&lang= 返回 audio/mpeg；180 次/5 分钟/IP；任一段失败 502；缓存 7 天 TTL、上限约 300
+  api/tts.php    GET/POST 在线语音：?probe=1 探活；?text=&lang= 返回 audio/mpeg；180 次/5 分钟/IP；任一段失败 502；缓存默认 7 天 TTL、上限约 300（可由 config.php 调整）
+  api/config.sample.php  部署配置示例（复制为 config.php 可把 data_dir 指向 Web 根外私有目录；不提交 config.php 也能用默认值）
+  api/.htaccess  拒绝外网直接访问 lib.php / config*.php
   data/.htaccess 拒绝外网访问 data 目录（SQLite、语音缓存与限流计数）
   privacy.html   在线版隐私政策（与仓库根目录 PRIVACY.md 内容一致，可放到同目录对外访问）
+  deploy/DEPLOY.md               部署与迁移指南（环境依赖、Apache / Nginx 两套规则、验证清单、迁移步骤）
+  deploy/nginx-zhuoshao.conf.example  Nginx 规则示例
 server/backup/
-  backup.php     仅 CLI：SQLite VACUUM INTO 一致性备份 + integrity_check + 轮转保留（默认 30 份，可 --db/--out/--keep 或 ZS_BACKUP_DIR）
+  backup.php     仅 CLI：SQLite VACUUM INTO 一致性备份 + integrity_check + 轮转保留（默认 30 份，可 --db/--out/--keep 或 ZS_BACKUP_DIR；自动读取 api/config.php 的 data_dir）
   RESTORE.md     备份 / cron 定时示例 / 恢复演练 / 真实恢复步骤 / 敏感注意
 server/tools/
   cleanup_test_accounts.php  仅 CLI：清理 zs_test_* 测试账号（默认 dry-run，--apply 才删除，事务执行；先跑 backup.php）
   cleanup_test_accounts.sql  等价纯 SQL 与复核查询
+  verify_token_hashes.php    仅 CLI：只读核对 tokens 表是否全部为 64 位 SHA-256 哈希（PASS/FAIL，不打印令牌），供 P0 验收
 ```
 
-- 要求：PHP 8.0+（pdo_sqlite、curl、openssl、mbstring），`data/` 目录可写；首次访问会自动创建 `data/zhuoshao.sqlite`、`data/tts-cache/`、`data/ratelimit/`。
-- 若使用 Nginx 而不是 Apache，请在 Nginx 配置里对 `/zhuoshao/data/` 返回 403。
+- 要求：PHP 7.4+ / 8.x，扩展 **pdo_sqlite、curl、openssl、mbstring、json**；数据目录可写（建议 `0750`），首次访问会自动创建 `sqlite`、`tts-cache/`、`ratelimit/`。
+- **配置与数据目录分离**：复制 `api/config.sample.php` 为 `api/config.php` 即可把 `data_dir` 指到 Web 根外的私有目录（迁移服务器时推荐）；改数据目录前先把原 `zhuoshao/data/zhuoshao.sqlite` 及 `-wal/-shm` 迁过去；`backup.php` / `cleanup_test_accounts.php` / `verify_token_hashes.php` 会自动读取同一份 `config.php`。
+- **data 目录拒绝外网的 Apache 与 Nginx 两套规则**：
+  - Apache：`data/.htaccess` 与 `api/.htaccess` 已随仓库提供（`Require all denied` / `FilesMatch`），主机允许 `.htaccess` 即生效；不允许时把规则写进 VirtualHost。
+  - Nginx：使用 `deploy/nginx-zhuoshao.conf.example`（对 `/zhuoshao/data/`、`/zhuoshao/backup/`、`/zhuoshao/tools/`、`/zhuoshao/api/config.php`、`/zhuoshao/api/lib.php` 返回 403）。
 - 隐私政策网页：把根目录 `privacy.html` 上传到 `zhuoshao/privacy.html` 即可（线上已发布 <https://hls.gt.tc/zhuoshao/privacy.html>）。
-- 换服务器后：改 `android/java/com/zhuoshao/app/OnlineApi.java` 的 `BASE`（及网页版中在线语音的接口地址，若有）重新打包即可；不想用在线功能可以完全忽略本目录。
+- 换服务器 / 迁移到自控主机：完整步骤见 [`server/zhuoshao/deploy/DEPLOY.md`](./server/zhuoshao/deploy/DEPLOY.md)——客户端只改 `AppConfig.java` 一处配置（`API_BASE`、必要时 `VERSION_JSON_URL`），网页版只改 `ZS_SERVER_CFG`；不想用在线功能可以完全忽略本目录。
 
 ## 目录结构
 
@@ -156,6 +165,7 @@ android/                   安卓工程（不依赖 Gradle）
     OnlineApi.java         在线接口客户端（HttpURLConnection，自动求解站点 JS 反爬挑战 Cookie，超时 9s/25s）
     OnlineTtsPlayer.java   在线语音播放器（下载缓存 mp3 + MediaPlayer 调速 + 播完/失败回调前端）
     CloudBridge.java       账号与云同步桥（注册/登录/退出/拉取/上传/注销 deleteAccount，全部返回 JSON 字符串）
+    AppConfig.java         2.1.1：服务端地址统一配置（API_BASE / VERSION_JSON_URL / GitHub 兜底与发布页）；迁移只改这里
     UpdateManager.java     检查更新（2.1.1：先官方 version.json、GitHub 兜底；比较 version_code；force_update 不可取消；主备地址下载 + SHA-256/大小校验）
     ApkProvider.java       FileProvider 供系统安装器读取下载好的 APK
   assets/
@@ -165,16 +175,16 @@ android/                   安卓工程（不依赖 Gradle）
   jniLibs/                 sherpa-onnx / onnxruntime 的 .so（arm64-v8a、armeabi-v7a、x86_64）
   res/                     图标、主题、字符串
   tts-tools/               厨房词表构建脚本（pinyin-pro + segmentit）与基础词表
-server/zhuoshao/           可选服务端（PHP + SQLite）：在线语音代理与缓存、账号注册登录/注销、云同步、隐私政策网页
+server/zhuoshao/           可选服务端（PHP + SQLite）：在线语音代理与缓存、账号注册登录/注销、云同步、隐私政策网页、deploy/ 部署迁移文档
 server/backup/             数据库备份脚本与恢复文档（backup.php、RESTORE.md）
-server/tools/              测试账号残留清理脚本（cleanup_test_accounts.php / .sql）
+server/tools/              测试账号残留清理与令牌哈希核对脚本（cleanup_test_accounts.php / .sql、verify_token_hashes.php）
 ```
 
 ## 下载安装包
 
 到 [Releases](https://github.com/hanlaisheng/zhuoshao/releases) 页面下载最新的 `zhuoshao-2.1.1.apk`（约 160MB，arm64-v8a + armeabi-v7a，安卓 5.0 及以上；2.1.0、2.0.2 等旧版也保留在同一页面）。
 
-- 2.1.1 安装包：`zhuoshao-2.1.1.apk`，字节数 `167,903,551`，SHA-256 `6743E7DA6D94922E05349265EDCF1C2E728E190EF770125704A7DF4F2C797627`（`versionCode 17` / `versionName 2.1.1`）。
+- 2.1.1 安装包：`zhuoshao-2.1.1.apk`，字节数 `167,903,551`，SHA-256 `2D4FA8CA6ABE3549915D023386DB7015A933C67E0EA752BE79F197F95140A7D9`（`versionCode 17` / `versionName 2.1.1`）。
 - 直接下载：<https://github.com/hanlaisheng/zhuoshao/releases/download/v2.1.1/zhuoshao-2.1.1.apk>（备用：<https://api.hls.gt.tc/zhuoshao/zhuoshao-2.1.1.apk>）。
 
 ## 构建安卓 App

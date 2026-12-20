@@ -1,0 +1,13 @@
+# 禁止外网直接访问公共库与部署配置（auth.php / sync.php / tts.php 仍可正常访问）
+# 2.1.1：配合配置与数据目录分离，防止 lib.php、config.php、config.sample.php 被直接请求。
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(lib|config|config\.sample)\.php$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^(lib|config|config\.sample)\.php$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

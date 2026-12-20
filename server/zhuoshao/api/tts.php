@@ -35,8 +35,8 @@ if (!zs_rate_hit('tts:' . zs_client_ip(), 180, 300)) {
 $key = md5($lang . '|' . $text);
 $file = $cacheDir . '/' . $key . '.mp3';
 /* 2.1.1：缓存保留收紧——7 天过期、总数上限约 300 条（超了清到约 220 条） */
-$ZS_TTS_TTL = 7 * 86400;
-$ZS_TTS_MAX = 300;
+$ZS_TTS_TTL = (!empty($GLOBALS['ZS_CONFIG']['tts_ttl']) && (int)$GLOBALS['ZS_CONFIG']['tts_ttl'] > 0) ? (int)$GLOBALS['ZS_CONFIG']['tts_ttl'] : 7 * 86400;
+$ZS_TTS_MAX = (!empty($GLOBALS['ZS_CONFIG']['tts_cache_max']) && (int)$GLOBALS['ZS_CONFIG']['tts_cache_max'] > 0) ? (int)$GLOBALS['ZS_CONFIG']['tts_cache_max'] : 300;
 
 function zs_serve_mp3($file) {
     $size = filesize($file);

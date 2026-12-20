@@ -104,6 +104,7 @@
     "掌勺":"Zhuoshao",
     "掌勺 2.0.2":"Zhuoshao 2.0.2",
     "掌勺不申请联网权限，菜谱、图、语音全在手机里，飞行模式也能用。":"Zhuoshao requests no network permission — recipes, photos and voice all live on the phone, and it works in airplane mode.",
+    "掌勺默认完全离线：菜谱、图、语音全在手机里，飞行模式也能用；只有你主动选在线语音、登录账号或点检查更新时才会联网。":"Zhuoshao is offline by default — recipes, photos and voice all live on the phone, and it works in airplane mode. It only goes online when you choose online voice, log in, or check for updates.",
     "搜索结果":"Search Results",
     "支持两种格式：":"Supports two formats:",
     "收藏":"Saved",
