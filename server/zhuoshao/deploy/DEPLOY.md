@@ -1,6 +1,6 @@
 # 掌勺服务端 · 部署与迁移指南（2.1.1）
 
-> 目标：服务端可以整包搬到韩赉圣自控的服务器（例如 Hoody VM / `slyfz.eu.org`），不依赖 Site.pro 免费主机；配置与数据目录分离；Apache / Nginx 都有明确的拒绝外网访问规则；客户端只改 `AppConfig.java` 一处地址。
+> 目标：服务端可以整包搬到项目方自控的服务器（例如 Hoody VM / `slyfz.eu.org`），不依赖 Site.pro 免费主机；配置与数据目录分离；Apache / Nginx 都有明确的拒绝外网访问规则；客户端只改 `AppConfig.java` 一处地址。
 
 ## 1. 目录结构
 
@@ -123,7 +123,7 @@ php tools/verify_token_hashes.php            # 期望 PASS，non_hash=0
 1. 新服务器装好 PHP 8 + 扩展（pdo_sqlite / curl / openssl / mbstring）+ Nginx 或 Apache + HTTPS 证书。
 2. 把仓库 `server/zhuoshao/` 整包上传到新站点（建议保持 `/zhuoshao/` 路径，或自定义但保持 `api/` 子路径）；按第 3、4 节建 `config.php` 与拒绝规则。
 3. 用 `backup.php` 在旧主机生成一份最新 SQLite 备份，下载后上传到新主机的数据目录（如 `/var/lib/zhuoshao/data/zhuoshao.sqlite`），属主/权限设为 Web 用户可写；按第 5 节验证。
-4. `privacy.html` 一并迁移，更新隐私政策内「服务器位置」表述（**最终措辞由韩赉圣确认**）。
+4. `privacy.html` 一并迁移，更新隐私政策内「服务器位置」表述（**最终措辞由项目方确认**）。
 5. 客户端（只改 `android/java/com/zhuoshao/app/AppConfig.java`）：
    - `API_BASE = "https://<新域名>/zhuoshao/api/"`；
    - `VERSION_JSON_URL = "https://<新域名>/zhuoshao/version.json"`（若版本接口仍在原服务台则不改；`UpdateManager` 先查它，失败会回退 GitHub Releases）；

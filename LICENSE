@@ -1,7 +1,5 @@
-掌勺开源许可 1.0（Zhuoshao Open Source License 1.0）
+掌勺开源许可 1.0（Zhangshao Open Source License 1.0）
 ====================================================
-Copyright (c) 2026 韩来胜（GitHub: hanlaisheng）
-项目地址：https://github.com/hanlaisheng/zhuoshao
 
 【中文】
 
@@ -14,20 +12,20 @@ Copyright (c) 2026 韩来胜（GitHub: hanlaisheng）
 
 二、必须遵守的条件
 1. 保留署名：再发布或衍生作品中必须保留本许可文件、版权声明和项目地址，并注明你做了哪些修改。
-2. 衍生作品沿用本许可：你修改后的版本再发布时，同样适用本许可（非商业免费，商用须经作者书面同意），不得改换成允许商用的许可。
+2. 衍生作品沿用本许可：你修改后的版本再发布时，同样适用本许可（非商业免费，商用须经权利人书面同意），不得改换成允许商用的许可。
 3. 不得删除或隐藏软件内“关于掌勺 / 开源与商用授权”中的版权与授权说明。
 
-三、商业用途须经作者书面授权（重点）
-任何直接或间接的商业用途，都必须事先取得作者的书面授权，包括但不限于：
+三、商业用途须经书面同意（重点）
+任何直接或间接的商业用途，都必须事先取得权利人的书面同意，包括但不限于：
 1. 上架应用商店、企业内部分发、随硬件或套餐捆绑销售、预装；
 2. 收费下载、会员订阅、内购、广告变现、付费墙、带货或引流销售；
 3. 作为付费服务、外包交付、商业培训、商业定制开发的一部分；
 4. 使用本项目代码、菜谱文字、步骤图或语音资源的全部或部分用于商业产品；
 5. 以本项目为基础提供有偿技术支持或托管服务。
-未经书面授权的商业使用视为侵权，作者保留追究责任的权利。
+未经书面同意的商业使用视为侵权，权利人保留追究责任的权利。
 
-四、如何取得商用授权
-请通过项目仓库的 Issues 或 GitHub 联系作者（hanlaisheng），说明用途、范围与主体信息，取得书面授权后再使用。
+四、如何取得商用同意
+请通过项目仓库的 Issues 或 GitHub 联系版权人（见文末署名），说明用途、范围与主体信息，取得书面同意后再使用。
 
 五、免责声明
 本软件按“现状”提供，不附带任何明示或暗示的担保。菜谱中的食材、份量、时间、温度与热量仅供参考，不构成任何健康或医疗建议；实际烹饪请结合自身过敏史、健康状况与厨具情况判断，因使用本软件造成的任何损失或伤害由使用者自行承担。
@@ -37,10 +35,8 @@ sherpa-onnx、Matcha-TTS、Vocos、pinyin-pro、segmentit、OpenCC 等第三方�
 
 —————————————————————————————————————
 
-Zhuoshao Open Source License 1.0 (English Reference)
----------------------------------------------------
-Copyright (c) 2026 Han Laisheng (GitHub: hanlaisheng)
-Repository: https://github.com/hanlaisheng/zhuoshao
+Zhangshao Open Source License 1.0 (English Reference)
+-----------------------------------------------------
 
 This project is open source, but NOT free for commercial use.
 
@@ -50,18 +46,26 @@ This project is open source, but NOT free for commercial use.
 2. CONDITIONS: keep this license, the copyright notice and the repository link;
    state your changes; release modified versions under this same license; do not
    remove or hide the copyright / license notice shown in the app.
-3. COMMERCIAL USE REQUIRES THE AUTHOR'S PRIOR WRITTEN PERMISSION, including but
-   not limited to: publishing on app stores, bundling or pre-installing with
-   devices or paid plans, charging for downloads, subscriptions, in-app
-   purchases, advertising or paid promotion, delivering as part of paid services,
-   outsourcing, paid training or custom development, and providing paid support
-   or hosting based on this project.
-4. To request commercial permission, contact the author (hanlaisheng) via GitHub
-   Issues with your intended use, scope and entity details, and wait for written
-   approval before any commercial use.
+3. COMMERCIAL USE REQUIRES THE COPYRIGHT HOLDER'S PRIOR WRITTEN CONSENT,
+   including but not limited to: publishing on app stores, bundling or
+   pre-installing with devices or paid plans, charging for downloads,
+   subscriptions, in-app purchases, advertising or paid promotion, delivering as
+   part of paid services, outsourcing, paid training or custom development, and
+   providing paid support or hosting based on this project.
+4. To request commercial consent, contact the copyright holder via GitHub Issues
+   using the details in the signature block below, with your intended use,
+   scope and entity details, and wait for written consent before any commercial
+   use.
 5. DISCLAIMER: this software is provided "AS IS", without warranty of any kind.
    Recipe amounts, times, temperatures and calories are for reference only and
    are not medical or dietary advice. Use at your own risk.
 
 In case of any discrepancy between the Chinese and English versions, the Chinese
 version prevails.
+
+—————————————————————————————————————
+版权与联系（署名） / Copyright & Contact
+
+Copyright (c) 2026 韩赉圣（GitHub: hanlaisheng）
+项目地址 / Repository: https://github.com/hanlaisheng/zhangshao
+商用申请 / Commercial permission: https://github.com/hanlaisheng/zhangshao/issues

@@ -3,6 +3,18 @@
    - ZS_I18N_EN: UI dictionary, Chinese source string -> English
    Recipe ingredients / steps stay in Chinese on purpose (the offline TTS is Chinese-only). */
 window.ZS_EN_RECIPE = {
+  zhengmifan:{n:"Steamed White Rice", s:"Separate grains, never undercooked — your first rice success"},
+  zhushuimian:{n:"Boiled Noodles", s:"No sticking, no mush, no hard core — great in soup or tossed"},
+  baizhou:{n:"Plain Rice Congee", s:"Bloomed grains, silky and spoon-coating — gentle and cheap"},
+  xiaomizhou:{n:"Millet Congee", s:"Golden with a creamy top layer — warming and easy on the stomach"},
+  nanguazhou:{n:"Pumpkin Congee", s:"Naturally sweet pumpkin, soft and smooth — loved by kids and elders"},
+  foxiaotiao:{n:"Buddha Jumps Over the Wall", s:"Sea and mountain delicacies slow-steamed in a sealed jar"},
+  songshuguiyu:{n:"Squirrel Mandarin Fish", s:"Knife skills, oil temperature and sweet-and-sour sauce in one showpiece"},
+  dongporou:{n:"Dongpo Pork", s:"Slow-braised until tender but intact — rich, not greasy, melts in the mouth"},
+  wensidoufu:{n:"Wensi Tofu Soup", s:"A knife-skill challenge: tofu shredded like hair in clear broth"},
+  zaocan:{n:"Breakfast Guide", s:"10 to 20 minutes: warm, filling and stress-free"},
+  wucan:{n:"Lunch Guide", s:"One meat, one veg, one staple — full without the afternoon slump"},
+  wancan:{n:"Dinner Guide", s:"70% full, less oil and salt — light and easy to digest"},
   hongshaorou:{n:"Red-Braised Pork Belly", s:"Fat without greasiness, melts in the mouth — the most classic bite"},
   fanqiechaodan:{n:"Tomato & Egg Stir-Fry", s:"Silky eggs, jammy tomatoes — two bowls of rice guaranteed"},
   tudousi:{n:"Green Pepper Shredded Potato", s:"Crisp and never sticky — a knife-skill rice topper"},

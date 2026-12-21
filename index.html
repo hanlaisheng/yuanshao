@@ -677,6 +677,77 @@ html[data-theme="dark"] .ck-foot{background:linear-gradient(to top,#28201A 60%,r
 html[data-theme="dark"] .hero-cap h1,html[data-theme="dark"] .feature-txt h3{color:#fff}
 html[data-theme="dark"] .profile{background:linear-gradient(135deg,#33241B,#4A3122)}
 html[data-theme="dark"] .set-sec,html[data-theme="dark"] .rowlist,html[data-theme="dark"] .importbox,html[data-theme="dark"] .block,html[data-theme="dark"] .step,html[data-theme="dark"] .graphwrap,html[data-theme="dark"] .metabar,html[data-theme="dark"] .rcard{background:var(--card)}
+/* 2.3.0 新手/厨神栏目、三餐指南与新手引导 */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px 2px}
+.path-card{position:relative;min-height:136px;border-radius:18px;overflow:hidden;text-align:left;box-shadow:var(--sh);border:1px solid rgba(42,31,25,.05);background:#2A1F18;color:#FFF6EC;display:flex;align-items:flex-end;padding:0}
+.path-card .pc-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transition:transform .3s}
+.path-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,4,.05) 0%,rgba(20,10,4,.88) 100%)}
+.path-card:active .pc-bg{transform:scale(1.04)}
+.path-card .pc-in{position:relative;z-index:1;padding:12px 12px 11px;display:flex;flex-direction:column;gap:3px;width:100%}
+.pc-in em{font-style:normal;font-size:.64rem;letter-spacing:.08em;background:rgba(255,255,255,.18);padding:3px 7px;border-radius:99px;align-self:flex-start}
+.pc-in b{font-size:1.08rem;font-family:var(--serif);line-height:1.2}
+.pc-in small{font-size:.66rem;line-height:1.45;color:rgba(255,246,236,.84)}
+.pc-in i{font-style:normal;font-size:.68rem;color:#FFD9B8;margin-top:3px}
+.path-intro{margin:14px 18px 0;padding:16px;border-radius:18px;background:var(--card);box-shadow:var(--sh);border:1px solid rgba(42,31,25,.04)}
+.path-intro h2{font-size:1.2rem;margin-bottom:5px}
+.path-intro p{font-size:.82rem;color:var(--ink2);line-height:1.65}
+.path-intro .pi-tip{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:.72rem;color:var(--gold);font-weight:600}
+.guide-grid{display:grid;grid-template-columns:1fr;gap:12px;padding:2px 18px 0}
+.gcard{display:flex;gap:12px;align-items:stretch;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--sh);border:1px solid rgba(42,31,25,.04);text-align:left;padding:0}
+.gcard img{width:112px;height:106px;object-fit:cover;flex:none}
+.gcard-tx{padding:10px 12px 10px 0;display:flex;flex-direction:column;gap:3px;min-width:0}
+.gcard-tx em{font-style:normal;font-size:.64rem;color:var(--red);font-weight:700;letter-spacing:.06em}
+.gcard-tx b{font-size:1rem;font-family:var(--serif)}
+.gcard-tx small{font-size:.73rem;color:var(--ink3);line-height:1.45}
+.gcard-tx i{font-style:normal;font-size:.68rem;color:var(--gold);margin-top:auto}
+.guide-hero{position:relative;height:210px;overflow:hidden;background:#2A1F18}
+.guide-hero img{width:100%;height:100%;object-fit:cover;opacity:.86}
+.guide-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,4,0) 25%,rgba(20,10,4,.88) 100%)}
+.guide-hero-tx{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;color:#FFF6EC}
+.guide-hero-tx .feature-tag{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:99px;background:rgba(255,246,236,.18)}
+.guide-hero-tx h1{font-size:1.65rem;margin:7px 0 2px;color:#fff}
+.guide-hero-tx p{font-size:.82rem;color:rgba(255,246,236,.82)}
+.guide-intro{margin:14px 18px 0;padding:15px 16px}
+.guide-intro p{font-size:.86rem;color:var(--ink2);line-height:1.75}
+.combo-card{margin:0 18px 12px;padding:14px;border-radius:16px;background:var(--card);box-shadow:var(--sh);border:1px solid rgba(42,31,25,.04)}
+.combo-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.combo-h b{font-size:.98rem;font-family:var(--serif)}
+.combo-h span{font-size:.7rem;color:var(--gold);white-space:nowrap}
+.combo-card p{font-size:.78rem;color:var(--ink3);line-height:1.55;margin-bottom:10px}
+.combo-picks{display:flex;gap:8px;flex-wrap:wrap}
+.pick{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 5px;border-radius:99px;background:#F7EEE2;color:var(--ink);font-size:.76rem;min-height:44px}
+.pick img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.guide-steps{margin:0;padding:0 0 2px;list-style:none}
+.guide-steps li{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.84rem;line-height:1.65;color:var(--ink2)}
+.guide-steps li:last-child{border-bottom:none}
+.guide-steps li b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red-soft);color:var(--red);display:flex;align-items:center;justify-content:center;font-size:.74rem;margin-top:1px}
+.guide-steps li strong{display:block;color:var(--ink);font-size:.88rem;margin-bottom:1px}
+.tut{position:fixed;inset:0;z-index:13000}
+.tut-ui{position:fixed;inset:0;z-index:13003;pointer-events:none}
+.tut.hide{display:none}
+.tut-mask{position:absolute;inset:0;background:rgba(24,14,8,.34);z-index:13000}
+.tut-top{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:16px;right:16px;z-index:13003;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.tut-count{pointer-events:auto;background:rgba(42,31,25,.88);color:#FFF6EC;font-size:.76rem;font-weight:600;padding:9px 12px;border-radius:99px;backdrop-filter:blur(6px)}
+.tut-skip{pointer-events:auto;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(255,247,239,.96);color:var(--ink);font-size:.82rem;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.22);display:inline-flex;align-items:center;gap:4px}
+.tut-card{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:13003;background:var(--card);color:var(--ink);border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 48px rgba(0,0,0,.32);border:1px solid rgba(42,31,25,.06);max-width:560px;margin:0 auto;transition:bottom .2s;pointer-events:auto}
+body.baron .tut-card{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+.tut-dots{display:flex;gap:5px;margin-bottom:10px}
+.tut-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.tut-dots i.on{width:18px;border-radius:99px;background:var(--red)}
+.tut-card h3{font-size:1.15rem;font-family:var(--serif);margin-bottom:6px}
+.tut-card p{font-size:.86rem;line-height:1.72;color:var(--ink2);min-height:3.2em}
+.tut-btns{display:flex;align-items:center;gap:8px;margin-top:13px}
+.tut-btns .btn{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center}
+.tut-vbtn{min-height:44px;padding:0 12px;border-radius:99px;background:#F5EBDD;color:var(--ink2);font-size:.76rem;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.tut-vbtn.off{color:var(--ink3)}
+.tut-grow{flex:1}
+.tut-target{position:relative!important;z-index:13001!important;outline:3px solid var(--red);outline-offset:4px;border-radius:16px;box-shadow:0 0 0 8px rgba(226,106,72,.24)}
+html[data-theme="dark"] .path-intro,html[data-theme="dark"] .gcard,html[data-theme="dark"] .combo-card,html[data-theme="dark"] .guide-intro,html[data-theme="dark"] .tut-card{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .pick{background:#33281F;color:var(--ink)}
+html[data-theme="dark"] .tut-vbtn{background:#33281F}
+html[data-theme="dark"] .tut-skip{background:rgba(40,32,26,.96);color:var(--ink)}
+html[data-theme="dark"] .guide-steps li b{background:var(--red-soft);color:#F0957E}
+
 </style>
 </head>
 <body>
@@ -697,6 +768,24 @@ html[data-theme="dark"] .set-sec,html[data-theme="dark"] .rowlist,html[data-them
 <div id="toast" class="toast"></div>
 <div id="lb" class="lb" aria-hidden="true"><img id="lbimg" alt="" /><button class="lb-x" aria-label="关闭大图">×</button><span class="lb-hint">点任意处关闭</span></div>
 <div id="dlg" class="dlg" aria-hidden="true"><div class="dlg-box"><p id="dlgmsg"></p><div class="dlg-btns"><button id="dlgno">取消</button><button id="dlgok" class="danger">确定</button></div></div></div>
+
+<div id="tut" class="tut hide" aria-hidden="true">
+  <div class="tut-mask"></div>
+</div>
+<div id="tutUI" class="tut-ui hide" aria-hidden="true">
+  <div class="tut-top"><span class="tut-count" id="tutCount">1 / 9</span><button class="tut-skip" id="tutSkip" type="button" data-act="tut-skip" aria-label="跳过指引">跳过指引 ×</button></div>
+  <div class="tut-card" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+    <div class="tut-dots" id="tutDots"></div>
+    <h3 id="tutTitle"></h3>
+    <p id="tutText"></p>
+    <div class="tut-btns">
+      <button id="tutVoice" class="tut-vbtn" type="button" data-act="tut-voice">🔊 语音开</button>
+      <span class="tut-grow"></span>
+      <button id="tutPrev" class="btn ghost sm" type="button" data-act="tut-prev">上一步</button>
+      <button id="tutNext" class="btn sm" type="button" data-act="tut-next">下一步</button>
+    </div>
+  </div>
+</div>
 <div class="preload" aria-hidden="true">
   <img src="assets/hongshaorou.jpg" alt="" />
   <img src="assets/hsr-1.jpg" alt="" />
@@ -3126,11 +3215,459 @@ let BUILTIN = [
     ['整盘发苦','辣椒和花椒炒糊了。小火、40 秒，闻到香味就下鸡丁。'],
     ['只有辣没有香','花椒放太少，或者油温不够。花椒和辣椒要一起小火焙香。']
   ]
+},
+{
+  id:'zhengmifan', name:'蒸大米饭', sub:'米粒分明不夹生，第一次蒸饭就成功',
+  cat:'新手入门', level:1, minutes:45, baseServes:2, calories:230,
+  cover:'assets/zhengmifan.jpg', tags:['新手','主食','电饭煲','一学就会'],
+  ingredients:[
+    {g:'主料', items:[{name:'大米', qty:200, unit:'克', note:'约 1 量杯半'}]},
+    {g:'辅料', items:[
+      {name:'清水', qty:240, unit:'毫升', note:'约米量的 1.2 倍'},
+      {name:'食用油', qty:null, unit:'几滴', note:'可选，让米饭更亮'}
+    ]}
+  ],
+  steps:[
+    {title:'轻淘两遍', sec:60, img:'assets/zhengmifan-s1.jpg',
+     text:'大米放进碗里，加清水轻轻搅两下倒掉，再重复一遍，洗掉表面浮尘即可，不用使劲搓。',
+     tip:'别反复淘到水完全清澈，米香和表层营养会一起被洗掉。'},
+    {title:'浸泡后定水', sec:1200, img:'assets/zhengmifan-s2.jpg',
+     text:'淘好的米浸泡 15 分钟，沥干后放进电饭煲内胆，按米水 1:1.2 加水：200 克米约加 240 毫升水，滴两滴食用油。',
+     tip:'没有量杯就用手指量：米铺平后加水到食指第一个指节。新米少一点水，陈米多一点水。'},
+    {title:'按煮饭键焖透', sec:1800, img:'assets/zhengmifan-s3.jpg',
+     text:'用纸巾擦干内胆外壁，放回电饭煲，盖盖按「煮饭」或「精煮」。跳保温后再焖 10 分钟再开盖。',
+     tip:'中途别频繁开盖，蒸汽跑了容易夹生。煮好先别拔电源，利用保温焖透。'},
+    {title:'翻松再盛碗', sec:60, img:'assets/zhengmifan-s4.jpg',
+     text:'开盖用饭勺从锅边往中间轻轻翻松米饭，再盖上焖 2 分钟，然后盛碗。',
+     tip:'翻松能让多余水汽散掉，米粒更分明；不翻松锅底容易压成一块。'}
+  ],
+  tips:[
+    '米水比例是 1:1.2，记不住就用食指量：水面高出米面一个指节。',
+    '想米饭更香，可以滴两滴油或加一小撮盐，别多。',
+    '剩米饭摊凉后密封冷藏，第二天做蛋炒饭正好。'
+  ],
+  fails:[
+    ['米饭夹生','水放少了，或煮的过程中频繁开盖跑了蒸汽。补少量开水再按一次煮饭键。'],
+    ['饭太软烂','水放多了。下次按 1:1.1 加水；已经软了可以做粥或蛋炒饭。'],
+    ['锅底发黄','泡米后没及时煮或保温太久。焖好就盛出来，别长时间保温。']
+  ]
+},
+{
+  id:'zhushuimian', name:'煮面条', sub:'不粘不坨不夹生，清汤拌面都好吃',
+  cat:'新手入门', level:1, minutes:15, baseServes:1, calories:350,
+  cover:'assets/zhushuimian.jpg', tags:['新手','主食','一人食','10分钟'],
+  ingredients:[
+    {g:'主料', items:[{name:'细挂面', qty:100, unit:'克', note:'约一小把'}]},
+    {g:'辅料', items:[
+      {name:'清水', qty:1500, unit:'毫升', note:'水要宽'},
+      {name:'青菜', qty:2, unit:'棵', note:'可选'},
+      {name:'小葱', qty:1, unit:'根', note:'切葱花'}
+    ]},
+    {g:'调料', items:[
+      {name:'盐', qty:null, unit:'适量'},
+      {name:'香油', qty:null, unit:'几滴'},
+      {name:'生抽', qty:1, unit:'小勺', note:'拌面时用'}
+    ]}
+  ],
+  steps:[
+    {title:'烧够一锅水', sec:300, img:'assets/zhushuimian-s1.jpg',
+     text:'锅里加 1.5 升清水，大火烧到水面大滚、锅底不断冒大泡，再准备下面条。',
+     tip:'水一定要宽，水少下面容易粘成一团。水没大开别下面。'},
+    {title:'下锅立刻搅散', sec:30, img:'assets/zhushuimian-s2.jpg',
+     text:'把关火保持中大火，把挂面下入沸水，用筷子顺着锅边轻轻推动，让面条全散开。',
+     tip:'面条刚下锅最容易粘底，前 30 秒要搅两三次；一次别下太多。'},
+    {title:'点水尝熟度', sec:180, img:'assets/zhushuimian-s3.jpg',
+     text:'第一次沸腾后加半碗凉水，再次煮开后夹一根面条咬开，里面没有硬白芯就是熟了，一般 3 到 5 分钟。',
+     tip:'不同面条耐煮程度不同，尝一口最稳；给老人吃可以多煮 1 分钟。'},
+    {title:'烫青菜捞面调味', sec:60, img:'assets/zhushuimian-s4.jpg',
+     text:'关火前放入青菜烫 30 秒；漏勺捞出面条沥干，放进加了少许盐、香油、葱花的汤碗，或加生抽、香油拌匀。',
+     tip:'做清汤面先用开水冲好汤底再放面；做拌面可把面过一下凉白开更清爽。'}
+  ],
+  tips:[
+    '煮面水要多，面条下锅后马上搅散，是不断不粘的关键。',
+    '清汤面汤底：少许盐、生抽、香油、葱花，冲半碗开水就很好喝。',
+    '煮好的面别长时间泡在锅里，会吸汤变坨，捞出再放汤里。'
+  ],
+  fails:[
+    ['面条粘成一团','水太少或下锅后没搅散。水大开再下面，前 30 秒多搅几下。'],
+    ['面芯发硬','煮的时间不够。点一次凉水再煮开，夹一根尝到无白芯再捞。'],
+    ['面条太软烂','煮过头或捞出不沥水。下次提前关火尝熟；软了可做汤面。']
+  ]
+},
+{
+  id:'baizhou', name:'白米粥', sub:'米粒开花、绵滑挂勺，养胃又省钱',
+  cat:'新手入门', level:1, minutes:60, baseServes:2, calories:160,
+  cover:'assets/baizhou.jpg', tags:['新手','稀饭','养胃','早餐'],
+  ingredients:[
+    {g:'主料', items:[{name:'大米', qty:80, unit:'克', note:'约半量杯'}]},
+    {g:'辅料', items:[
+      {name:'清水', qty:1200, unit:'毫升'},
+      {name:'食用油', qty:null, unit:'几滴', note:'可选，更容易开花'}
+    ]}
+  ],
+  steps:[
+    {title:'淘米后浸泡', sec:1200, img:'assets/baizhou-s1.jpg',
+     text:'大米轻轻淘洗两遍，加清水没过米面浸泡 20 分钟，让米粒吸饱水。',
+     tip:'泡过的米更容易煮开花，能省不少时间；赶时间不泡也行，多熬 10 分钟。'},
+    {title:'水开下米搅匀', sec:120, img:'assets/baizhou-s2.jpg',
+     text:'锅里加约 1.2 升清水大火烧开，倒入泡好的大米，用木勺搅几下防止米粒沉底粘锅。',
+     tip:'水开再下米，米粒在锅里翻滚，不容易糊底。'},
+    {title:'小火慢熬出稠', sec:2400, img:'assets/baizhou-s3.jpg',
+     text:'再次煮开后转最小火，锅盖斜着留一条缝，每 10 分钟用木勺搅一次，熬 35 到 40 分钟到米粒开花、粥面浓稠。',
+     tip:'锅盖留缝防溢锅；砂锅更香，但一定要勤搅防粘底。'},
+    {title:'关火焖出米油', sec:300, img:'assets/baizhou-s4.jpg',
+     text:'关火盖盖焖 5 分钟，用木勺盛出。喜欢咸口可加一小撮盐，或配榨菜、腐乳、鸡蛋。',
+     tip:'粥放凉会更稠；喜欢稀一点就趁热喝，或加热水调开。'}
+  ],
+  tips:[
+    '米和水的比例约 1:15，80 克米配 1.2 升水，浓稠度刚好。',
+    '滴两滴油或加几颗糯米，粥更容易绵滑，但别多。',
+    '前一晚淘好米加水放冰箱冷藏浸泡，早上 20 分钟就能煮好。'
+  ],
+  fails:[
+    ['粥糊底','火太大或没搅，尤其米沉底时最容易糊。水开转最小火，每 10 分钟搅一次。'],
+    ['粥太稀','水太多了。开盖小火再收 5 到 10 分钟，期间不停搅动。'],
+    ['米粒不烂','米没泡够或熬的时间短。继续小火多煮一会，或用电饭煲煮粥键。']
+  ]
+},
+{
+  id:'xiaomizhou', name:'小米粥', sub:'金黄出米油，暖胃不糊底',
+  cat:'新手入门', level:1, minutes:40, baseServes:2, calories:180,
+  cover:'assets/xiaomizhou.jpg', tags:['新手','稀饭','养胃','早餐'],
+  ingredients:[
+    {g:'主料', items:[{name:'小米', qty:100, unit:'克', note:'约半量杯'}]},
+    {g:'辅料', items:[
+      {name:'清水', qty:1200, unit:'毫升'},
+      {name:'红枣', qty:4, unit:'颗', note:'可选，去核更甜'}
+    ]}
+  ],
+  steps:[
+    {title:'轻淘小米泡一会', sec:600, img:'assets/xiaomizhou-s1.jpg',
+     text:'小米用清水轻轻冲两遍，不要用力揉搓，再加清水泡 10 分钟。',
+     tip:'小米很细，用力搓会让米油流失，煮出来就不香了。'},
+    {title:'大滚水开下米', sec:90, img:'assets/xiaomizhou-s2.jpg',
+     text:'锅里加 1.2 升水大火烧到滚开，倒入小米，用木勺搅散防止沉底。',
+     tip:'一定要水开再下小米，这是小米粥出米油的关键。'},
+    {title:'小火熬出米油', sec:1800, img:'assets/xiaomizhou-s3.jpg',
+     text:'再次煮开后转最小火，盖盖留缝，隔一会儿搅一下，熬 25 到 30 分钟到粥面金黄粘稠。放红枣就在最后 10 分钟加。',
+     tip:'锅盖留缝防溢锅；保持小火微沸，别让粥大滚。'},
+    {title:'关火焖 5 分钟', sec:300, img:'assets/xiaomizhou-s4.jpg',
+     text:'关火盖盖焖 5 分钟，表面会结出一层细腻米油，用勺子盛出即可。',
+     tip:'不加糖也有自然米香；喜甜可放两颗去核红枣一起熬。'}
+  ],
+  tips:[
+    '水开下米、小火慢熬、关火焖，三步就能熬出厚米油。',
+    '小米和水的比例约 1:12，100 克小米配 1.2 升水。',
+    '用电饭煲也能做：小米加水选煮粥键，煮好焖 10 分钟。'
+  ],
+  fails:[
+    ['小米粥不粘稠','水太多或熬的时间不够。开盖小火再熬几分钟，边熬边搅。'],
+    ['锅底糊了','火太大或没搅动。水开转最小火，每隔几分钟搅一下底。'],
+    ['喝起来粗糙','没泡或没熬透。小米提前泡 10 分钟，再多熬 5 分钟。']
+  ]
+},
+{
+  id:'nanguazhou', name:'南瓜粥', sub:'南瓜自然甜，软糯细腻老少都爱',
+  cat:'新手入门', level:1, minutes:45, baseServes:3, calories:190,
+  cover:'assets/nanguazhou.jpg', tags:['新手','稀饭','早餐','小孩爱吃'],
+  ingredients:[
+    {g:'主料', items:[
+      {name:'大米', qty:100, unit:'克'},
+      {name:'南瓜', qty:300, unit:'克', note:'约一小块'}
+    ]},
+    {g:'辅料', items:[{name:'清水', qty:1300, unit:'毫升'}]}
+  ],
+  steps:[
+    {title:'南瓜去皮切小块', sec:300, img:'assets/nanguazhou-s1.jpg',
+     text:'南瓜去皮去瓤，切成约 2 厘米的小块；大米轻轻淘洗两遍，泡 10 分钟。',
+     tip:'南瓜切小一点熟得快；老南瓜颜色深、甜度高，煮出来更香。'},
+    {title:'大米先煮开花', sec:1200, img:'assets/nanguazhou-s2.jpg',
+     text:'锅中加 1.3 升水大火烧开，下大米煮开后转小火熬 20 分钟，煮到米粒开花。',
+     tip:'先煮米再放南瓜，米粒才能充分开花，粥底更绵滑。'},
+    {title:'加南瓜压成泥', sec:900, img:'assets/nanguazhou-s3.jpg',
+     text:'放入南瓜块继续小火煮 15 分钟，用木勺把软烂的南瓜压成泥，和米粥搅匀。',
+     tip:'喜欢有颗粒感就少压几下；给老人小孩喝就压得细一点。'},
+    {title:'熬稠焖好出锅', sec:180, img:'assets/nanguazhou-s4.jpg',
+     text:'熬到粥呈金黄色、浓稠挂勺，尝一下甜度，一般不额外加糖；关火焖 3 分钟盛碗。',
+     tip:'太稀就开盖小火再收 5 分钟，期间不停搅动防糊底。'}
+  ],
+  tips:[
+    '南瓜本身有甜味，不用加糖，宝宝和老人也适合。',
+    '想要奶香，关火后加半盒牛奶搅匀，但别在沸水里加，容易起花。',
+    '南瓜皮削干净，靠皮部分比较硬，煮不烂影响口感。'
+  ],
+  fails:[
+    ['粥有生米味','大米没煮开花就放南瓜。先把米熬 20 分钟，再放南瓜。'],
+    ['粥太稀','南瓜出水或水放多了。开盖小火收汁，多搅几次。'],
+    ['糊底','放南瓜后没搅动。南瓜含糖容易沉底，转小火并勤搅。']
+  ]
+},
+{
+  id:'foxiaotiao', name:'佛跳墙', sub:'山海干货慢火封坛，一开盖满屋香',
+  cat:'厨神进阶', level:3, minutes:600, baseServes:6, calories:520,
+  cover:'assets/foxiaotiao.jpg', tags:['厨神','宴客','硬菜','需要耐心'],
+  ingredients:[
+    {g:'海味主料', items:[
+      {name:'干海参', qty:2, unit:'条', note:'提前 2 天泡发'},
+      {name:'干鲍鱼', qty:6, unit:'只', note:'提前 1 天泡发'},
+      {name:'花菇', qty:8, unit:'朵'},
+      {name:'干贝', qty:30, unit:'克'},
+      {name:'鹌鹑蛋', qty:12, unit:'个'}
+    ]},
+    {g:'高汤料', items:[
+      {name:'老母鸡', qty:0.5, unit:'只', note:'约 600 克'},
+      {name:'筒骨', qty:500, unit:'克'},
+      {name:'火腿', qty:100, unit:'克'}
+    ]},
+    {g:'调料', items:[
+      {name:'黄酒', qty:250, unit:'毫升'},
+      {name:'姜', qty:5, unit:'片'},
+      {name:'葱', qty:2, unit:'根'},
+      {name:'盐', qty:null, unit:'适量'}
+    ]}
+  ],
+  steps:[
+    {title:'提前泡发干货', sec:7200, img:'assets/foxiaotiao-s1.jpg',
+     text:'海参、鲍鱼、花菇、干贝分别用清水冷藏泡发：干贝花菇泡 4 小时，鲍鱼泡 24 小时，海参按包装说明煮泡 1 到 2 天，中途换水 2 到 3 次。',
+     tip:'泡发容器全程不能沾油，海参遇油容易化；放冰箱冷藏泡发更安全。'},
+    {title:'吊一锅清高汤', sec:7200, img:'assets/foxiaotiao-s2.jpg',
+     text:'老母鸡半只和筒骨冷水下锅焯水，煮出血沫后捞出冲净；加 3 升清水、姜片、葱结、火腿块，大火烧开转小火吊 2 小时，过滤出约 1.5 升高汤，加盐调味。',
+     tip:'全程保持小火微沸，汤才清；中途撇去浮油和浮沫，最后用细筛过滤。'},
+    {title:'海味分别预处理', sec:600, img:'assets/foxiaotiao-s3.jpg',
+     text:'海参切段，鲍鱼刷净划十字花刀，花菇去蒂，鹌鹑蛋煮熟剥壳，火腿切薄片；海参、鲍鱼、花菇分别用高汤加姜片和少许黄酒煮 2 分钟去腥。',
+     tip:'每样先焯煮去腥，最后一起炖才不会浑汤；鲍鱼划花刀更入味。'},
+    {title:'分层码入陶坛', sec:300, img:'assets/foxiaotiao-s4.jpg',
+     text:'深陶坛底部铺姜片葱段，依次码入花菇、干贝、火腿、鹌鹑蛋、海参、鲍鱼，轻轻压实；沿坛边缓缓注入高汤到八分满，淋 100 毫升黄酒。',
+     tip:'耐炖的放下面，海参鲍鱼放上面保持形状完整；汤别灌满，炖时会溢出。'},
+    {title:'封坛隔水慢炖', sec:9000, img:'assets/foxiaotiao-s5.jpg',
+     text:'坛口盖一张荷叶或耐高温保鲜膜，再压上坛盖；放入大蒸锅隔水炖 2.5 到 3 小时，中途补开水保持水位，关火再焖 20 分钟。开坛撇油，尝味补盐。',
+     tip:'蒸锅水要一直有，别烧干；时间紧可用高压锅，上汽后转小火压 40 分钟，再焖 20 分钟。'}
+  ],
+  tips:[
+    '干货泡发是成败关键，提前两天准备，容器和手都不能沾油。',
+    '高汤一次多做点，多的分袋冷冻，下次做汤菜直接取用。',
+    '不用追求食材贵，选 4 到 5 样喜欢的干货也能做出好味道。'
+  ],
+  fails:[
+    ['汤浑腥味重','干货没焯水去腥，或高汤火太大滚浑了。每样先焯煮，高汤全程小火。'],
+    ['海参化掉没口感','泡发时沾了油，或炖太久。泡发全程无油，最后 30 分钟再下海参也行。'],
+    ['味道寡淡','高汤太少或盐不够。出锅前先尝汤再补盐，别一开始放太咸。']
+  ]
+},
+{
+  id:'songshuguiyu', name:'松鼠鳜鱼', sub:'刀工、油温、糖醋汁一次到位，宴客硬菜',
+  cat:'厨神进阶', level:3, minutes:70, baseServes:4, calories:480,
+  cover:'assets/songshuguiyu.jpg', tags:['厨神','宴客','硬菜','酸甜'],
+  ingredients:[
+    {g:'主料', items:[{name:'鳜鱼', qty:1, unit:'条', note:'约 750 克'}]},
+    {g:'腌鱼料', items:[
+      {name:'姜', qty:4, unit:'片'},
+      {name:'葱', qty:1, unit:'根'},
+      {name:'料酒', qty:1, unit:'汤匙'},
+      {name:'盐', qty:null, unit:'少许'}
+    ]},
+    {g:'裹粉与炸油', items:[
+      {name:'干淀粉', qty:150, unit:'克'},
+      {name:'食用油', qty:1000, unit:'毫升', note:'炸鱼用，可回收'}
+    ]},
+    {g:'糖醋汁', items:[
+      {name:'番茄酱', qty:4, unit:'汤匙'},
+      {name:'白糖', qty:3, unit:'汤匙'},
+      {name:'白醋', qty:2, unit:'汤匙'},
+      {name:'清水', qty:5, unit:'汤匙'},
+      {name:'水淀粉', qty:2, unit:'汤匙'},
+      {name:'松子仁', qty:20, unit:'克', note:'提前炒香'}
+    ]}
+  ],
+  steps:[
+    {title:'去骨改十字花刀', sec:1200, img:'assets/songshuguiyu-s1.jpg',
+     text:'鳜鱼去鳞去内脏，冲洗到没有血水，剁下鱼头；刀贴脊骨片下两侧鱼肉，剔净小刺；鱼肉皮朝下，先斜切再直切十字花刀，深至鱼皮但不切破。',
+     tip:'刀距约 0.8 厘米，新手可请鱼摊帮忙去骨；鱼皮一定不能切断，炸的时候才不散。'},
+    {title:'腌制后拍满干粉', sec:600, img:'assets/songshuguiyu-s2.jpg',
+     text:'鱼头鱼身用姜片、葱段、料酒和少许盐抓匀腌 10 分钟；挑出葱姜，用厨房纸吸干水分，花刀缝里也均匀拍满干淀粉，再抖掉多余粉。',
+     tip:'粉要拍匀且抖掉余粉，炸出来花纹才粒粒分明，油也不容易糊。'},
+    {title:'六成油温炸定型', sec:240, img:'assets/songshuguiyu-s3.jpg',
+     text:'锅中倒油烧至六成热，筷子插进去周围冒小泡；手提鱼尾把鱼身慢慢浸入油中，先炸 10 秒定型，再整个放下，中火炸 3 到 4 分钟至金黄酥脆后捞出。',
+     tip:'下锅时鱼皮朝上、花刀朝外，用勺舀热油淋鱼身帮助花纹张开；油温不够会吸油。'},
+    {title:'复炸摆盘', sec:180, img:'assets/songshuguiyu-s4.jpg',
+     text:'油温升到七成热，下鱼头炸熟，鱼身复炸 30 秒到外壳硬挺金黄，捞出沥油；鱼头朝上、鱼身花纹朝外摆入长盘。',
+     tip:'复炸逼出水分更酥脆，颜色变深马上捞出，别炸焦。'},
+    {title:'熬糖醋汁浇鱼', sec:240, img:'assets/songshuguiyu-s5.jpg',
+     text:'锅留少许底油，下番茄酱小火炒出红油，加白糖、白醋、清水和一小撮盐煮开，淋水淀粉勾薄芡，熬到冒大泡、勺背能挂住汁；撒松子仁，趁热均匀浇在鱼身上。',
+     tip:'汁要最后熬、趁热浇，芡别太稠；酸甜度尝一下，按自己口味微调糖醋。'}
+  ],
+  tips:[
+    '这道菜最考验刀工，鱼皮不能切破，花刀深浅要一致。',
+    '炸鱼和熬汁最好同时进行，鱼刚出锅就浇热汁最酥。',
+    '没有鳜鱼可以用鲈鱼代替，但肉质没鳜鱼细嫩。'
+  ],
+  fails:[
+    ['鱼肉散了不成形','花刀切破鱼皮或粉没拍匀。刀深至皮即停，花刀缝里也要拍到粉。'],
+    ['外皮不酥回软','油温低或没复炸，也可能是汁太早浇。复炸 30 秒，吃前再浇汁。'],
+    ['糖醋汁太稠或太稀','水淀粉一次倒太多会糊。先勾薄芡，不够稠再少量补；太稠加一点热水调开。']
+  ]
+},
+{
+  id:'dongporou', name:'东坡肉', sub:'慢火焖到酥而不碎，肥而不腻入口即化',
+  cat:'厨神进阶', level:3, minutes:180, baseServes:4, calories:620,
+  cover:'assets/dongporou.jpg', tags:['厨神','宴客','硬菜','需要耐心'],
+  ingredients:[
+    {g:'主料', items:[{name:'带皮五花肉', qty:1000, unit:'克', note:'选肥瘦相间五层肉'}]},
+    {g:'调料', items:[
+      {name:'黄酒', qty:500, unit:'毫升'},
+      {name:'生抽', qty:80, unit:'毫升'},
+      {name:'老抽', qty:20, unit:'毫升'},
+      {name:'冰糖', qty:60, unit:'克'},
+      {name:'姜', qty:1, unit:'大块', note:'切片'},
+      {name:'葱', qty:1, unit:'把', note:'切长段'}
+    ]}
+  ],
+  steps:[
+    {title:'焯水切成方块', sec:900, img:'assets/dongporou-s1.jpg',
+     text:'整块带皮五花肉皮朝上，冷水下锅加姜片和料酒焯 10 分钟，捞出用温水冲洗干净；切成约 5 厘米见方的大块。',
+     tip:'焯水后再切，肉块不易变形；切大块久炖才不散，别切太小。'},
+    {title:'棉绳十字捆扎', sec:300, img:'assets/dongporou-s2.jpg',
+     text:'每块肉皮朝下，用泡软的棉绳呈十字捆扎紧实，系成活结，炖好后一拉就能解开。',
+     tip:'棉绳捆紧能保持方块完整；没有棉绳可用粽叶条代替。'},
+    {title:'砂锅垫底码肉', sec:420, img:'assets/dongporou-s3.jpg',
+     text:'砂锅底部铺满葱段和姜片，肉块皮朝下整齐码放，撒入冰糖，淋生抽和老抽，倒入黄酒至没过肉块一半以上，不够就补少量热水。',
+     tip:'尽量用黄酒不加水，酒香更浓；汤至少没过肉块 2/3，中途别让肉露出来。'},
+    {title:'小火慢焖九十分钟', sec:5400, img:'assets/dongporou-s4.jpg',
+     text:'大火烧开后撇去浮沫，盖盖转最小火焖 90 分钟；把肉翻面让皮朝上，再焖 30 分钟，筷子能轻松插透即可。',
+     tip:'砂锅保温强，火一定要小；中途汤少了补少量开水，别加冷水。'},
+    {title:'收汁再蒸更酥糯', sec:1200, img:'assets/dongporou-s5.jpg',
+     text:'取出肉块解开棉绳，皮朝上放进小盅；原汤撇去浮油后大火收浓，浇在肉上，再上锅大火蒸 15 分钟。',
+     tip:'最后蒸一遍，肉皮更透亮、肥肉入口即化；收汁时勤搅防糊。'}
+  ],
+  tips:[
+    '选肉看层次，五层分明的带皮五花最合适，太瘦会柴。',
+    '黄酒别省，酒香能解腻；没有黄酒可用花雕酒。',
+    '一次多做几盅，冷藏可放 2 天，吃前蒸热更入味。'
+  ],
+  fails:[
+    ['肉块散了','没捆绳或炖时火太大翻滚。棉绳捆紧，全程小火微沸。'],
+    ['肥肉腻口','炖的时间不够或没蒸透。至少焖 2 小时，出锅前再蒸 15 分钟。'],
+    ['味道发苦','冰糖炒焦或收汁糊锅。糖直接撒在肉上不用炒糖色，收汁时小火勤搅。']
+  ]
+},
+{
+  id:'wensidoufu', name:'文思豆腐', sub:'刀工挑战，豆腐细如发丝，清汤鲜掉眉毛',
+  cat:'厨神进阶', level:3, minutes:50, baseServes:4, calories:160,
+  cover:'assets/wensidoufu.jpg', tags:['厨神','宴客','刀工','清淡'],
+  ingredients:[
+    {g:'主料', items:[{name:'嫩豆腐', qty:300, unit:'克', note:'选最嫩的内酯豆腐'}]},
+    {g:'配料', items:[
+      {name:'熟火腿', qty:50, unit:'克'},
+      {name:'泡发香菇', qty:3, unit:'朵'},
+      {name:'青菜叶', qty:2, unit:'片'}
+    ]},
+    {g:'汤底与调料', items:[
+      {name:'清鸡汤', qty:1000, unit:'毫升', note:'没有可用清水加少许鸡精'},
+      {name:'盐', qty:null, unit:'适量'},
+      {name:'白胡椒粉', qty:null, unit:'少许'},
+      {name:'水淀粉', qty:2, unit:'汤匙'}
+    ]}
+  ],
+  steps:[
+    {title:'所有配料切细丝', sec:600, img:'assets/wensidoufu-s1.jpg',
+     text:'熟火腿、泡发香菇、青菜叶分别切成极细的丝；嫩豆腐取中间最平整的一块，切去四边老皮备用。',
+     tip:'配料切得越细越好，最好和豆腐丝粗细差不多；刀和砧板先冲湿防粘。'},
+    {title:'豆腐片薄再切丝', sec:900, img:'assets/wensidoufu-s2.jpg',
+     text:'刀刃沾水，先把豆腐轻轻片成薄片，再叠起来切成细丝；切好的豆腐丝连刀背一起放进清水中，轻轻拨散。',
+     tip:'片刀要稳，刀刃常沾水防粘；切得慢没关系，千万别用力按碎豆腐。'},
+    {title:'高汤烧开下配料', sec:240, img:'assets/wensidoufu-s3.jpg',
+     text:'锅中倒入清鸡汤大火烧开，加少许盐和白胡椒粉，下火腿丝、香菇丝和青菜丝煮 1 分钟。',
+     tip:'汤保持微沸就好，不要大滚，否则后面下豆腐丝容易冲散。'},
+    {title:'滑入豆腐丝轻推', sec:120, img:'assets/wensidoufu-s4.jpg',
+     text:'把泡散的豆腐丝用漏勺轻轻滑入汤中，用勺背沿着锅边慢慢推两下，让豆腐丝自然散开，小火煮 1 分钟。',
+     tip:'千万别用勺搅拌，豆腐丝一搅就断成一团；用勺背轻推。'},
+    {title:'薄芡托起出锅', sec:120, img:'assets/wensidoufu-s5.jpg',
+     text:'淋入水淀粉，边淋边用勺背轻推，汤呈薄芡、豆腐丝悬浮在汤中即可关火，盛入汤碗。',
+     tip:'芡要薄，能托住豆腐丝就行；芡太稠会糊成一团，失去清汤口感。'}
+  ],
+  tips:[
+    '刀工是这道菜的灵魂，先练片薄片，再练切细丝，切不好也能做成豆腐羹。',
+    '内酯豆腐最嫩但易碎，动作一定要轻；也可以用嫩豆腐代替。',
+    '汤底用鸡汤最鲜，没有就用清水加少许盐和鸡精，别放酱油以免汤色发黑。'
+  ],
+  fails:[
+    ['豆腐丝全断了','用勺搅拌或豆腐太老。用勺背轻推，选内酯豆腐。'],
+    ['汤浑浊发粘','芡太稠或火太大。水淀粉分两次淋，薄薄一层就够。'],
+    ['豆腐有豆腥味','汤里没放姜或胡椒粉。鸡汤里加一片姜，出锅前撒少许白胡椒粉。']
+  ]
 }
 ];
 
 /* 2.0.2：简体中文是数据源；切到繁體中文时换成内置的繁体数据（由构建脚本用 OpenCC 生成），切回即还原 */
 const BUILTIN_CN = BUILTIN;
+
+/* 2.3.0 新增：新手三餐指南（独立于菜谱，点击可跳转到推荐菜谱） */
+let GUIDES_CN = [
+  {
+    id:'zaocan', name:'早饭怎么吃', sub:'10 到 20 分钟，热乎、顶饱、不费脑', badge:'早餐指南',
+    cover:'assets/xiaomizhou.jpg', minutes:15,
+    intro:'早饭不用做得很复杂，记住一个搭配公式：一份主食 + 一份蛋白质 + 一点蔬菜或水果。主食给脑子供能，鸡蛋、牛奶或豆制品顶饱，蔬菜水果补维生素。',
+    combos:[
+      {title:'小米粥 + 蒸蛋羹 + 凉拌黄瓜', time:'15 分钟', desc:'暖胃清淡，一口粥一口蛋，老人小孩都适合。', ids:['xiaomizhou','zhengdangeng','liangbanhuanggua']},
+      {title:'煮面条 + 荷包蛋 + 烫青菜', time:'10 分钟', desc:'一人食最快，一锅水煮面顺便烫菜、卧个鸡蛋。', ids:['zhushuimian']},
+      {title:'白米粥 + 蒸蛋羹 + 小咸菜', time:'20 分钟', desc:'肠胃不舒服时的稳妥选择，清淡不刺激。', ids:['baizhou','zhengdangeng']}
+    ],
+    steps:[
+      {title:'先烧水或开蒸锅', text:'早上时间紧，第一步先把水烧上：煮粥、煮面、蒸蛋都要用热水，水烧开后再做别的。'},
+      {title:'粥可以前一晚准备', text:'前一晚把米淘好加水放冰箱冷藏浸泡，或用电饭煲预约煮粥，早上起来直接吃，省 20 分钟。'},
+      {title:'顺手蒸一碗蛋羹', text:'等粥或面的时候，打两个鸡蛋加 1.5 倍温水搅匀，上锅蒸 8 到 10 分钟，不用盯着。'},
+      {title:'补一份蔬菜或水果', text:'洗根黄瓜、切个番茄或抓一把小青菜烫熟，早饭就齐了。来不及就带个苹果出门。'}
+    ],
+    tips:[
+      '别只喝白粥，配个鸡蛋或一杯牛奶更顶饱，上午不容易饿。',
+      '早上没胃口就做清淡的，小米粥、蒸蛋羹都不油腻。',
+      '赶时间可以前一晚煮好茶叶蛋或蒸好红薯，早上热一下就能吃。'
+    ]
+  },
+  {
+    id:'wucan', name:'午饭怎么吃', sub:'一荤一素一主食，吃饱不犯困', badge:'午餐指南',
+    cover:'assets/fanqie.jpg', minutes:25,
+    intro:'午饭要吃饱，也要吃得均衡：一荤一素一主食是最好记的搭配。主食给下午供能，荤菜补蛋白质，素菜补纤维和维生素。油盐别太重，下午才不容易犯困。',
+    combos:[
+      {title:'番茄炒蛋 + 蒜蓉西兰花 + 蒸大米饭', time:'25 分钟', desc:'酸甜开胃、颜色好看，新手第一套完整午饭。', ids:['fanqiechaodan','xilanhua','zhengmifan']},
+      {title:'可乐鸡翅 + 蒜蓉西兰花 + 蒸大米饭', time:'35 分钟', desc:'有肉有菜，汤汁拌饭很香，周末或带饭都合适。', ids:['kelejichi','xilanhua','zhengmifan']},
+      {title:'葱油拌面 + 蒸蛋羹', time:'15 分钟', desc:'一个人吃不想炒菜时，十分钟搞定一顿热午饭。', ids:['congyoubanmian','zhengdangeng']}
+    ],
+    steps:[
+      {title:'先蒸米饭', text:'先把米淘好放进电饭煲按煮饭键，再去洗菜切菜，米饭好了菜也差不多好了。'},
+      {title:'先把素菜洗切好', text:'青菜泡洗、西兰花拆小朵，切好蒜末。配菜准备好，下锅就不手忙脚乱。'},
+      {title:'先炒素菜再炒荤菜', text:'素菜快、凉了也不怕，先炒西兰花盛出；再炒番茄炒蛋或鸡翅，锅不用多洗。'},
+      {title:'少油少盐，吃饱不撑', text:'每道菜用 1 到 2 汤匙油就够了，盐最后放。米饭一碗，菜和肉各占一半。'}
+    ],
+    tips:[
+      '带饭的话，菜和饭分开装，青菜别炒太熟，中午热一下刚好。',
+      '午饭别只吃面或只吃盖饭，加个鸡蛋和一份青菜更均衡。',
+      '番茄炒蛋、蒜蓉西兰花都是 15 分钟内能好的菜，工作日优先选快的。'
+    ]
+  },
+  {
+    id:'wancan', name:'晚饭怎么吃', sub:'七分饱、少油少盐，清淡好消化', badge:'晚餐指南',
+    cover:'assets/luyu.jpg', minutes:30,
+    intro:'晚上活动少，晚饭吃七分饱就好：主食减半，多蔬菜，配一点鱼、蛋或豆腐这类好消化的蛋白质，少油炸、少重辣。尽量在睡前 3 小时吃完。',
+    combos:[
+      {title:'清蒸鲈鱼 + 蒜蓉西兰花 + 白米粥', time:'30 分钟', desc:'高蛋白、低油脂，鱼和蔬菜都清淡，晚上吃无负担。', ids:['qingzhengluyu','xilanhua','baizhou']},
+      {title:'番茄炒蛋 + 西红柿鸡蛋汤 + 半碗米饭', time:'20 分钟', desc:'有菜有汤，番茄酸甜开胃，晚饭不想吃太油就选它。', ids:['fanqiechaodan','xihongshitang','zhengmifan']},
+      {title:'蚝油生菜 + 蒸蛋羹 + 小米粥', time:'20 分钟', desc:'全素也好吃，生菜脆、蛋羹嫩、小米粥暖胃，适合老人。', ids:['haoyoushengcai','zhengdangeng','xiaomizhou']}
+    ],
+    steps:[
+      {title:'先定时间和份量', text:'尽量在睡前 3 小时吃完；米饭盛半碗，菜比中午多一点，肉和鱼一小份就够。'},
+      {title:'优先蒸、煮、焯', text:'晚饭多用蒸锅和开水：蒸鱼、蒸蛋、焯青菜，既能少放油，也不用一直站在锅边。'},
+      {title:'清淡调味', text:'少放盐、酱油和辣椒，用葱姜、蒜末、少许蚝油提味即可，晚上不容易口渴。'},
+      {title:'吃完别马上躺下', text:'收拾碗筷、下楼走 10 分钟或站一会，给肠胃一点消化时间。'}
+    ],
+    tips:[
+      '晚饭不是不吃，而是吃得清淡、吃七分饱，主食减半就好。',
+      '宵夜实在饿可以喝半碗小米粥或一杯温牛奶，别吃烧烤和泡面。',
+      '中午吃多了，晚上就选粥或蒸蛋配青菜，给肠胃放个假。'
+    ]
+  }
+];
+let GUIDES = GUIDES_CN;
 
 /* ---------------- 存储 ---------------- */
 const LS = {
@@ -3147,7 +3684,9 @@ let settings = Object.assign({fs:1, contrast:0, auto:0, cookread:1, rate:0.95, m
   /* 2.1.0 新增：语音模式（offline 内置离线 / online 在线联网）；账号云同步（均为可选，不选不联网） */
   ttsMode:'offline', cloudToken:'', cloudUser:'', cloudEmail:'', cloudExp:0, cloudLast:0,
   /* 2.2.0 新增：自动检查更新（默认开，只查版本号可关）、镜像源加速（默认开，可关）、首次升级告知、设置分组展开状态 */
-  autoUpdate:1, mirrorAccel:1, updNotice:0, setOpen:{voice:1}}, LS.get('settings', {}));
+  autoUpdate:1, mirrorAccel:1, updNotice:0, setOpen:{voice:1},
+  /* 2.3.0 新增：新手指引完成状态（老用户沿用默认 1，不打扰；新装用户首次走完后置 1） */
+  guideDone:1}, LS.get('settings', {}));
 if(!settings.setOpen || typeof settings.setOpen !== 'object') settings.setOpen = {voice:1};
 /* 做菜进度：中途退出也能接着做（只记"做了一半"的菜） */
 let prog = LS.get('prog', {});
@@ -3175,7 +3714,7 @@ function resumeIndex(r){
 
 const state = {
   view:'home', id:null, q:'', cat:'全部', tab:settings.tab || 'fav',
-  scale:{}, gmode:'ing', gid:null, speaking:false, limit:60, ci:0
+  scale:{}, gmode:'ing', gid:null, guideId:'zaocan', speaking:false, limit:60, ci:0
 };
 
 function all(){ return BUILTIN.concat(custom); }
@@ -3241,6 +3780,11 @@ const I18N = {
       const r = cnById[id]; if(!r) return;
       if(rc[id].n) base[r.name] = rc[id].n;
       if(rc[id].s) base[r.sub] = rc[id].s;
+    });
+    GUIDES_CN.forEach(g=>{
+      const t = rc[g.id]; if(!t) return;
+      if(t.n) base[g.name] = t.n;
+      if(t.s) base[g.sub] = t.s;
     });
     this.enMap = base;
     this.hantMap = {};
@@ -3326,6 +3870,12 @@ const I18N = {
       {re:/^清空采购清单（(\d+) 项）$/, en:'Clear shopping list ($1 items)', tw:'清空採購清單（$1 項）'},
       {re:/^收藏、采购清单、自建菜谱和设置共 (.+)$/, en:'Favorites, shopping list, custom recipes and settings: $1', tw:'收藏、採購清單、自建菜譜和設定共 $1'},
       {re:/^(\d+) 道家常菜 · 大字大图 · 每步都能读出来$/, en:'$1 home dishes · big text & photos · every step read aloud', tw:'$1 道家常菜 · 大字大圖 · 每步都能讀出來'},
+      /* 2.3.0 新手/厨神栏目、三餐指南与指引按钮 */
+      {re:/^(\d+) 道家常菜 · 新手到厨神 · 每步都能读出来$/, en:'$1 home dishes · beginner to master · every step read aloud', tw:'$1 道家常菜 · 新手到廚神 · 每步都能讀出來'},
+      {re:/^约 (.+) · 看搭配和步骤 ›$/, en:(m,self)=>'About '+self.tr(m[1])+' · see combos & steps ›', tw:(m,self)=>'約 '+self.tr(m[1])+' · 看搭配和步驟 ›'},
+      {re:/^(\d+) 套$/, en:'$1 combos', tw:'$1 套'},
+      {re:/^(\d+) 篇指南$/, en:'$1 guides', tw:'$1 篇指南'},
+      {re:/^(\d+) 道零失败$/, en:'$1 easy wins', tw:'$1 道零失敗'},
       {re:/^包含 (\d+) 道你导入的菜谱$/, en:'Includes $1 recipes you imported', tw:'包含 $1 道你匯入的菜譜'},
             {re:/^(\d+) 道家常菜，一步一图一语音。声音、计时、字大，一个人也能把饭做好。$/, en:'$1 home dishes — one photo and one voice per step. Voice, timers, big text: you can cook a good meal on your own.', tw:'$1 道家常菜，一步一圖一語音。聲音、計時、字大，一個人也能把飯做好。'},
       {re:/^(\d+) 道家常菜，一步一图一语音。.*$/, en:(m)=>m[1]+' home dishes — one photo and one voice per step.', tw:(m)=>m[1]+' 道家常菜，一步一圖一語音。'}
@@ -3449,6 +3999,7 @@ if(typeof MutationObserver !== 'undefined'){
 function applyLang(){
   const l = settings.lang || 'zh-CN';
   BUILTIN = (l === 'zh-TW' && window.ZS_HANT_BUILTIN) ? window.ZS_HANT_BUILTIN : BUILTIN_CN;
+  GUIDES = (l === 'zh-TW' && window.ZS_HANT_GUIDES) ? window.ZS_HANT_GUIDES : GUIDES_CN;
   I18N.setLang(l);
   document.documentElement.lang = (l === 'zh-TW') ? 'zh-Hant' : l;
   document.documentElement.setAttribute('data-lang', l);
@@ -3888,12 +4439,160 @@ function askPerms(){
   finishWelcome();
 }
 function finishWelcome(){
+  const firstRun = !settings.welcome;
   settings.welcome = 1;
+  if(firstRun){ settings.guideDone = 0; settings.updNotice = 1; }
   LS.set('settings', settings);
-  state.view = 'home';
+  state.view = 'home'; state.cat = '全部'; state.q = ''; state.limit = 60;
   render();
-  setTimeout(maybeShowUpdateNotice, 700);
+  if(firstRun){ setTimeout(function(){ if(!TUT.active) TUT.start(); }, 650); }
+  else setTimeout(maybeShowUpdateNotice, 700);
 }
+
+/* ---------------- 2.3.0 新用户分步指引（带语音播报，可跳过，可重学） ---------------- */
+const TUT = {
+  active:false, i:0, voiceOn:true, steps:[],
+  t(v){ return (settings.lang === 'en') ? v.en : v.zh; },
+  lbl(zh, en){ return (settings.lang === 'en') ? en : zh; },
+  build(){
+    return [
+      {
+        target:'.home-top',
+        setup(){ state.view='home'; state.cat='全部'; state.q=''; state.tab=settings.tab||'fav'; },
+        title:{zh:'欢迎来到掌勺', en:'Welcome to Zhangshao'},
+        text:{zh:'这里是菜谱首页。顶部可以点「大字」放大字号，也能直接搜菜名或食材，比如搜“五花肉”。下面一行是分类和「随便来一道」，不知道吃什么就让软件帮你选。', en:'This is the recipe home. Tap Big Text at the top to enlarge text, or search by dish or ingredient — try “pork belly”. Below are categories and Surprise Me when you cannot decide.'}
+      },
+      {
+        target:'.paths',
+        setup(){ state.view='home'; state.cat='全部'; state.q=''; },
+        title:{zh:'新手入门和厨神进阶', en:'Beginner and Master tracks'},
+        text:{zh:'零基础先去「新手入门」：蒸大米饭、煮面条、白粥、小米粥、南瓜粥，还有早饭、午饭、晚饭怎么搭配的指南。想挑战硬菜就进「厨神进阶」：佛跳墙、松鼠鳜鱼、东坡肉、文思豆腐。', en:'Start with Beginner for steamed rice, boiled noodles, rice and millet congee, plus breakfast, lunch and dinner guides. Ready for a challenge? Open Master for Buddha Jumps Over the Wall, Squirrel Mandarin Fish, Dongpo Pork and Wensi Tofu.'}
+      },
+      {
+        target:'.guide-hero',
+        setup(){ state.guideId='zaocan'; state.view='guide'; },
+        title:{zh:'三餐指南怎么用', en:'How meal guides work'},
+        text:{zh:'这是早饭指南：先告诉你搭配公式，再给三套照着就能做的组合，点配菜圆片就能直接看那道菜的做法。下面还有省时步骤和小贴士，点「听指南」可以整篇朗读。', en:'This is the breakfast guide: it gives a simple pairing formula, three ready-to-cook combos you can tap for recipes, plus time-saving steps and tips. Tap Listen to read the whole guide aloud.'}
+      },
+      {
+        target:'.metabar',
+        setup(){ state.id='fanqiechaodan'; state.view='recipe'; },
+        title:{zh:'菜谱详情页', en:'Recipe details'},
+        text:{zh:'每道菜都有封面、耗时、难度、份量和热量。往下是食材清单和一步一图的步骤。中间「开始做菜」进入大字做菜模式，「听全文」可以边听边做，还能收藏、加入采购清单或复制发给家人。', en:'Each recipe shows cover, time, difficulty, servings and calories. Below are ingredients and photo steps. Start Cooking opens the large-text cook mode; Listen reads the whole recipe; you can also favorite, add ingredients to the shopping list or copy and share.'}
+      },
+      {
+        target:'.ck-body',
+        setup(){ state.id='fanqiechaodan'; state.ci=0; state.view='cook'; },
+        title:{zh:'做菜模式：一步一屏', en:'Cook mode: one step per screen'},
+        text:{zh:'做菜时手上沾油不用点屏幕：按手机侧面的音量键，或者整屏左右滑动就能翻步骤；翻到哪一步就自动念哪一步。需要等待的步骤会显示「计时」按钮，到点响铃震动。步骤图点一下能放大。', en:'No need to touch the screen with oily hands: use the phone volume keys or swipe left and right to change steps, and the current step is read aloud. Timed steps show a Timer button that rings and vibrates; tap a step photo to zoom.'}
+      },
+      {
+        target:'.graphwrap',
+        setup(){ state.gid='fanqiechaodan'; state.gmode='ing'; state.view='graph'; },
+        title:{zh:'菜谱图谱', en:'Recipe graph'},
+        text:{zh:'底部「图谱」能把一道菜的食材和同类做法画成一张图，点圆圈就能跳转；切到「步骤流程」还能一眼看清整道菜的先后顺序，学做菜时特别直观。', en:'The Graph tab maps a dish’s ingredients and similar recipes; tap any circle to jump. Switch to Step Flow to see the whole cooking sequence at a glance.'}
+      },
+      {
+        target:'.seg',
+        setup(){ state.tab='fav'; state.view='mine'; },
+        title:{zh:'我的厨房', en:'My Kitchen'},
+        text:{zh:'底部「我的」里，收藏保存喜欢的菜，采购清单自动汇总要买的食材，还能导入自己的拿手菜。这里也放设置入口；不登录也完全能用，数据都保存在这台手机里。', en:'In My Kitchen you can keep favorites, collect ingredients in the shopping list and import your own recipes. Settings also lives here. No account is needed; your data stays on this phone.'}
+      },
+      {
+        target:'.set-hero',
+        setup(){ state.tab='set'; state.view='mine'; state.setQ=''; },
+        title:{zh:'设置页：六组功能随时可调', en:'Settings: six groups, all adjustable'},
+        text:{zh:'设置顶部是账号、语音模式和版本状态卡，下面可以直接搜设置。六组折叠分别是：朗读与语音、做菜偏好、显示与语言、账号与同步、数据与存储、更新与关于。声音乐意离线就离线，乐意联网就联网；账号乐意注册就注册，不注册也完全能用。三语言、深色模式、字号和指引重学都在这里。', en:'At the top of Settings are account, voice mode and version status, plus a search box. Six groups cover Voice, Cooking, Display & Language, Account & Sync, Data & Storage, and Updates & About. Voice can be offline or online; accounts are optional. Three languages, dark mode, text size and replaying this guide are all here.'}
+      },
+      {
+        target:null,
+        setup(){ state.view='home'; state.cat='全部'; state.q=''; state.tab=settings.tab||'fav'; state.limit=60; },
+        title:{zh:'默认离线，随时可以重新学习', en:'Offline by default — replay anytime'},
+        text:{zh:'掌勺默认完全离线：菜谱、图片和离线语音都在手机里，飞行模式也能用；只有你主动选择在线语音、登录账号或检查更新时才联网。隐私政策和开源许可见设置底部。以后想再听一遍指引，到「设置 → 显示与语言 → 重新学习一遍新手指引」即可。', en:'Zhangshao is fully offline by default: recipes, photos and offline voice live on the phone and work in airplane mode. It only goes online if you choose online voice, sign in or check for updates. Privacy and license links are at the bottom of Settings. To replay this guide, go to Settings → Display & Language → Relearn the guide.'}
+      }
+    ];
+  },
+  show(){
+    if(!this.steps.length) this.steps=this.build();
+    const st=this.steps[this.i]; if(!st) return;
+    try{ st.setup(); }catch(e){}
+    render();
+    this.paint();
+  },
+  paint(){
+    const st=this.steps[this.i]; if(!st) return;
+    const ov=$('#tut'), ui=$('#tutUI'); if(!ov || !ui) return;
+    ov.classList.remove('hide'); ov.setAttribute('aria-hidden','false');
+    ui.classList.remove('hide'); ui.setAttribute('aria-hidden','false');
+    document.body.classList.add('tut-on');
+    const n=this.steps.length;
+    $('#tutCount').textContent=(this.i+1)+' / '+n;
+    $('#tutDots').innerHTML=this.steps.map((_,k)=>'<i class="'+(k===this.i?'on':'')+'"></i>').join('');
+    $('#tutTitle').textContent=this.t(st.title);
+    $('#tutText').textContent=this.t(st.text);
+    const skip=$('#tutSkip');
+    if(skip){ skip.textContent=this.lbl('跳过指引 ×','Skip guide ×'); skip.setAttribute('aria-label', this.lbl('跳过指引','Skip guide')); }
+    const prev=$('#tutPrev');
+    if(prev){ prev.disabled=(this.i===0); prev.style.visibility=(this.i===0?'hidden':'visible'); prev.textContent=this.lbl('上一步','Back'); }
+    const next=$('#tutNext');
+    if(next){ next.textContent=(this.i===n-1)?this.lbl('完成指引','Finish'):this.lbl('下一步','Next'); }
+    const vb=$('#tutVoice');
+    if(vb){ vb.textContent=this.voiceOn?this.lbl('🔊 语音开','🔊 Voice on'):this.lbl('🔇 语音关','🔇 Voice off'); vb.classList.toggle('off', !this.voiceOn); }
+    $$('.tut-target').forEach(el=>el.classList.remove('tut-target'));
+    let tgt=null;
+    if(st.target){ try{ tgt=$(st.target); }catch(e){} }
+    if(tgt){
+      tgt.classList.add('tut-target');
+      setTimeout(function(){ try{ tgt.scrollIntoView({block:'center', behavior:'auto'}); }catch(e){} }, 80);
+    }
+    if(settings.lang === 'zh-TW'){ try{ I18N.apply(ui); }catch(e){} }
+    if(this.voiceOn){
+      const gi=this.i;
+      clearTimeout(this._vt);
+      this._vt=setTimeout(()=>{ if(this.active && this.i===gi && this.voiceOn) this.speak(); }, 520);
+    } else {
+      voice.stop();
+    }
+  },
+  speak(){
+    const st=this.steps[this.i]; if(!st) return;
+    voice.play([{text:sayJoin([st.title.zh, st.text.zh]), label:this.lbl('新手指引','Guide')}]);
+  },
+  start(){
+    this.steps=this.build(); this.active=true; this.i=0; this.voiceOn=true;
+    voice.stop();
+    this.show();
+  },
+  go(d){
+    if(!this.active) return;
+    const ni=this.i+d;
+    if(ni<0) return;
+    if(ni>=this.steps.length){ this.finish(false); return; }
+    this.i=ni; clearTimeout(this._vt); voice.stop(); this.show();
+  },
+  next(){ this.go(1); },
+  prev(){ this.go(-1); },
+  toggleVoice(){
+    this.voiceOn=!this.voiceOn;
+    if(this.voiceOn) this.speak(); else voice.stop();
+    const vb=$('#tutVoice');
+    if(vb){ vb.textContent=this.voiceOn?this.lbl('🔊 语音开','🔊 Voice on'):this.lbl('🔇 语音关','🔇 Voice off'); vb.classList.toggle('off', !this.voiceOn); }
+  },
+  finish(skipped){
+    if(!this.active) return;
+    this.active=false; clearTimeout(this._vt); voice.stop();
+    const ov=$('#tut'), ui=$('#tutUI');
+    if(ov){ ov.classList.add('hide'); ov.setAttribute('aria-hidden','true'); }
+    if(ui){ ui.classList.add('hide'); ui.setAttribute('aria-hidden','true'); }
+    $$('.tut-target').forEach(el=>el.classList.remove('tut-target'));
+    document.body.classList.remove('tut-on');
+    settings.guideDone=1; settings.welcome=1; LS.set('settings', settings);
+    state.view='home'; state.cat='全部'; state.q=''; state.tab=settings.tab||'fav'; state.limit=60;
+    render();
+    toast(skipped ? this.lbl('已跳过指引，设置里可以重新学习','Guide skipped — replay it anytime in Settings')
+                  : this.lbl('指引完成，随时可在设置里重新学习','Guide complete — replay it anytime in Settings'), 2800);
+  }
+};
 function viewWelcome(){
   const nof = NATIVE.perm.notif(), bat = NATIVE.perm.batt();
   const chip = ok => ok ? '<span class="ps ok">已开启</span>' : '<span class="ps no">未开启</span>';
@@ -3926,10 +4625,16 @@ function viewWelcome(){
   h += '</div>';
   return h;
 }
+function nbCatName(){ return settings.lang === 'zh-TW' ? '新手入門' : '新手入门'; }
+function chefCatName(){ return settings.lang === 'zh-TW' ? '廚神進階' : '厨神进阶'; }
 function viewHome(){
   const list = all();
-  const cats = ['全部'].concat(unique(list.map(r=>r.cat)));
-  const feat = dailyPick(list);
+  const nbCat = nbCatName(), chefCat = chefCatName();
+  if(state.cat === '新手入门' || state.cat === '新手入門') state.cat = nbCat;
+  if(state.cat === '厨神进阶' || state.cat === '廚神進階') state.cat = chefCat;
+  const fixedCats = [nbCat, chefCat];
+  const cats = ['全部'].concat(fixedCats).concat(unique(list.map(r=>r.cat)).filter(c=>fixedCats.indexOf(c)<0));
+  const feat = dailyPick(list.filter(r=>r.cat !== chefCat && r.cat !== '厨神进阶' && r.cat !== '廚神進階'));
   const hasCustom = custom.length > 0;
   const last = (state.q === '' && state.cat === '全部') ? lastCooked() : null;
   let h = '';
@@ -3939,7 +4644,7 @@ function viewHome(){
   h +=     '<button class="pill-btn '+(settings.fs>1?'on':'')+'" data-act="font">'+ico('book',15)+'<span>大字</span></button>';
   h +=   '</div>';
   h +=   '<h1 class="greet serif">'+esc(hourGreet())+'</h1>';
-  h +=   '<p class="sub">'+list.length+' 道家常菜 · 大字大图 · 每步都能读出来</p>';
+  h +=   '<p class="sub">'+list.length+' 道家常菜 · 新手到厨神 · 每步都能读出来</p>';
   h +=   '<div class="search">'+ico('search',18)+'<input id="q" type="search" placeholder="搜菜名或食材，比如 五花肉" value="'+esc(state.q)+'" /></div>';
   h += '</header>';
 
@@ -3949,6 +4654,48 @@ function viewHome(){
     h += '<button class="chip '+(state.cat===c?'on':'')+'" data-act="cat" data-c="'+esc(c)+'">'+esc(c)+'</button>';
   });
   h += '</div>';
+
+  if(state.q === '' && state.cat === '全部'){
+    h += '<div class="paths">'
+      + '<button class="path-card" data-act="cat" data-c="'+nbCat+'"><span class="pc-bg" style="background-image:url(assets/zhengmifan.jpg)"></span><span class="pc-in"><em>零基础</em><b>新手入门</b><small>蒸米饭 · 煮面条 · 熬稀饭 · 三餐指南</small><i>从第一顿饭学起 ›</i></span></button>'
+      + '<button class="path-card" data-act="cat" data-c="'+chefCat+'"><span class="pc-bg" style="background-image:url(assets/songshuguiyu.jpg)"></span><span class="pc-in"><em>有难度</em><b>厨神进阶</b><small>佛跳墙 · 松鼠鳜鱼 · 东坡肉 · 文思豆腐</small><i>挑战一桌硬菜 ›</i></span></button>'
+      + '</div>';
+  }
+
+  if(state.q === '' && state.cat === nbCat){
+    const nb = list.filter(r=>r.cat === nbCat || r.cat === '新手入门' || r.cat === '新手入門');
+    const easy = list.filter(r=>['fanqiechaodan','zhengdangeng','xilanhua','liangbanhuanggua'].indexOf(r.id) >= 0);
+    h += '<div class="path-intro"><h2 class="serif">新手入门</h2>'
+      + '<p>第一次下厨，先把米饭、面条和稀饭练熟。每道菜都有一步一图和语音播报，照着一屏一步做就不会手忙脚乱。</p>'
+      + '<span class="pi-tip">'+ico('sparkle',12)+' 建议顺序：蒸米饭 → 煮面条 → 稀饭 → 看三餐指南</span></div>';
+    h += '<div class="sec-title"><h2>先练基本功</h2><span id="cnt">'+nb.length+' 道</span></div>';
+    h += '<div class="grid" id="list">'+nb.map(cardHTML).join('')+'</div>';
+    h += '<div class="sec-title"><h2>三餐怎么安排</h2><span>'+GUIDES.length+' 篇指南</span></div>';
+    h += '<div class="guide-grid">'+GUIDES.map(guideCardHTML).join('')+'</div>';
+    if(easy.length){
+      h += '<div class="sec-title"><h2>学完再练手</h2><span>4 道零失败</span></div>';
+      h += '<div class="grid">'+easy.map(cardHTML).join('')+'</div>';
+    }
+    h += '<div style="height:24px"></div>';
+    return h;
+  }
+
+  if(state.q === '' && state.cat === chefCat){
+    const ch = list.filter(r=>r.cat === chefCat || r.cat === '厨神进阶' || r.cat === '廚神進階');
+    h += '<div class="path-intro"><h2 class="serif">厨神进阶</h2>'
+      + '<p>这几道菜需要耐心和基本功，准备时间较长，建议周末或请客时挑战。先把步骤完整看一遍、食材备齐再开火，按一屏一步慢慢来。</p>'
+      + '<span class="pi-tip">'+ico('sparkle',12)+' 挑战前准备：读完步骤、备齐食材、留足时间</span></div>';
+    h += '<div class="sec-title"><h2>挑战硬菜</h2><span id="cnt">'+ch.length+' 道</span></div>';
+    h += '<div class="grid" id="list">'+ch.map(cardHTML).join('')+'</div>';
+    h += '<section class="block" style="margin:14px 18px 0"><div class="block-h"><h2>挑战前的小提醒</h2></div>'
+      + '<ul class="tiplist">'
+      + '<li><i>1</i><span>佛跳墙要提前 1 到 2 天泡发干货，先确认家里容器和手都不沾油。</span></li>'
+      + '<li><i>2</i><span>松鼠鳜鱼刀工和油温都关键，可先让鱼摊帮忙去骨，炸的时候注意热油。</span></li>'
+      + '<li><i>3</i><span>东坡肉和文思豆腐都急不得，按步骤的时间来，别一直开大火。</span></li>'
+      + '</ul></section>';
+    h += '<div style="height:24px"></div>';
+    return h;
+  }
 
   if(state.q === '' && state.cat === '全部' && feat){
     h += '<div class="feature" data-act="open" data-id="'+feat.id+'">';
@@ -4005,6 +4752,21 @@ function filteredList(){
   return list;
 }
 
+function cardHTML(r){
+  return '<article class="rcard" data-act="open" data-id="'+r.id+'">'
+    + '<div class="rcard-img">'+coverHTML(r)
+    + '<span class="rcard-time">'+ico('clock',11)+fmtSec(r.minutes*60)+'</span></div>'
+    + '<div class="rcard-body"><h3 class="serif">'+esc(r.name)+'</h3>'
+    + '<p>'+esc(r.sub)+'</p>'
+    + '<div class="rcard-meta">'+diffDots(r.level)+'<span class="dot"></span><span>'+LEVEL[r.level]+'</span></div>'
+    + '</div></article>';
+}
+function guideCardHTML(g){
+  return '<button class="gcard" data-act="guide-open" data-id="'+g.id+'">'
+    + '<img src="'+g.cover+'" alt="'+esc(g.name)+'" loading="lazy" />'
+    + '<span class="gcard-tx"><em>'+esc(g.badge)+'</em><b class="serif">'+esc(g.name)+'</b>'
+    + '<small>'+esc(g.sub)+'</small><i>约 '+fmtSec((g.minutes||20)*60)+' · 看搭配和步骤 ›</i></span></button>';
+}
 function listCards(){
   let list = filteredList();
   const cnt = $('#cnt'); if(cnt) cnt.textContent = list.length + ' 道';
@@ -4013,20 +4775,47 @@ function listCards(){
   }
   const total = list.length, show = Math.min(total, state.limit);
   let h = '';
-  for(let i=0;i<show;i++){
-    const r = list[i];
-    h += '<article class="rcard" data-act="open" data-id="'+r.id+'">'
-      + '<div class="rcard-img">'+coverHTML(r)
-      + '<span class="rcard-time">'+ico('clock',11)+fmtSec(r.minutes*60)+'</span></div>'
-      + '<div class="rcard-body"><h3 class="serif">'+esc(r.name)+'</h3>'
-      + '<p>'+esc(r.sub)+'</p>'
-      + '<div class="rcard-meta">'+diffDots(r.level)+'<span class="dot"></span><span>'+LEVEL[r.level]+'</span></div>'
-      + '</div></article>';
-  }
+  for(let i=0;i<show;i++) h += cardHTML(list[i]);
   if(total > show){
     h += '<div class="morewrap"><button class="btn ghost" data-act="more" style="width:100%">'
       + '还有 ' + (total - show) + ' 道，点这里继续看</button></div>';
   }
+  return h;
+}
+
+/* ---------------- 视图：三餐指南 ---------------- */
+function viewGuideMeal(){
+  const g = GUIDES.find(x=>x.id === state.guideId) || GUIDES[0];
+  if(!g){ state.view='home'; return viewHome(); }
+  let h = '<div class="guide-hero">'
+    + '<img src="'+g.cover+'" alt="'+esc(g.name)+'" />'
+    + '<button class="hero-back" data-act="back" aria-label="返回">'+ico('back',20)+'</button>'
+    + '<div class="guide-hero-tx"><span class="feature-tag">'+ico('sparkle',11)+esc(g.badge)+'</span>'
+    + '<h1 class="serif">'+esc(g.name)+'</h1><p>'+esc(g.sub)+'</p></div></div>';
+  h += '<section class="block guide-intro"><p>'+esc(g.intro)+'</p>'
+    + '<div class="btnrow" style="margin:11px 0 0"><button class="btn ghost sm" data-act="guide-speak" data-id="'+g.id+'">'+ico('speaker',15)+' 听指南</button></div></section>';
+  h += '<div class="sec-title"><h2>推荐搭配</h2><span>'+g.combos.length+' 套</span></div>';
+  g.combos.forEach(function(c){
+    h += '<div class="combo-card"><div class="combo-h"><b>'+esc(c.title)+'</b><span>'+esc(c.time)+'</span></div>'
+      + '<p>'+esc(c.desc)+'</p><div class="combo-picks">';
+    (c.ids||[]).forEach(function(id){
+      const r = byId(id); if(!r) return;
+      h += '<button class="pick" data-act="open" data-id="'+r.id+'">'+coverHTML(r)+'<span>'+esc(r.name)+'</span></button>';
+    });
+    h += '</div></div>';
+  });
+  h += '<div class="sec-title"><h2>怎么做更省事</h2><span>'+g.steps.length+' 步</span></div>';
+  h += '<section class="block"><ol class="guide-steps">';
+  g.steps.forEach(function(s,i){
+    h += '<li><b>'+(i+1)+'</b><span><strong>'+esc(s.title)+'</strong>'+esc(s.text)+'</span></li>';
+  });
+  h += '</ol></section>';
+  h += '<div class="sec-title"><h2>小贴士</h2></div>';
+  h += '<section class="block"><ul class="tiplist">';
+  g.tips.forEach(function(t,i){ h += '<li><i>'+(i+1)+'</i><span>'+esc(t)+'</span></li>'; });
+  h += '</ul></section>';
+  h += '<div class="btnrow" style="padding:16px 18px 0"><button class="btn ghost" data-act="back" style="flex:1">返回上一页</button></div>';
+  h += '<div style="height:24px"></div>';
   return h;
 }
 
@@ -4327,7 +5116,7 @@ function graphSVG(r){
    - 前端只根据 state.badge 渲染红点 + 文字徽标（不只靠颜色）；
    - 设置页 6 组折叠 + 搜索全部在前端完成，不改原生。
    ========================================================= */
-const APP_VER = '2.2.0';
+const APP_VER = '2.3.0';
 const UPDATE = { state: null };
 function updBadgeOn(){ return !!(UPDATE.state && UPDATE.state.badge && UPDATE.state.latest); }
 function updBadgeLabel(){ return updBadgeOn() ? ('新版本 v' + UPDATE.state.latest) : ''; }
@@ -4588,6 +5377,7 @@ if(tab === 'set'){
       + [1,2,3].map(v=>'<button class="'+(settings.fs===v?'on':'')+'" data-act="fs" data-v="'+v+'">'+(v===1?'标准':v===2?'大':'超大')+'</button>').join('')
       + '</div></div>', '字体 字号 大小 font');
     dispHtml += it('<button class="set-row" data-act="toggle" data-k="contrast"><span class="st"><b>高对比度</b><span>光线暗或眼花时字更黑、底更亮</span></span>'+onOff(settings.contrast)+'</button>', '对比度 高对比度 contrast');
+    dispHtml += it('<button class="set-btn" data-act="tut-start"><b>重新学习一遍新手指引</b><span style="display:block;font-size:.72rem;color:var(--ink3);font-weight:400;margin-top:3px;line-height:1.5">带语音讲解，重新认识首页、新手/厨神栏目、做菜模式、图谱和设置（约 1 分钟，可随时右上角跳过）</span></button>', '指引 新手 教程 引导 重新学习 guide tutorial');
     h += grp('display', '显示与语言', langLabel + ' · ' + themeLabel + ' · ' + fsLabel, dispHtml);
 
     /* ---------- 4. 账号与同步（可选） ---------- */
@@ -4624,9 +5414,9 @@ if(tab === 'set'){
     updHtml += it('<button class="set-row" data-act="toggle" data-k="mirrorAccel"><span class="st"><b>使用镜像源加速</b><span>下载更新时优先走国内公共镜像，速度更快，但镜像方能看到你的 IP 和下载行为；关闭后只走官方 / GitHub 直连。所有源都强制 SHA-256 校验</span></span>'+onOff(settings.mirrorAccel!==0)+'</button>', '镜像 加速 源 下载 mirror');
     updHtml += it('<button class="set-row" data-act="check-update"><span class="st"><b>检查更新</b><span>'+esc(updSummary())+'</span></span><span id="updRowBadge">'+(updBadgeOn()?'<span class="ubadge">'+esc(updBadgeLabel())+'</span>':'')+'</span><span class="go">'+ico('chevron',14)+'</span></button>', '检查更新 新版本 红点 update check');
     updHtml += it('<div class="set-row"><span class="st"><b>默认完全离线，数据只存在这台手机上</b><span>菜谱、图片、离线语音全装在 App 里，飞行模式也能看、能听、能计时；只有你主动选择在线语音、登录账号、点检查更新，或打开了「自动检查更新」（默认开，可关）时才会联网</span></span></div>', '离线 隐私 offline');
-    updHtml += it('<div class="set-row" style="display:block"><span class="st"><b>开源与商用授权</b><span>源码公开，欢迎学习、修改和非商业分享；任何商业用途（上架、售卖、内购、广告、随商品分发等）须先取得作者书面授权，详见 LICENSE 与 README。</span></span>'
-      + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao">项目主页</button><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhuoshao/blob/main/LICENSE">许可协议</button><button class="btn ghost sm" data-act="ext" data-url="' + ZS_SERVER_CFG.privacyUrl + '">隐私政策</button></div></div>', '开源 商用 授权 许可 隐私 license privacy');
-    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.2.0：更新提醒红点与自动检查开关、以后再说忽略；多源下载、国内镜像与镜像开关、断点续传/暂停继续、移动网络二次确认、失败自动换源、SHA-256 强制校验；设置页重构为顶部状态卡 + 6 组折叠 + 搜索 + 大触控区；隐私政策同步更新。2.1.1：新增「注销账号并删除云端数据」与隐私政策；登录令牌改为哈希存库；检查更新先查官方接口、GitHub 兜底；在线语音中途失败不再播半句。2.1.0：可选「离线内置 / 在线联网」语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.2.0 changelog');
+    updHtml += it('<div class="set-row"><span class="st"><b>开源与商用授权</b><span>源码公开，欢迎学习、修改和非商业分享；任何商业用途（上架、售卖、内购、广告、随商品分发等）须事先取得项目方的书面同意，详见 LICENSE 与 README。</span></span>'
+      + '<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhangshao">项目主页</button><button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhangshao/blob/main/LICENSE">许可协议</button><button class="btn ghost sm" data-act="ext" data-url="' + ZS_SERVER_CFG.privacyUrl + '">隐私政策</button></div></div>', '开源 商用 授权 许可 隐私 license privacy');
+    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.3.0：新增「新手入门 / 厨神进阶」两大栏目；新手栏新增蒸大米饭、煮面条、白粥、小米粥、南瓜粥，以及早/午/晚饭搭配指南；厨神栏新增佛跳墙、松鼠鳜鱼、东坡肉、文思豆腐 4 道挑战硬菜（全部配封面与逐步图解）；新增带语音播报的新用户分步指引，右上角可跳过，完成或跳过后不再自动出现，设置里可重新学习；项目更名为 Zhangshao，隐私政策等作者署名移到文末。2.2.0：更新提醒红点与自动检查开关、以后再说忽略；多源下载、国内镜像与镜像开关、断点续传/暂停继续、移动网络二次确认、失败自动换源、SHA-256 强制校验；设置页重构为顶部状态卡 + 6 组折叠 + 搜索 + 大触控区；隐私政策同步更新。2.1.1：新增「注销账号并删除云端数据」与隐私政策；登录令牌改为哈希存库；检查更新先查官方接口、GitHub 兜底；在线语音中途失败不再播半句。2.1.0：可选「离线内置 / 在线联网」语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.3.0 changelog');
     h += grp('update', '更新与关于', 'v' + APP_VER + ' · ' + updSummary(), updHtml);
   }
 
@@ -4874,7 +5664,7 @@ function applyCloudPayload(d){
 }
 
 function navBar(){
-  const v = state.view === 'recipe' ? 'home' : state.view;
+  const v = (state.view === 'recipe' || state.view === 'guide') ? 'home' : state.view;
   return '<nav class="nav">'
     + '<button class="'+(v==='home'?'on':'')+'" data-act="nav" data-v="home">'+ico('book',23)+'<span>菜谱</span></button>'
     + '<button class="'+(v==='graph'?'on':'')+'" data-act="nav" data-v="graph">'+ico('graph',23)+'<span>图谱</span></button>'
@@ -4888,6 +5678,7 @@ function render(keepScroll){
   if(state.view === 'welcome') body = viewWelcome();
   else if(state.view === 'home') body = viewHome();
   else if(state.view === 'recipe') body = viewRecipe();
+  else if(state.view === 'guide') body = viewGuideMeal();
   else if(state.view === 'cook') body = viewCook();
   else if(state.view === 'graph') body = viewGraph();
   else body = viewMine();
@@ -4915,14 +5706,16 @@ function go(v, id){
   render();
 }
 window.addEventListener('popstate', function(e){
+  if(TUT.active){ TUT.finish(true); return; }
   voice.stop();
   const s = e.state;
-  if(s && s.v){ state.view = s.v; if(s.id) state.id = s.id; }
+  if(s && s.v){ state.view = s.v; if(s.id) state.id = s.id; if(s.gid) state.guideId = s.gid; }
   else { state.view = 'home'; }
   render();
 });
 /* 安卓实体返回键：在 App 内先返回上一页，回到首页再退出 */
 window.__appBack = function(){
+  if(TUT.active){ TUT.finish(true); return true; }
   if(history.state){ history.back(); return true; }
   return false;
 };
@@ -4940,6 +5733,27 @@ document.addEventListener('click', function(e){
   const act = t.dataset.act;
 
   if(act === 'zoom'){ openImg(t.dataset.src, t.dataset.alt); return; }
+  if(act === 'tut-next'){ TUT.next(); return; }
+  if(act === 'tut-prev'){ TUT.prev(); return; }
+  if(act === 'tut-skip'){ TUT.finish(true); return; }
+  if(act === 'tut-voice'){ TUT.toggleVoice(); return; }
+  if(act === 'tut-start'){
+    if(TUT.active) return;
+    TUT.start(); return;
+  }
+  if(act === 'guide-open'){
+    const gid = t.dataset.id;
+    state.guideId = gid; state.view = 'guide';
+    try{ history.pushState({v:'guide', gid:gid}, ''); }catch(e){}
+    render(); return;
+  }
+  if(act === 'guide-speak'){
+    const g = GUIDES.find(x=>x.id === t.dataset.id) || GUIDES[0]; if(!g) return;
+    const items = [{text:sayJoin([g.name, g.sub, g.intro]), label:'指南'}];
+    (g.steps||[]).forEach((s,i)=>items.push({text:sayJoin(['第 '+(i+1)+' 步', s.title, s.text]), label:'第 '+(i+1)+' 步'}));
+    if((g.tips||[]).length) items.push({text:sayJoin(['小贴士'].concat(g.tips)), label:'小贴士'});
+    voice.play(items); return;
+  }
   if(act === 'perm-notif'){ NATIVE.perm.notifAsk(); return; }
   if(act === 'perm-batt'){ NATIVE.perm.battAsk(); return; }
   if(act === 'perm-sys'){ NATIVE.perm.sys(); return; }

@@ -6,7 +6,7 @@ package com.zhuoshao.app;
  * 迁移服务器（例如迁到自控的 Hoody VM / slyfz.eu.org）时：
  *   1) 改 {@link #API_BASE}（在线语音 / 注册登录 / 云同步 / 注销 共用这一个前缀，末尾保留 /）；
  *   2) 若版本接口也迁走，改 {@link #VERSION_JSON_URL}（仍是单个配置项，UpdateManager 不再写死地址）；
- *   3) 如仓库不是 hanlaisheng/zhuoshao，再改 {@link #GITHUB_LATEST_API} 与 {@link #RELEASE_PAGE}；
+ *   3) 如仓库不是 hanlaisheng/zhangshao，再改 {@link #GITHUB_LATEST_API} 与 {@link #RELEASE_PAGE}；
  *   4) 镜像源默认列表在 {@link #DEFAULT_MIRROR_PREFIXES}（version.json 可用 mirror_prefixes / download_urls 远程覆盖）。
  * 其余 Java 文件不再出现任何业务服务端 URL。
  */
@@ -21,12 +21,12 @@ public final class AppConfig {
 
     /** 检查更新兜底：GitHub 最新 Release API 与发布页 */
     public static final String GITHUB_LATEST_API =
-            "https://api.github.com/repos/hanlaisheng/zhuoshao/releases/latest";
+            "https://api.github.com/repos/hanlaisheng/zhangshao/releases/latest";
     public static final String RELEASE_PAGE =
-            "https://github.com/hanlaisheng/zhuoshao/releases/latest";
+            "https://github.com/hanlaisheng/zhangshao/releases/latest";
 
     /** GitHub 仓库主页根（用于在 version.json 未给下载地址时拼出 Release 直链） */
-    public static final String GITHUB_REPO = "https://github.com/hanlaisheng/zhuoshao";
+    public static final String GITHUB_REPO = "https://github.com/hanlaisheng/zhangshao";
 
     /**
      * 内置默认国内镜像前缀（2.2.0 实测可用，见 README「多源下载与镜像实测」）。

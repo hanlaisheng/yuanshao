@@ -424,7 +424,7 @@ public class UpdateManager {
             }
             String gh = backup;
             if (gh.length() == 0 && latest.length() > 0) {
-                gh = AppConfig.GITHUB_REPO + "/releases/download/v" + latest + "/zhuoshao-" + latest + ".apk";
+                gh = AppConfig.GITHUB_REPO + "/releases/download/v" + latest + "/zhangshao-" + latest + ".apk";
             }
             if (gh.length() > 0 && mirrorPrefixes != null) {
                 for (String pre : mirrorPrefixes) {
@@ -895,7 +895,7 @@ public class UpdateManager {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(connectMs);
         c.setReadTimeout(readMs);
-        c.setRequestProperty("User-Agent", "zhuoshao-app");
+        c.setRequestProperty("User-Agent", "zhangshao-app");
         c.setRequestProperty("Accept", "application/json");
         c.setInstanceFollowRedirects(true);
         int code = c.getResponseCode();
