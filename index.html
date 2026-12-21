@@ -923,6 +923,89 @@ html[data-theme="dark"] .ct-pack .ct-pi{background:#33281F;color:#E7CDA6}
 html[data-theme="dark"] .ct-pack .ct-go{background:#3A2119;color:#F0957E}
 html[data-theme="dark"] .ct-pack .ct-go.done{background:#20362A;color:#7FD196}
 html[data-theme="dark"] .ct-prog{background:#3A2E25}
+/* ============ 2.4.2 服务器语音模型目录 UI ============ */
+.tts-cat-state{display:flex;align-items:center;gap:10px;padding:14px 12px;border:1px dashed var(--line);border-radius:14px;background:var(--bg);font-size:.82rem;color:var(--ink2);line-height:1.55}
+.tts-spin{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #E8D8C6;border-top-color:var(--red);animation:zsSpin .8s linear infinite}
+@keyframes zsSpin{to{transform:rotate(360deg)}}
+.tts-cat-empty{padding:13px 12px;border:1px dashed #E3B7A8;border-radius:14px;background:#FDF3EF;color:#8A3A26;font-size:.8rem;line-height:1.65}
+.tts-cat-empty b{display:block;font-size:.9rem;font-weight:600;margin-bottom:4px;color:var(--red);word-break:break-word}
+.tts-cat-empty span{display:block}
+.tts-cat-head{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font-size:.76rem;color:var(--ink3);line-height:1.5;margin:2px 0 6px}
+.tts-cat-head b{color:var(--ink);font-weight:600}
+.tts-model-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 12px}
+.tts-model{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border-radius:13px;border:1px solid var(--line);background:var(--card);text-align:left;min-height:54px}
+.tts-model.on{border-color:var(--red);background:var(--red-soft);box-shadow:0 0 0 1px rgba(188,63,38,.12)}
+.tts-model .tmi{flex:none;width:32px;height:32px;border-radius:10px;background:#F3EADF;color:var(--gold);display:grid;place-items:center;font-size:.82rem;font-weight:700;font-family:"Songti SC","STSong",serif}
+.tts-model.on .tmi{background:var(--red);color:#fff}
+.tts-model .tmtx{flex:1;min-width:0}
+.tts-model .tmtx b{display:block;font-size:.88rem;font-weight:600;line-height:1.4;word-break:break-word}
+.tts-model .tmtx span{display:block;font-size:.7rem;color:var(--ink3);line-height:1.5;margin-top:2px;word-break:break-word}
+.tts-model .tmck{flex:none;color:var(--red);font-size:.84rem;font-weight:700}
+.set-item .btn[disabled]{opacity:.45}
+
+/* ============ 2.4.2 超大字体（设置 -> 字体大小：超大）全页面适配 ============ */
+html[data-fs="3"] .set-search input{font-size:.8rem;padding:0 40px 0 36px;height:auto;min-height:50px}
+html[data-fs="3"] .set-search .sic{left:10px}
+html[data-fs="3"] .set-ghb{position:relative;flex-wrap:wrap;align-items:flex-start;padding:12px 36px 12px 16px;row-gap:4px}
+html[data-fs="3"] .set-ghb .set-gt{flex:0 0 auto;line-height:1.4}
+html[data-fs="3"] .set-ghb .set-gs{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;text-align:left;line-height:1.5;overflow-wrap:anywhere}
+html[data-fs="3"] .set-ghb .chev{position:absolute;right:12px;top:50%;margin-top:-7px}
+html[data-fs="3"] .set-grp.open .set-ghb .chev{transform:rotate(180deg)}
+html[data-fs="3"] .segline{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:5px}
+html[data-fs="3"] .segline button{white-space:normal;line-height:1.3;padding:7px 4px;min-height:46px}
+html[data-fs="3"] .vox-grid{grid-template-columns:1fr}
+html[data-fs="3"] .vox{align-items:flex-start}
+html[data-fs="3"] .vox b,html[data-fs="3"] .vox span{line-height:1.45}
+/* 我的厨房 */
+html[data-fs="3"] .mine-hrow{flex-wrap:wrap;align-items:center;row-gap:8px}
+html[data-fs="3"] .mine-id{flex-wrap:wrap;align-items:flex-start;row-gap:10px}
+html[data-fs="3"] .mine-idtx{flex:1 1 calc(100% - 58px)}
+html[data-fs="3"] .mine-idtx b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;word-break:break-word}
+html[data-fs="3"] .mine-idtx span{-webkit-line-clamp:unset;display:block;overflow:visible;line-height:1.55}
+html[data-fs="3"] .mine-acct{width:100%;min-height:44px;margin-top:2px}
+html[data-fs="3"] .mine-journal{align-items:flex-start;padding:14px 12px}
+html[data-fs="3"] .mine-journal .mj-ic{margin-top:2px}
+html[data-fs="3"] .mine-journal b{line-height:1.4}
+html[data-fs="3"] .mine-journal .mj-tx span{-webkit-line-clamp:unset;display:block;overflow:visible;line-height:1.55}
+html[data-fs="3"] .mine-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px}
+html[data-fs="3"] .mine-seg button{flex:none;width:100%;white-space:normal;line-height:1.3;padding:6px 4px;min-height:48px;gap:4px}
+/* 成果打卡独立页 */
+html[data-fs="3"] .jr-top{flex-wrap:wrap;align-items:flex-start;row-gap:8px}
+html[data-fs="3"] .jr-head{flex:1 1 calc(100% - 56px)}
+html[data-fs="3"] .jr-head h1{line-height:1.3}
+html[data-fs="3"] .jr-sync{white-space:normal;line-height:1.4;order:3}
+html[data-fs="3"] .jr-form-h{flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;row-gap:8px}
+html[data-fs="3"] .jr-form-h h2{flex:1 1 100%;line-height:1.35}
+html[data-fs="3"] .jr-now{white-space:normal;line-height:1.4}
+html[data-fs="3"] .jr-sum>div{padding:0 4px}
+html[data-fs="3"] .jr-sum b{font-size:1.24rem}
+html[data-fs="3"] .jr-sum span{line-height:1.4;margin-top:4px}
+html[data-fs="3"] .jr-li-h{align-items:flex-start}
+html[data-fs="3"] .jr-li-t b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;word-break:break-word}
+html[data-fs="3"] .jr-li-time{flex-wrap:wrap;line-height:1.45}
+html[data-fs="3"] .jr-field label{line-height:1.45}
+html[data-fs="3"] .jr-field label small{display:inline-block;line-height:1.45}
+/* 做菜模式 */
+html[data-fs="3"] .ck-top{padding:10px 14px 6px;gap:8px}
+html[data-fs="3"] .ck-top .who{max-width:36vw;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;overflow:hidden}
+html[data-fs="3"] .ck-body{padding-bottom:26px}
+html[data-fs="3"] .ck-img{height:23vh}
+html[data-fs="3"] .ck-foot{gap:8px;padding-left:10px;padding-right:10px}
+html[data-fs="3"] .ck-foot button{min-height:54px;font-size:.92rem;padding:0 6px;gap:4px;white-space:normal;line-height:1.25}
+html[data-fs="3"] .ck-foot .mini{width:54px;flex:none}
+html[data-fs="3"] .ck-hint{font-size:.64rem;line-height:1.5;padding:0 12px 4px}
+html[data-fs="3"] .ck-in{padding:14px 16px 0}
+html[data-fs="3"] .ck-title{line-height:1.4}
+html[data-fs="3"] .ck-tip{line-height:1.8}
+html[data-fs="3"] .tbtn,html[data-fs="3"] .ck-timer button{white-space:normal;line-height:1.35;min-height:48px;height:auto;padding:8px 14px}
+/* 深色主题适配新组件 */
+html[data-theme="dark"] .tts-cat-state{background:rgba(255,255,255,.02)}
+html[data-theme="dark"] .tts-cat-empty{background:#3A2119;border-color:rgba(226,106,72,.4);color:#F1C9B9}
+html[data-theme="dark"] .tts-cat-empty b{color:#F0957E}
+html[data-theme="dark"] .tts-model{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .tts-model.on{background:#3A2119;border-color:rgba(226,106,72,.45)}
+html[data-theme="dark"] .tts-model .tmi{background:#33281F;color:#E7CDA6}
+html[data-theme="dark"] .tts-model.on .tmi{background:var(--red);color:#fff}
 </style>
 </head>
 <body>
@@ -3871,11 +3954,12 @@ let settings = Object.assign({fs:1, auto:0, cookread:1, rate:0.95, mineTab:'fav'
   autoUpdate:1, mirrorAccel:1, updNotice:0, setOpen:{voice:1},
   /* 2.3.0 新增：新手指引完成状态（老用户沿用默认 1，不打扰；新装用户首次走完后置 1） */
   guideDone:1,
-  /* 2.4.0 新增：在线神经语音音色与音调（晓晓/晓伊/云希/云扬；-12..12 Hz） */
-  ttsVoice:'xiaoxiao', ttsPitch:0}, LS.get('settings', {}));
+  /* 2.4.2 新增：ttsModel + ttsVoice 来自服务器已安装模型目录（不再硬编码音色）；ttsPitch -50..50 */
+  ttsModel:'', ttsVoice:'', ttsPitch:0}, LS.get('settings', {}));
 delete settings.contrast;
 if(!settings.setOpen || typeof settings.setOpen !== 'object') settings.setOpen = {voice:1};
-if(!settings.ttsVoice) settings.ttsVoice = 'xiaoxiao';
+if(!settings.ttsModel) settings.ttsModel = '';
+if(typeof settings.ttsVoice !== 'string') settings.ttsVoice = '';
 if(typeof settings.ttsPitch !== 'number') settings.ttsPitch = 0;
 /* 做菜进度：中途退出也能接着做（只记"做了一半"的菜） */
 let prog = LS.get('prog', {});
@@ -4121,31 +4205,40 @@ const I18N = {
       {re:/^已完成$/, en:'Done', tw:'已完成'},
       {re:/^完成 · 打卡$/, en:'Done · Check in', tw:(m,self)=>self.s2t(m[0])},
       {re:/^云端同步失败：(.+)$/, en:(m,self)=>'Cloud sync failed: '+self.tr(m[1]), tw:(m,self)=>self.s2t(m[0])},
-      /* 在线神经语音设置 */
-      {re:/^(离线内置|在线联网) · (小勺|晓晓|晓伊|云希|云扬) · (慢|正常|快)$/, en:(m)=>{const M={离线内置:'Offline',在线联网:'Online',小勺:'Xiao Shao',晓晓:'Xiaoxiao',晓伊:'Xiaoyi',云希:'Yunxi',云扬:'Yunyang',慢:'Slow',正常:'Normal',快:'Fast'}; return (M[m[1]]||m[1])+' · '+(M[m[2]]||m[2])+' · '+(M[m[3]]||m[3]);}, tw:(m,self)=>self.s2t(m[0])},
-      {re:/^在线音色$/, en:'Online voice', tw:'線上音色'},
-      {re:/^微软 Edge 神经语音，细腻温柔；点选后可点下方「试听这句」比较$/, en:'Microsoft Edge neural voices — warm and natural. Pick one, then tap “Preview” below to compare.', tw:(m,self)=>self.s2t(m[0])},
-      {re:/^晓晓 ✓$/, en:'Xiaoxiao ✓', tw:'曉曉 ✓'},
-      {re:/^晓晓$/, en:'Xiaoxiao', tw:'曉曉'},
-      {re:/^晓伊$/, en:'Xiaoyi', tw:'曉伊'},
-      {re:/^云希$/, en:'Yunxi', tw:'雲希'},
-      {re:/^云扬$/, en:'Yunyang', tw:'雲揚'},
-      {re:/^温柔治愈 · 默认$/, en:'Gentle & soothing · default', tw:(m,self)=>self.s2t(m[0])},
-      {re:/^细腻灵动$/, en:'Soft & delicate', tw:(m,self)=>self.s2t(m[0])},
-      {re:/^温润男声$/, en:'Warm male voice', tw:'溫潤男聲'},
-      {re:/^沉稳舒展$/, en:'Calm & steady', tw:'沉穩舒展'},
+      /* 2.4.2 服务器语音模型目录（在线语音只用服务器已安装并登记的模型） */
+      {re:/^(离线内置|在线联网) · (.+) · (慢|正常|快)$/, en:(m,self)=>{const R={慢:'Slow',正常:'Normal',快:'Fast'}; return (m[1]==='离线内置'?'Offline':'Online')+' · '+self.tr(m[2])+' · '+(R[m[3]]||m[3]);}, tw:(m,self)=>self.s2t(m[0])},
+      {re:/^在线音色$/, en:'Online voices', tw:'線上音色'},
+      {re:/^只显示服务器上由主人安装并登记的模型；没有可用的模型时会明确提示，不会假装有音色$/, en:'Shows only the models installed and enabled by the server owner. When none are available it says so clearly instead of pretending to have voices.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^正在读取服务器已安装的语音模型…$/, en:'Loading the voice models installed on the server…', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^正在读取模型…$/, en:'Loading models…', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^未安装模型$/, en:'No model installed', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^服务器尚未安装语音模型$/, en:'No voice model is installed on the server yet', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^请服务器主人在服务端 config\.php 的 tts_models 中安装并登记语音模型后，点下方「重新检测」。未安装模型时，在线朗读不会假装可用，也不会改用浏览器语音。$/, en:'The server owner needs to install and register a voice model under tts_models in config.php, then tap “Check again” below. Until a model is installed, online reading will not pretend to work or fall back to the browser voice.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^服务器已安装的模型$/, en:'Models installed on the server', tw:'伺服器已安裝的模型'},
+      {re:/^共 (\d+) 个，点选切换$/, en:'$1 total · tap to switch', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^服务器已安装：(.+)$/, en:(m,self)=>'Installed on the server: '+self.tr(m[1]), tw:(m,self)=>self.s2t(m[0])},
+      {re:/^(\d+) 个音色$/, en:'$1 voices', tw:'$1 個音色'},
+      {re:/^(OpenAI 兼容模型|本机命令行模型|Edge 神经语音|服务器模型)$/, en:(m,self)=>{const M={'OpenAI 兼容模型':'OpenAI-compatible model','本机命令行模型':'Local CLI model','Edge 神经语音':'Edge neural voice','服务器模型':'Server model'}; return M[m[1]]||m[1];}, tw:(m,self)=>self.s2t(m[0])},
+      {re:/^(OpenAI 兼容模型|本机命令行模型|Edge 神经语音|服务器模型) · (\d+) 个音色( · 音调可调)?$/, en:(m,self)=>{const M={'OpenAI 兼容模型':'OpenAI-compatible model','本机命令行模型':'Local CLI model','Edge 神经语音':'Edge neural voice','服务器模型':'Server model'}; return (M[m[1]]||m[1])+' · '+m[2]+' voices'+(m[3]?' · pitch adjustable':'');}, tw:(m,self)=>self.s2t(m[0])},
+      {re:/^(.+) · 服务器已安装 · 经服务器合成并缓存$/, en:(m,self)=>self.tr(m[1])+' · installed on server · synthesized and cached by the server', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^当前模型不支持音调微调（音色由模型本身决定）$/, en:'This model does not support pitch adjustment (the timbre is determined by the model).', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^当前模型不支持音调微调$/, en:'This model does not support pitch adjustment', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^重新检测$/, en:'Check again', tw:'重新檢測'},
+      {re:/^重新检测服务器模型$/, en:'Check server models again', tw:'重新檢測伺服器模型'},
       {re:/^音调微调：越低越沉稳温柔，越高越明亮清甜$/, en:'Pitch: lower sounds calmer and softer, higher sounds brighter and sweeter', tw:(m,self)=>self.s2t(m[0])},
       {re:/^低沉$/, en:'Low', tw:'低沉'},
       {re:/^偏柔$/, en:'Soft', tw:'偏柔'},
       {re:/^自然$/, en:'Natural', tw:'自然'},
       {re:/^明亮$/, en:'Bright', tw:'明亮'},
       {re:/^清亮$/, en:'Clear', tw:'清亮'},
-      {re:/^微软 Edge 神经语音$/, en:'Microsoft Edge neural voice', tw:'微軟 Edge 神經語音'},
-      {re:/^(晓晓|晓伊|云希|云扬) · 经掌勺服务器获取并缓存$/, en:(m,self)=>{const M={晓晓:'Xiaoxiao',晓伊:'Xiaoyi',云希:'Yunxi',云扬:'Yunyang'}; return (M[m[1]]||m[1])+' · fetched and cached via the Zhangshao server';}, tw:(m,self)=>self.s2t(m[0])},
-      {re:/^在线语音使用微软 Edge Read Aloud 神经语音（如 zh-CN-XiaoxiaoNeural），比旧版更清晰细腻，支持四种音色与音调微调；首次播放某一句需联网下载，之后本机缓存几乎秒出。没网或连不上会自动切回离线语音。$/, en:'Online voice uses Microsoft Edge Read Aloud neural voices (e.g. zh-CN-XiaoxiaoNeural) — clearer and warmer than before, with four voices and pitch tuning. The first playback of a sentence needs the network; after that it is cached on this device and plays almost instantly. Offline it falls back to the built-in voice automatically.', tw:(m,self)=>self.s2t(m[0])},
-      {re:/^当前是网页版：在线语音在 App 里最稳，浏览器里可能受跨站限制。$/, en:'You are on the web version: online voice works best in the app; browsers may block cross-site requests.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^在线语音由服务器上已安装的模型合成（当前：(.+) \/ (.+)）。列表来自服务器真实检测结果；首次播放某句需联网，之后本机缓存。连不上时只提示错误并停止，不会自动切到离线或浏览器语音。$/, en:(m,self)=>'Online voice is synthesized by the model installed on the server (current: '+self.tr(m[1])+' / '+self.tr(m[2])+'). The list comes from a live probe of the server. The first playback of a sentence needs the network; after that it is cached on this device. On failure it reports the error and stops — it never switches to offline or browser voice.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^当前是网页版：在线语音从服务器接口取回音频播放；离线模式会使用浏览器自带语音（不是内置模型）。$/, en:'You are on the web version: online voice fetches audio from the server API; offline mode uses the browser’s built-in speech (not the app’s bundled model).', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^内置离线引擎：模型装在 App 里，不联网、不用装手机语音包。整句边合成边播，只在标点处换气，不会半句被切掉；支持简体和繁体中文。想听更细腻温柔的声音，可以切到「在线联网」。$/, en:'Built-in offline engine: the model ships inside the app, needs no network or system voice pack. Sentences are synthesized whole, pausing only at punctuation, so nothing is cut off mid-sentence; supports Simplified and Traditional Chinese. For a softer, more detailed voice, switch to “Online”.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^当前是浏览器网页版：离线模式实际调用浏览器自带语音（speechSynthesis），清晰度和音色取决于浏览器，不是 App 内置模型。想要内置离线模型和服务器语音模型，请安装 Android APK。$/, en:'You are on the browser web version: offline mode actually uses the browser’s own speechSynthesis, so clarity and timbre depend on the browser — it is not the app’s bundled model. Install the Android APK for the built-in offline model and server voice models.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^应用内含 Matcha-TTS 离线语音模型（中文女声），无需联网。$/, en:'Includes the Matcha-TTS offline voice model (Mandarin female voice); no network needed.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^搜索设置：语音、主题…$/, en:'Search settings: voice, theme…', tw:'搜尋設定：語音、主題…'},
+      {re:/^搜索设置$/, en:'Search settings', tw:'搜尋設定'},
       {re:/^已切换音色：(.+)，点「试听这句」听听看$/, en:(m,self)=>'Voice switched: '+self.tr(m[1])+'. Tap “Preview” to listen.', tw:(m,self)=>self.s2t(m[0])},
-      {re:/^已切换音色：(.+) · (.+)$/, en:(m,self)=>'Voice: '+self.tr(m[1])+' · '+self.tr(m[2]), tw:(m,self)=>self.s2t(m[0])},
       /* 账号云同步 / 隐私说明 / 授权卡 / 在线内容包 / 更新日志 */
       {re:/^「上传」会把本机的收藏、采购清单、自建菜谱、打卡记录、设置和做菜进度覆盖保存到云端；「恢复」会用云端数据覆盖本机（会先确认）。两边都是整份覆盖、以最后一次上传为准，不合并多端改动。不登录时完全不会联网。$/, en:'“Upload” overwrites the cloud copy with this phone’s favorites, shopping list, custom recipes, check-ins, settings and cooking progress. “Restore” overwrites this phone with the cloud copy (after confirmation). Both replace the whole snapshot; the last upload wins and changes from different devices are not merged. Nothing touches the network while you are signed out.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^收藏、采购清单、自建菜谱、打卡记录和设置共 (.+)$/, en:'Favorites, shopping list, custom recipes, check-ins and settings: $1', tw:(m,self)=>self.s2t(m[0])},
@@ -4170,6 +4263,7 @@ const I18N = {
       {re:/^内容包逐个文件校验 SHA-256 后保存到本机，只接受服务器清单登记过的文件；安装前不影响内置内容，安装后自动合入菜谱列表、图解和配音。$/, en:'Each file in a pack is verified with SHA-256 before saving to this device, and only files listed in the server manifest are accepted. Built-in content stays untouched until you install; after installing, new recipes, photos and voice-overs merge in automatically.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^已安装《(.+)》，新菜谱已就绪$/, en:(m,self)=>'Installed '+(self.tr(m[1])||m[1])+' — new recipes are ready', tw:(m,self)=>self.s2t(m[0])},
       {re:/^内容更新失败：(.+)$/, en:(m,self)=>'Content update failed: '+self.tr(m[1]), tw:(m,self)=>self.s2t(m[0])},
+      {re:/^2\.4\.2：.*$/, en:'2.4.2: Online voice now uses only the voice models installed and enabled by the server owner; Settings shows the real server models and voices (no hard-coded four voices, no fake voices) and clearly says when the server has no model installed. Online playback failures now report the error and stop instead of silently falling back to offline or browser voice; fixed truncation, squeezing and overlap at Extra Large font in My Kitchen, Settings, Cook Mode and the Cooking Journal. 2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync connectivity. Everything else is unchanged from 2.4.0. 2.4.0: Rebuilt My Kitchen and Settings; added Cooking Journal; email verification registration and password reset; Edge neural voices; removed high-contrast switch; online content packs. 2.3.0: Beginner / Master sections, meal guides and voice-guided tour. 2.2.0: update badge, mirror downloads, rebuilt Settings. 2.1.1: account deletion and hashed tokens. 2.1.0: optional offline/online voice and cloud sync. 2.0.2: all step photos, multilingual UI and dark mode. 2.0.1: rebuilt voice engine. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.4\.1：.*$/, en:'2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync connectivity. Everything else is unchanged from 2.4.0. 2.4.0: Rebuilt My Kitchen and Settings, fixed the Open-source & Commercial License layout; added Cooking Journal (a dedicated page after signing in, with automatic date/time, notes and reflections, plus cloud sync); registration now requires an email verification code, supports password reset, and shows a red error when the two passwords differ; online voice upgraded to Microsoft Edge neural voices with four voices and pitch tuning for a warmer, clearer sound; removed the ineffective high-contrast switch; added online content packs so new recipes, step photos and voice-overs can be hot-updated from the server without rebuilding the APK. 2.3.0: Beginner / Master sections and meal guides; voice-guided first-run tour; renamed to Zhangshao with author credit moved to the end. 2.2.0: update badge and auto-check switch; multi-source downloads, mirror acceleration and resume; rebuilt Settings; privacy policy updated. 2.1.1: account deletion with cloud data wipe; hashed login tokens; automatic fallback for online voice. 2.1.0: optional offline/online voice and account cloud sync. 2.0.2: all 231 step photos complete; multilingual UI and dark mode. 2.0.1: rebuilt voice engine with whole-sentence synthesis. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.4\.0：重构「我的厨房」.*$/, en:'2.4.0: Rebuilt My Kitchen and Settings, fixed the Open-source & Commercial License layout; added Cooking Journal (a dedicated page after signing in, with automatic date/time, notes and reflections, plus cloud sync); registration now requires an email verification code, supports password reset, and shows a red error when the two passwords differ; online voice upgraded to Microsoft Edge neural voices with four voices and pitch tuning for a warmer, clearer sound; removed the ineffective high-contrast switch; added online content packs so new recipes, step photos and voice-overs can be hot-updated from the server without rebuilding the APK. 2.3.0: Beginner / Master sections and meal guides; voice-guided first-run tour; renamed to Zhangshao with author credit moved to the end. 2.2.0: update badge and auto-check switch; multi-source downloads, mirror acceleration and resume; rebuilt Settings; privacy policy updated. 2.1.1: account deletion with cloud data wipe; hashed login tokens; automatic fallback for online voice. 2.1.0: optional offline/online voice and account cloud sync. 2.0.2: all 231 step photos complete; multilingual UI and dark mode. 2.0.1: rebuilt voice engine with whole-sentence synthesis. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       /* 注册 / 登录 / 找回密码 */
@@ -4423,17 +4517,12 @@ window.__ttsErr = function(msg){
   voice.stop();
   toast(msg || '语音引擎没起来，完全退出掌勺再开一次试试', 5000);
 };
-/* 2.1：在线语音失败（没网 / 服务暂时不可用）→ 自动切回离线内置语音，并从当前这句接着念 */
+/* 2.4.2：在线语音失败（没网 / 服务器未装模型 / 模型合成失败 / 播放失败）→ 明确提示并停止。
+   绝不自动切回离线，也不落到浏览器 speechSynthesis 或 Matcha：在线模式只用服务器已安装的模型。 */
 window.__ttsOnlineFail = function(reason){
   if(!voice.playing) return;
-  const q = voice.queue.slice(), i = voice.i;
   voice.stop();
-  if(settings.ttsMode === 'online'){
-    settings.ttsMode = 'offline'; LS.set('settings', settings);
-    toast('在线语音连不上' + (reason ? '（' + reason + '）' : '') + '，已自动切回离线语音', 3600);
-  }
-  if(state.view === 'mine') render(true);
-  if(q.length) setTimeout(function(){ voice.play(q.slice(i)); }, 80);
+  toast('在线语音失败：' + (reason || '未知原因') + '。已停止，不会改用离线或浏览器语音', 4600);
 };
 
 /* 原生小工具：装成 APK 时能存文件、保持常亮、做菜模式、响铃 */
@@ -4477,33 +4566,39 @@ const NATIVE = {
     try{ if(window.ZhuoVoice) window.ZhuoVoice.stop(); }catch(e){}
     try{ if(window.ZhuoOnline && window.ZhuoOnline.stop) window.ZhuoOnline.stop(); }catch(e){}
   },
-  /* 2.1：可选在线语音（自然女声，经掌勺服务器获取；仅用户选「在线」时调用） */
-  onlineTts(){ try{ return !!(window.ZhuoOnline && window.ZhuoOnline.available && window.ZhuoOnline.available()); }catch(e){ return false; } },
-  ttsLang(text){
-    if(!/[\u3400-\u9fff]/.test(text)) return 'en';
-    return (settings.lang === 'zh-TW') ? 'zh-TW' : 'zh-CN';
+/* 2.4.2：读取服务器已安装的语音模型目录（App 走原生桥，网页版返回 null 由 fetch 处理） */
+  ttsCatalog(){
+    try{
+      if(window.ZhuoOnline && window.ZhuoOnline.catalog){
+        const raw = window.ZhuoOnline.catalog();
+        if(!raw) return {ok:false, error:'服务器返回为空'};
+        return JSON.parse(raw);
+      }
+    }catch(e){ return {ok:false, error:'读取服务器语音目录失败'}; }
+    return null;
   },
-  onlineSpeak(text, rate){
+  /* 2.4.2：在线语音把服务器已安装的 model + voice + pitch 一并传给原生（不再硬编码 xiaoxiao） */
+  onlineSpeak(text, rate, model, voice, pitch){
     try{
       if(window.ZhuoOnline){
-        const lang = this.ttsLang(text);
-        const voice = settings.ttsVoice || 'xiaoxiao';
-        const pitch = Number(settings.ttsPitch) || 0;
-        window.ZhuoOnline.speak(text, rate || 1, lang, voice, pitch);
+        window.ZhuoOnline.speak(text, rate || 1, this.ttsLang(text), model || '', voice || '', Number(pitch) || 0);
         return true;
       }
     }catch(e){}
     return false;
   },
-  onlinePrefetch(text, rate){
+  onlinePrefetch(text, rate, model, voice, pitch){
     try{
-      if(window.ZhuoOnline){
-        const lang = this.ttsLang(text);
-        const voice = settings.ttsVoice || 'xiaoxiao';
-        const pitch = Number(settings.ttsPitch) || 0;
-        if(window.ZhuoOnline.prefetch) window.ZhuoOnline.prefetch(text, rate || 1, lang, voice, pitch);
+      if(window.ZhuoOnline && window.ZhuoOnline.prefetch){
+        window.ZhuoOnline.prefetch(text, rate || 1, this.ttsLang(text), model || '', voice || '', Number(pitch) || 0);
       }
     }catch(e){}
+  },
+  /* 2.1：可选在线语音（经掌勺服务器获取；仅用户选「在线」时调用） */
+  onlineTts(){ try{ return !!(window.ZhuoOnline && window.ZhuoOnline.available && window.ZhuoOnline.available()); }catch(e){ return false; } },
+  ttsLang(text){
+    if(!/[\u3400-\u9fff]/.test(text)) return 'en';
+    return (settings.lang === 'zh-TW') ? 'zh-TW' : 'zh-CN';
   },
   onlineStop(){ try{ if(window.ZhuoOnline && window.ZhuoOnline.stop) window.ZhuoOnline.stop(); }catch(e){} },
   /* 2.1：可选账号与云同步（不登录不会调用） */
@@ -4597,12 +4692,176 @@ window.__permRefresh = function(){
 /* 2.1：当前是否用在线语音（用户可在设置里随时切回离线） */
 function ttsOnlineOn(){ return settings.ttsMode === 'online'; }
 function ttsReadyNow(){ return ttsOnlineOn() ? true : NATIVE.ttsReady(); }
+/* =========================================================
+   2.4.2 服务器语音模型目录（只展示服务器上真实安装并登记的模型/音色）
+   - 来源：tts.php probe（App 走原生 POST，网页版 fetch POST text/plain 避免 CORS 预检）
+   - 没有任何硬编码音色；服务器没装模型时明确显示空态，不假装可用
+   ========================================================= */
+const TTS_CATALOG = {status:'idle', ok:false, installed:false, provider:'none', models:[], default_model:'', default_voice:'', error:'', source:'', ts:0, loadedAt:0};
+let _ttsCatalogPromise = null;
+
+function ttsCatalogNormalize(j){
+  if(!j || typeof j !== 'object') return null;
+  const models = [];
+  const rawModels = Array.isArray(j.models) ? j.models : [];
+  rawModels.forEach(function(m){
+    if(!m || !m.id) return;
+    const voices = [];
+    (Array.isArray(m.voices) ? m.voices : []).forEach(function(v){
+      if(!v || !v.id) return;
+      voices.push({id:String(v.id), name:String(v.name || v.id), desc:String(v.desc || ''), gender:String(v.gender || ''), langs:Array.isArray(v.langs) ? v.langs : []});
+    });
+    if(!voices.length) return;
+    const caps = m.capabilities || {};
+    models.push({id:String(m.id), name:String(m.name || m.id), engine:String(m.engine || ''), installed:true, caps:{pitch:!!caps.pitch, speed:!!caps.speed}, voices:voices});
+  });
+  const out = {
+    ok: j.ok !== false,
+    installed: models.length > 0 && j.installed !== false,
+    provider: String(j.provider || (models.length ? 'server-models' : 'none')),
+    models: models,
+    default_model: String(j.default_model || (models[0] ? models[0].id : '')),
+    default_voice: String(j.default_voice || (models[0] && models[0].voices[0] ? models[0].voices[0].id : '')),
+    ts: Number(j.ts) || Math.floor(Date.now() / 1000),
+    error: String(j.error || '')
+  };
+  if(!out.models.length && !out.error) out.error = '服务器尚未安装语音模型';
+  if(!out.ok && !out.error) out.error = '服务器语音目录不可用';
+  return out;
+}
+function ttsCatalogErrorText(){
+  if(TTS_CATALOG.status === 'loading' || TTS_CATALOG.status === 'idle') return '正在读取服务器语音模型，请稍候再试';
+  if(TTS_CATALOG.error) return TTS_CATALOG.error;
+  if(!TTS_CATALOG.models || !TTS_CATALOG.models.length) return '服务器尚未安装语音模型';
+  return '';
+}
+function ttsFindModel(id){
+  if(!id) return null;
+  for(let i=0;i<TTS_CATALOG.models.length;i++) if(TTS_CATALOG.models[i].id === id) return TTS_CATALOG.models[i];
+  return null;
+}
+function ttsResolveModel(){
+  if(!TTS_CATALOG.models || !TTS_CATALOG.models.length) return null;
+  let m = ttsFindModel(settings.ttsModel);
+  if(!m) m = ttsFindModel(TTS_CATALOG.default_model);
+  return m || TTS_CATALOG.models[0];
+}
+function ttsResolveVoice(model){
+  if(!model || !model.voices || !model.voices.length) return null;
+  let v = null;
+  for(let i=0;i<model.voices.length;i++) if(model.voices[i].id === settings.ttsVoice){ v = model.voices[i]; break; }
+  if(v) return v;
+  if(model.id === TTS_CATALOG.default_model && TTS_CATALOG.default_voice){
+    for(let i=0;i<model.voices.length;i++) if(model.voices[i].id === TTS_CATALOG.default_voice) return model.voices[i];
+  }
+  return model.voices[0];
+}
+function ttsSelection(){
+  const model = ttsResolveModel();
+  if(!model) return null;
+  const voice = ttsResolveVoice(model);
+  if(!voice) return null;
+  const pitch = model.caps.pitch ? (Number(settings.ttsPitch) || 0) : 0;
+  return {model:model, voice:voice, modelId:model.id, voiceId:voice.id, pitch:pitch};
+}
+function ttsEnsureChoice(save){
+  if(!TTS_CATALOG.models || !TTS_CATALOG.models.length) return null;
+  const model = ttsResolveModel();
+  const voice = ttsResolveVoice(model);
+  if(!model || !voice) return null;
+  if(settings.ttsModel !== model.id || settings.ttsVoice !== voice.id){
+    settings.ttsModel = model.id; settings.ttsVoice = voice.id;
+    if(save !== false) LS.set('settings', settings);
+  }
+  return {model:model, voice:voice};
+}
+function ttsEngineLabel(e){
+  if(e === 'openai') return 'OpenAI 兼容模型';
+  if(e === 'command') return '本机命令行模型';
+  if(e === 'edge') return 'Edge 神经语音';
+  return '服务器模型';
+}
+function ttsCatalogSummaryName(){
+  if(TTS_CATALOG.status === 'idle' || TTS_CATALOG.status === 'loading') return '正在读取模型…';
+  const m = ttsResolveModel();
+  if(!m) return '未安装模型';
+  const v = ttsResolveVoice(m);
+  return m.name + (v ? ' / ' + v.name : '');
+}
+window.__ttsCatalogChanged = function(){
+  if(state.view === 'mine' && state.tab === 'set' && settings.ttsMode === 'online' && !state.setQ) render(true);
+};
+/* 读取服务器语音目录：force=true 强制重新检测；页面/网络失败都会落到明确的空态+错误信息 */
+function ttsLoadCatalog(force){
+  if(!force && TTS_CATALOG.status === 'ready' && TTS_CATALOG.models && TTS_CATALOG.models.length) return Promise.resolve(TTS_CATALOG);
+  if(_ttsCatalogPromise) return _ttsCatalogPromise;
+  TTS_CATALOG.status = 'loading';
+  TTS_CATALOG.error = '';
+  if(window.__ttsCatalogChanged) window.__ttsCatalogChanged();
+  _ttsCatalogPromise = new Promise(function(resolve){
+    let done = false;
+    function finish(raw, source, err){
+      if(done) return;
+      done = true;
+      _ttsCatalogPromise = null;
+      let c = raw ? ttsCatalogNormalize(raw) : null;
+      if(!c){
+        c = {ok:false, installed:false, provider:'none', models:[], default_model:'', default_voice:'', ts:0, error: err || '读取服务器语音目录失败'};
+      }
+      if(err && c.ok && !c.error) c.error = err;
+      c.source = source || '';
+      TTS_CATALOG.status = 'ready';
+      TTS_CATALOG.ok = c.ok; TTS_CATALOG.installed = c.installed; TTS_CATALOG.provider = c.provider;
+      TTS_CATALOG.models = c.models; TTS_CATALOG.default_model = c.default_model; TTS_CATALOG.default_voice = c.default_voice;
+      TTS_CATALOG.ts = c.ts; TTS_CATALOG.error = c.error || ''; TTS_CATALOG.source = c.source; TTS_CATALOG.loadedAt = Date.now();
+      ttsEnsureChoice(true);
+      if(window.__ttsCatalogChanged) window.__ttsCatalogChanged();
+      resolve(TTS_CATALOG);
+    }
+    if(NATIVE.has()){
+      setTimeout(function(){
+        try{
+          const o = NATIVE.ttsCatalog();
+          if(o) finish(o, 'app');
+          else finish(null, 'app', '当前 App 不支持读取服务器语音目录');
+        }catch(e){ finish(null, 'app', '读取服务器语音目录失败'); }
+      }, 20);
+      return;
+    }
+    let ctl = null;
+    try{ ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null; }catch(e){}
+    const timer = setTimeout(function(){ try{ if(ctl) ctl.abort(); }catch(e){} finish(null, 'web', '连接服务器超时'); }, 9000);
+    fetch(ZS_SERVER_CFG.apiBase + 'tts.php', {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+      body: JSON.stringify({action:'probe', probe:1}),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(r){
+      return r.text().then(function(t){ return {status:r.status, text:t}; });
+    }).then(function(x){
+      clearTimeout(timer);
+      let j = null;
+      try{ j = JSON.parse(x.text); }catch(e){}
+      if(!j || typeof j !== 'object'){ finish(null, 'web', '服务器语音接口不可用（HTTP ' + x.status + '）'); return; }
+      finish(j, 'web', (j.ok === false && j.error) ? j.error : '');
+    }).catch(function(e){
+      clearTimeout(timer);
+      const aborted = e && e.name === 'AbortError';
+      finish(null, 'web', aborted ? '连接服务器超时' : '连不上服务器');
+    });
+  });
+  return _ttsCatalogPromise;
+}
+
 const voice = {
   synth: window.speechSynthesis || null,
-  playing:false, queue:[], i:0, _audio:null,
+  playing:false, queue:[], i:0, _audio:null, _seq:0, _abort:null, _audioUrl:'',
   stop(){
     this.playing = false; this.queue = []; this.i = 0;
+    this._seq = (this._seq || 0) + 1;
+    if(this._abort){ try{ this._abort.abort(); }catch(e){} this._abort = null; }
     if(this._pfTimer){ clearTimeout(this._pfTimer); this._pfTimer = null; }
+    if(this._audioUrl){ try{ URL.revokeObjectURL(this._audioUrl); }catch(e){} this._audioUrl = ''; }
     if(this._audio){ try{ this._audio.onended = null; this._audio.onerror = null; this._audio.pause(); this._audio.src = ''; }catch(e){} this._audio = null; }
     if(this.synth) this.synth.cancel();
     NATIVE.ttsStop();
@@ -4638,6 +4897,61 @@ const voice = {
     $('#speaktx').textContent = (it.label ? it.label + ' · ' : '') + (ttsReadyNow()?'朗读中 ':'准备语音 ') + (this.i+1) + '/' + this.queue.length;
     this._say(it);
   },
+  /* 2.4.2 网页版在线语音：POST JSON 取回音频 Blob 再播放（不依赖 GET 路由，也不走浏览器 speechSynthesis） */
+  _webOnline(text, sel, rate){
+    const self = this;
+    const lang = /[\u3400-\u9fff]/.test(text) ? ((settings.lang === 'zh-TW') ? 'zh-TW' : 'zh-CN') : 'en';
+    if(this._abort){ try{ this._abort.abort(); }catch(e){} this._abort = null; }
+    let ctl = null;
+    try{ ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null; }catch(e){}
+    this._abort = ctl;
+    const mySeq = ++this._seq;
+    let timedOut = false;
+    const timer = setTimeout(function(){ timedOut = true; try{ if(ctl) ctl.abort(); }catch(e){} }, 30000);
+    fetch(ZS_SERVER_CFG.apiBase + 'tts.php', {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+      body: JSON.stringify({text: String(text).slice(0, 480), model: sel.modelId, voice: sel.voiceId, lang: lang, pitch: sel.pitch}),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(r){
+      const ct = (r.headers.get('content-type') || '').toLowerCase();
+      if(!r.ok || ct.indexOf('audio') < 0){
+        return r.text().then(function(t){
+          let msg = '服务器返回异常（HTTP ' + r.status + '）';
+          try{ const j = JSON.parse(t); if(j && j.error) msg = j.error; }catch(e){}
+          throw new Error(msg);
+        });
+      }
+      return r.blob();
+    }).then(function(blob){
+      clearTimeout(timer);
+      if(!self.playing || self._seq !== mySeq) return;
+      if(!blob || blob.size < 400) throw new Error('在线语音数据为空');
+      const url = URL.createObjectURL(blob);
+      const a = new Audio(url);
+      self._audio = a; self._audioUrl = url;
+      try{ a.playbackRate = rate || 1; }catch(e){}
+      const revoke = function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(self._audioUrl === url) self._audioUrl = ''; };
+      a.onended = function(){
+        if(!self.playing || self._audio !== a){ revoke(); return; }
+        self._audio = null; revoke(); self.i++; setTimeout(()=>self._next(), 120);
+      };
+      a.onerror = function(){
+        if(!self.playing || self._audio !== a){ revoke(); return; }
+        self._audio = null; revoke(); window.__ttsOnlineFail('播放失败');
+      };
+      const pr = a.play();
+      if(pr && pr.catch) pr.catch(function(){
+        if(self.playing && self._audio === a){ self._audio = null; revoke(); window.__ttsOnlineFail('播放失败'); }
+      });
+    }).catch(function(e){
+      clearTimeout(timer);
+      if(!self.playing || self._seq !== mySeq) return;
+      if(timedOut){ window.__ttsOnlineFail('连接服务器超时'); return; }
+      if(e && e.name === 'AbortError') return;
+      window.__ttsOnlineFail((e && e.message) ? e.message : '网络错误');
+    });
+  },
   /* 只走内置引擎；没装成 App 时（浏览器里打开网页）才退回系统语音 */
   _say(it){
     const self = this;
@@ -4657,29 +4971,22 @@ const voice = {
         return;
       }catch(e){ it.audio = ''; }
     }
-    /* 2.1：在线语音（可选）——App 里由原生播放器下载缓存并播放；网页版退回 <audio> 直连服务器 */
+    /* 2.4.2：在线语音只用「服务器上已安装并登记的模型」——App 走原生 POST 播放器，网页版 POST 取 Blob 播放。
+       未装模型 / 读取失败 / 合成失败都明确报错并停止，绝不自动切离线、绝不落到浏览器 speechSynthesis 或 Matcha。 */
     if(ttsOnlineOn()){
-      if(NATIVE.has() && NATIVE.onlineTts()){
-        if(NATIVE.onlineSpeak(text, rate)){
+      const sel = ttsSelection();
+      if(!sel){ window.__ttsOnlineFail(ttsCatalogErrorText() || '服务器尚未安装语音模型'); return; }
+      if(NATIVE.has()){
+        if(NATIVE.onlineTts() && NATIVE.onlineSpeak(text, rate, sel.modelId, sel.voiceId, sel.pitch)){
           const nx = this.queue[this.i + 1];
-          if(nx && nx.text) NATIVE.onlinePrefetch(sayJoin([nx.text]), rate);
+          if(nx && nx.text) NATIVE.onlinePrefetch(sayJoin([nx.text]), rate, sel.modelId, sel.voiceId, sel.pitch);
           return;
         }
-      } else if(!NATIVE.has()){
-        const lang = /[\u3400-\u9fff]/.test(text) ? ((settings.lang === 'zh-TW') ? 'zh-TW' : 'zh-CN') : 'en';
-        const voice = settings.ttsVoice || 'xiaoxiao';
-        const pitch = Number(settings.ttsPitch) || 0;
-        const url = ZS_SERVER_CFG.apiBase + 'tts.php?lang=' + encodeURIComponent(lang) + '&voice=' + encodeURIComponent(voice) + '&pitch=' + pitch + '&text=' + encodeURIComponent(text.slice(0, 480));
-        try{
-          if(this._audio){ try{ this._audio.onended = null; this._audio.onerror = null; this._audio.pause(); }catch(e){} }
-          const a = new Audio(url); this._audio = a;
-          a.onended = ()=>{ if(!self.playing || self._audio !== a) return; self.i++; setTimeout(()=>self._next(), 120); };
-          a.onerror = ()=>{ if(!self.playing || self._audio !== a) return; window.__ttsOnlineFail('播放失败'); };
-          const pr = a.play();
-          if(pr && pr.catch) pr.catch(()=>{ if(self.playing && self._audio === a) window.__ttsOnlineFail('播放失败'); });
-          return;
-        }catch(e){}
+        window.__ttsOnlineFail('当前 App 不支持在线语音');
+        return;
       }
+      this._webOnline(text, sel, rate);
+      return;
     }
     if(NATIVE.tts(text, rate)){
       if(!NATIVE.ttsReady() && !this._warmTip){
@@ -5506,7 +5813,7 @@ function graphSVG(r){
    - 前端只根据 state.badge 渲染红点 + 文字徽标（不只靠颜色）；
    - 设置页 6 组折叠 + 搜索全部在前端完成，不改原生。
    ========================================================= */
-const APP_VER = '2.4.1';
+const APP_VER = '2.4.2';
 const UPDATE = { state: null };
 function updBadgeOn(){ return !!(UPDATE.state && UPDATE.state.badge && UPDATE.state.latest); }
 function updBadgeLabel(){ return updBadgeOn() ? ('新版本 v' + UPDATE.state.latest) : ''; }
@@ -5944,9 +6251,6 @@ function viewMine(){
     const curLang = settings.lang || 'zh-CN';
     const curTheme = settings.theme || 'system';
     const onlineMode = settings.ttsMode === 'online';
-    const VOX = [['xiaoxiao','晓晓','温柔治愈 · 默认'],['xiaoyi','晓伊','细腻灵动'],['yunxi','云希','温润男声'],['yunyang','云扬','沉稳舒展']];
-    const curVoice = settings.ttsVoice || 'xiaoxiao';
-    const curVoiceName = (VOX.find(function(x){ return x[0]===curVoice; }) || VOX[0])[1];
     const onOff = v => '<span class="sw'+(v?' on':'')+'"></span>';
     const rateLabel = Math.abs(settings.rate - 0.8) < 0.01 ? '慢' : Math.abs(settings.rate - 1.15) < 0.01 ? '快' : '正常';
     const langLabel = curLang === 'en' ? 'English' : curLang === 'zh-TW' ? '繁體中文' : '简体中文';
@@ -5964,11 +6268,18 @@ function viewMine(){
 
     /* ---------- 设置搜索 ---------- */
     h += '<div class="set-search"><span class="sic">'+ico('search',16)+'</span>'
-      + '<input id="setQ" type="search" value="'+esc(state.setQ||'')+'" placeholder="搜索设置，比如：语音、主题、账号、更新" autocomplete="off" aria-label="搜索设置" />'
+      + '<input id="setQ" type="search" value="'+esc(state.setQ||'')+'" placeholder="搜索设置：语音、主题…" autocomplete="off" aria-label="搜索设置" />'
       + '<button id="setQClear" type="button" class="'+(String(state.setQ||'').length?'':'hide')+'" data-act="set-search-clear" aria-label="清空搜索">×</button></div>';
     h += '<div id="setEmpty" class="set-empty hide">没有找到相关设置</div>';
 
     /* ---------- 1. 朗读与语音 ---------- */
+    if(onlineMode && TTS_CATALOG.status === 'idle'){
+      setTimeout(function(){ ttsLoadCatalog(false); }, 0);
+    }
+    const voiceSummary = onlineMode ? ('在线联网 · ' + ttsCatalogSummaryName()) : '离线内置 · 小勺';
+    const dynVoiceKw = onlineMode && TTS_CATALOG.models.length
+      ? TTS_CATALOG.models.map(function(m){ return m.name + ' ' + m.voices.map(function(v){ return v.name; }).join(' '); }).join(' ')
+      : '';
     let voiceHtml = '';
     voiceHtml += it('<div class="set-row" style="display:block"><span class="st"><b>朗读方式</b><span>乐意用离线就离线，乐意用联网就联网，随时可切</span></span>'
       + '<div class="segline">'
@@ -5976,33 +6287,57 @@ function viewMine(){
       + '<button class="'+(onlineMode?'on':'')+'" data-act="ttsmode" data-v="online">在线联网</button>'
       + '</div></div>', 'tts 朗读 语音 声音 voice');
     if(onlineMode){
-      const curP = Number(settings.ttsPitch) || 0;
-      const pitchOpts = [[-4,'低沉'],[-2,'偏柔'],[0,'自然'],[2,'明亮'],[4,'清亮']];
-      voiceHtml += it('<div class="set-row" style="display:block"><span class="st"><b>在线音色</b><span>微软 Edge 神经语音，细腻温柔；点选后可点下方「试听这句」比较</span></span>'
-        + '<div class="vox-grid">'
-        + VOX.map(function(x){
-            const on = curVoice === x[0];
-            return '<button class="vox'+(on?' on':'')+'" data-act="ttsvoice" data-v="'+x[0]+'"><span class="va">'+x[1].charAt(0)+'</span><span><b>'+x[1]+(on?' ✓':'')+'</b><span>'+x[2]+'</span></span></button>';
-          }).join('')
-        + '</div>'
-        + '<div class="pitch-note">音调微调：越低越沉稳温柔，越高越明亮清甜</div>'
-        + '<div class="segline" style="margin:0 0 10px">'
-        + pitchOpts.map(function(x){ return '<button class="'+(Math.abs(curP-x[0])<0.01?'on':'')+'" data-act="pitch" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join('')
-        + '</div>'
-        + '<div class="ttsline"><span class="tdot ttsdot ok"></span><b>微软 Edge 神经语音</b><span>'+curVoiceName+' · 经掌勺服务器获取并缓存</span></div>'
-        + '<p class="set-note">在线语音使用微软 Edge Read Aloud 神经语音（如 zh-CN-XiaoxiaoNeural），比旧版更清晰细腻，支持四种音色与音调微调；首次播放某一句需联网下载，之后本机缓存几乎秒出。没网或连不上会自动切回离线语音。'+(NATIVE.cloudHas()?'':'<br><b>当前是网页版：在线语音在 App 里最稳，浏览器里可能受跨站限制。</b>')+'</p></div>', '在线 音色 晓晓 晓伊 云希 云扬 音调 语音 voice neural tts');
+      let catInner = '';
+      if(TTS_CATALOG.status === 'loading' || TTS_CATALOG.status === 'idle'){
+        catInner = '<div class="tts-cat-state"><span class="tts-spin"></span><span>正在读取服务器已安装的语音模型…</span></div>';
+      } else if(!TTS_CATALOG.models.length){
+        const errMsg = TTS_CATALOG.error || '服务器尚未安装语音模型';
+        catInner = '<div class="tts-cat-empty"><b>'+esc(errMsg)+'</b><span>请服务器主人在服务端 config.php 的 tts_models 中安装并登记语音模型后，点下方「重新检测」。未安装模型时，在线朗读不会假装可用，也不会改用浏览器语音。</span></div>'
+          + '<div class="btnrow" style="margin:10px 0 2px"><button class="btn ghost sm" data-act="tts-catalog-reload">'+ico('refresh',14)+' 重新检测</button></div>';
+      } else {
+        const curModel = ttsResolveModel();
+        const curVoiceSel = ttsResolveVoice(curModel);
+        const curP = Number(settings.ttsPitch) || 0;
+        const pitchOpts = [[-4,'低沉'],[-2,'偏柔'],[0,'自然'],[2,'明亮'],[4,'清亮']];
+        let modelsHtml = '';
+        if(TTS_CATALOG.models.length > 1){
+          modelsHtml = '<div class="tts-cat-head"><b>服务器已安装的模型</b><span>共 ' + TTS_CATALOG.models.length + ' 个，点选切换</span></div><div class="tts-model-list">'
+            + TTS_CATALOG.models.map(function(m){
+                const on = curModel && m.id === curModel.id;
+                return '<button type="button" class="tts-model'+(on?' on':'')+'" data-act="ttsmodel" data-v="'+esc(m.id)+'"><span class="tmi">'+esc(m.name.charAt(0))+'</span><span class="tmtx"><b>'+esc(m.name)+'</b><span>'+esc(ttsEngineLabel(m.engine))+' · '+m.voices.length+' 个音色'+(m.caps.pitch?' · 音调可调':'')+'</span></span>'+(on?'<span class="tmck">✓</span>':'')+'</button>';
+              }).join('') + '</div>';
+        } else if(curModel){
+          modelsHtml = '<div class="tts-cat-head"><b>服务器已安装：'+esc(curModel.name)+'</b><span>'+esc(ttsEngineLabel(curModel.engine))+'</span></div>';
+        }
+        const voicesHtml = curModel ? ('<div class="vox-grid">' + curModel.voices.map(function(v){
+            const on = curVoiceSel && curVoiceSel.id === v.id;
+            return '<button type="button" class="vox'+(on?' on':'')+'" data-act="ttsvoice" data-v="'+esc(v.id)+'"><span class="va">'+esc(v.name.charAt(0))+'</span><span><b>'+esc(v.name)+(on?' ✓':'')+'</b><span>'+esc(v.desc || ttsEngineLabel(curModel.engine))+'</span></span></button>';
+          }).join('') + '</div>') : '';
+        const pitchHtml = curModel && curModel.caps.pitch
+          ? ('<div class="pitch-note">音调微调：越低越沉稳温柔，越高越明亮清甜</div><div class="segline" style="margin:0 0 10px">' + pitchOpts.map(function(x){ return '<button class="'+(Math.abs(curP-x[0])<0.01?'on':'')+'" data-act="pitch" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join('') + '</div>')
+          : '<div class="pitch-note">当前模型不支持音调微调（音色由模型本身决定）</div>';
+        catInner = modelsHtml + voicesHtml + pitchHtml
+          + '<div class="ttsline"><span class="tdot ttsdot ok"></span><b>'+esc(curModel ? curModel.name : '')+'</b><span>'+esc(curVoiceSel ? curVoiceSel.name : '')+' · 服务器已安装 · 经服务器合成并缓存</span></div>'
+          + '<div class="btnrow" style="margin:6px 0 2px"><button class="btn ghost sm" data-act="tts-catalog-reload">'+ico('refresh',14)+' 重新检测服务器模型</button></div>'
+          + '<p class="set-note">在线语音由服务器上已安装的模型合成（当前：' + esc(curModel ? curModel.name : '') + ' / ' + esc(curVoiceSel ? curVoiceSel.name : '') + '）。列表来自服务器真实检测结果；首次播放某句需联网，之后本机缓存。连不上时只提示错误并停止，不会自动切到离线或浏览器语音。' + (NATIVE.has() ? '' : '<br><b>当前是网页版：在线语音从服务器接口取回音频播放；离线模式会使用浏览器自带语音（不是内置模型）。</b>') + '</p>';
+      }
+      voiceHtml += it('<div class="set-row" style="display:block"><span class="st"><b>在线音色</b><span>只显示服务器上由主人安装并登记的模型；没有可用的模型时会明确提示，不会假装有音色</span></span>' + catInner + '</div>', '在线 服务器 模型 音色 音调 voice model tts ' + dynVoiceKw);
     } else {
+      const offNote = NATIVE.has()
+        ? '内置离线引擎：模型装在 App 里，不联网、不用装手机语音包。整句边合成边播，只在标点处换气，不会半句被切掉；支持简体和繁体中文。想听更细腻温柔的声音，可以切到「在线联网」。'
+        : '当前是浏览器网页版：离线模式实际调用浏览器自带语音（speechSynthesis），清晰度和音色取决于浏览器，不是 App 内置模型。想要内置离线模型和服务器语音模型，请安装 Android APK。';
       voiceHtml += it('<div class="set-row" style="display:block"><div class="ttsline"><span class="tdot ttsdot'+(NATIVE.ttsReady()?' ok':'')+'"></span><b id="ttsstate">'+(NATIVE.ttsReady()?'离线引擎已就绪':'离线引擎加载中')+'</b><span>小勺 · 中文女声（Matcha）</span></div>'
-        + '<p class="set-note">内置离线引擎：模型装在 App 里，不联网、不用装手机语音包。整句边合成边播，只在标点处换气，不会半句被切掉；支持简体和繁体中文。想听更细腻温柔的声音，可以切到「在线联网」。</p></div>', '离线 内置 小勺 voice');
+        + '<p class="set-note">'+offNote+'</p></div>', '离线 内置 小勺 voice');
     }
     voiceHtml += it('<div class="set-row" style="display:block"><span class="st"><b>语速</b><span>慢一点听得清，快一点省时间</span></span>'
       + '<div class="segline">'
       + [[0.8,'慢'],[0.95,'正常'],[1.15,'快']].map(x=>'<button class="'+(Math.abs(settings.rate-x[0])<0.01?'on':'')+'" data-act="rate" data-v="'+x[0]+'">'+x[1]+'</button>').join('')
       + '</div></div>', 'rate speed 语速 快慢');
-    voiceHtml += it('<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="try-voice">试听这句</button><button class="btn ghost sm" data-act="stop-speak">停止</button></div>', '试听 停止 try stop');
+    const tryVoiceOff = onlineMode && !ttsSelection();
+    voiceHtml += it('<div class="btnrow" style="margin:2px 0 10px"><button class="btn ghost sm" data-act="try-voice"'+(tryVoiceOff?' disabled':'')+'>试听这句</button><button class="btn ghost sm" data-act="stop-speak">停止</button></div>', '试听 停止 try stop');
     voiceHtml += it('<button class="set-row" data-act="toggle" data-k="auto"><span class="st"><b>进菜谱自动念</b><span>打开菜谱就念第一步（默认关，省得吵）</span></span>'+onOff(settings.auto)+'</button>', '自动朗读 auto');
     voiceHtml += it('<button class="set-row" data-act="toggle" data-k="cookread"><span class="st"><b>做菜时念每一步</b><span>翻到哪一步就念哪一步，手上沾油不用碰屏幕</span></span>'+onOff(settings.cookread!==0)+'</button>', '做菜 朗读 cookread');
-    h += grp('voice', '朗读与语音', (onlineMode ? '在线联网 · ' + curVoiceName : '离线内置 · 小勺') + ' · ' + rateLabel, voiceHtml);
+    h += grp('voice', '朗读与语音', voiceSummary + ' · ' + rateLabel, voiceHtml);
 
     /* ---------- 2. 做菜偏好 ---------- */
     let cookHtml = '';
@@ -6077,7 +6412,7 @@ function viewMine(){
       + '<p class="lic-foot">商业授权请通过项目主页联系项目方；未经书面同意，不得用于任何商业用途。</p>'
       + '</div>', '开源 商用 授权 许可 隐私 license privacy');
     updHtml += '<div class="set-item" data-kw="内容包 菜谱 图解 配音 热更新 content pack" id="contentBox">' + contentBoxHtml() + '</div>';
-    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.4.1：服务端迁移至 api.hls.gt.tc（Altare），修复邮箱验证码、找回密码、在线语音与云同步连接；其余功能与 2.4.0 一致。2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增掌勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Zhangshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.4.1 2.4.0 changelog');
+    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.4.2：在线语音改为只使用服务器上由主人安装并登记的模型，设置页真实显示服务器模型与音色（不再硬编码四音色、不再假装有音色），服务器未安装模型时明确提示；在线朗读失败只提示并停止，不再自动切回离线或浏览器语音；修复超大字体下我的厨房、设置页、做菜模式、成果打卡页的截断、挤压与遮挡。2.4.1：服务端迁移至 api.hls.gt.tc（Altare），修复邮箱验证码、找回密码、在线语音与云同步连接；其余功能与 2.4.0 一致。2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增掌勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Zhangshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.4.2 2.4.1 2.4.0 changelog');
     h += grp('update', '更新与关于', 'v' + APP_VER + ' · ' + updSummary(), updHtml);
   }
 
@@ -6473,7 +6808,8 @@ function applyCloudPayload(d){
     settings = Object.assign({}, settings, d.settings, keep);
     if(!settings.lang) settings.lang = 'zh-CN';
     delete settings.contrast;
-    if(!settings.ttsVoice) settings.ttsVoice = 'xiaoxiao';
+    if(!settings.ttsModel) settings.ttsModel = '';
+if(typeof settings.ttsVoice !== 'string') settings.ttsVoice = '';
     if(typeof settings.ttsPitch !== 'number') settings.ttsPitch = 0;
   }
   LS.set('fav', favs); LS.set('shop', shop); LS.set('custom', custom); LS.set('prog', prog); LS.set('checkins', checkins); LS.set('settings', settings);
@@ -6956,7 +7292,7 @@ document.addEventListener('click', function(e){
       const keep = {mineTab:settings.mineTab, tab:settings.tab, welcome:settings.welcome, updNotice:settings.updNotice, guideDone:settings.guideDone,
         cloudToken:settings.cloudToken, cloudUser:settings.cloudUser, cloudEmail:settings.cloudEmail, cloudExp:settings.cloudExp, cloudLast:settings.cloudLast};
       settings = Object.assign({fs:1, auto:0, cookread:1, rate:0.95, lang:'zh-CN', theme:'system', keepon:1, ring:1, vib:1, ttsMode:'offline',
-        ttsVoice:'xiaoxiao', ttsPitch:0, autoUpdate:1, mirrorAccel:1, setOpen:{voice:1}}, keep);
+        ttsModel:'', ttsVoice:'', ttsPitch:0, autoUpdate:1, mirrorAccel:1, setOpen:{voice:1}}, keep);
       delete settings.contrast;
       LS.set('settings', settings);
       updPrefsPush();
@@ -6972,30 +7308,74 @@ document.addEventListener('click', function(e){
     });
     return;
   }
-  if(act === 'try-voice'){ voice.play([{text:'掌勺提醒您：热锅凉油，小火慢炖，做饭没那么难。', label:'试听'}]); return; }
-  /* 2.1：离线 / 在线朗读方式切换 */
+  if(act === 'try-voice'){
+    const demo = [{text:'掌勺提醒您：热锅凉油，小火慢炖，做饭没那么难。', label:'试听'}];
+    if(!ttsOnlineOn()){ voice.play(demo); return; }
+    const go = function(){
+      const sel = ttsSelection();
+      if(!sel){ toast(ttsCatalogErrorText() || '服务器尚未安装语音模型', 3600); return; }
+      voice.play(demo);
+    };
+    if(TTS_CATALOG.status === 'ready') go();
+    else { toast('正在读取服务器语音模型…', 1500); ttsLoadCatalog(false).then(go); }
+    return;
+  }
+  /* 2.1 / 2.4.2：离线 / 在线朗读方式切换（在线只使用服务器已安装并登记的模型） */
   if(act === 'ttsmode'){
     const v = t.dataset.v === 'online' ? 'online' : 'offline';
     if(settings.ttsMode === v) return;
     voice.stop();
     settings.ttsMode = v; LS.set('settings', settings);
+    if(v === 'online') TTS_CATALOG.status = 'idle';
     render(true);
-    toast(v === 'online' ? '已切换为在线语音（微软神经语音，需要联网）' : '已切换为离线语音（不联网也能听）');
+    toast(v === 'online' ? '已切换为在线语音（使用服务器已安装的模型，需要联网）' : '已切换为离线语音（不联网也能听）');
+    if(v === 'online') setTimeout(function(){ ttsLoadCatalog(true); }, 60);
+    return;
+  }
+  /* 2.4.2：在线语音目录 -> 切换服务器模型（音色自动落到该模型默认） */
+  if(act === 'ttsmodel'){
+    const m = ttsFindModel(t.dataset.v);
+    if(!m) return;
+    settings.ttsModel = m.id;
+    let def = m.voices[0];
+    if(m.id === TTS_CATALOG.default_model && TTS_CATALOG.default_voice){
+      const dv = m.voices.filter(function(x){ return x.id === TTS_CATALOG.default_voice; })[0];
+      if(dv) def = dv;
+    }
+    settings.ttsVoice = def ? def.id : '';
+    LS.set('settings', settings);
+    voice.stop();
+    render(true);
+    toast('已切换模型：' + m.name + (def ? ' · 音色：' + def.name : ''));
     return;
   }
   if(act === 'ttsvoice'){
     const v = t.dataset.v;
-    const names = {xiaoxiao:'晓晓 · 温柔治愈', xiaoyi:'晓伊 · 细腻灵动', yunxi:'云希 · 温润男声', yunyang:'云扬 · 沉稳舒展'};
-    if(!names[v]) return;
+    const model = ttsResolveModel();
+    if(!model) return;
+    let voiceObj = null;
+    model.voices.forEach(function(x){ if(x.id === v) voiceObj = x; });
+    if(!voiceObj) return;
+    settings.ttsModel = model.id;
     settings.ttsVoice = v; LS.set('settings', settings);
     voice.stop();
     render(true);
-    toast('已切换音色：' + names[v] + '，点「试听这句」听听看');
+    toast('已切换音色：' + voiceObj.name + (voiceObj.desc ? ' · ' + voiceObj.desc : '') + '，点「试听这句」听听看');
+    return;
+  }
+  if(act === 'tts-catalog-reload'){
+    toast('正在重新检测服务器语音模型…', 1500);
+    ttsLoadCatalog(true).then(function(c){
+      if(c && c.models && c.models.length) toast('检测完成：服务器已安装 ' + c.models.length + ' 个模型');
+      else toast('检测完成：' + ((c && c.error) || '服务器尚未安装语音模型'), 3600);
+    });
     return;
   }
   if(act === 'pitch'){
+    const sel = ttsSelection();
+    if(ttsOnlineOn() && (!sel || !sel.model.caps.pitch)){ toast('当前模型不支持音调微调'); return; }
     let v = parseInt(t.dataset.v, 10); if(isNaN(v)) v = 0;
-    v = Math.max(-12, Math.min(12, v));
+    v = Math.max(-50, Math.min(50, v));
     settings.ttsPitch = v; LS.set('settings', settings);
     voice.stop();
     render(true);
@@ -7461,6 +7841,8 @@ setTimeout(function(){
 
 /* 内置语音引擎趁启动后空闲时早点预热：等用户点朗读时多半已经就绪，设置页的"加载中"也会自己变"已就绪" */
 setTimeout(function(){ NATIVE.ttsWarm(); }, 800);
+/* 2.4.2：在线朗读方式启动后在后台读取一次服务器已安装的语音模型目录（离线模式不联网） */
+setTimeout(function(){ if(settings.ttsMode === 'online') ttsLoadCatalog(false); }, 1200);
 window.__ttsReady = function(){
   $$('.ttsdot').forEach(el=>el.classList.add('ok'));
   const st = $('#ttsstate'); if(st){ st.textContent = '已就绪'; I18N.apply(st); }

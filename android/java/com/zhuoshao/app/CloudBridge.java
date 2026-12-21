@@ -38,7 +38,7 @@ public class CloudBridge {
     @JavascriptInterface
     public String ping() {
         try {
-            OnlineApi.Resp r = OnlineApi.getJson("tts.php?probe=1");
+            /* 2.4.2：改用 POST JSON probe，兼容只开放 POST 路由的服务器 */ OnlineApi.Resp r = OnlineApi.postJson("tts.php", null, "{\"action\":\"probe\",\"probe\":1}");
             return r.code == 200 ? r.text() : err("服务器暂时不可用（" + r.code + "）");
         } catch (Throwable e) {
             return err("连不上服务器，请检查网络后重试。");

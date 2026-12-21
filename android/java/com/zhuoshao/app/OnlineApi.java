@@ -6,7 +6,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.net.URLEncoder;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -148,25 +147,51 @@ public class OnlineApi {
         return request("POST", path, token, jsonBody);
     }
 
-    /** 取在线语音 mp3；失败时把服务端返回的中文错误带出来（2.4.0：支持音色与音调） */
-    public static byte[] getTts(String text, String lang, String voice, int pitch) throws IOException {
-        String path = "tts.php?lang=" + URLEncoder.encode(lang == null ? "zh-CN" : lang, "UTF-8")
-                + "&voice=" + URLEncoder.encode(voice == null ? "xiaoxiao" : voice, "UTF-8")
-                + "&pitch=" + pitch
-                + "&text=" + URLEncoder.encode(text, "UTF-8");
-        Resp r = request("GET", path, null, null);
-        String ct = r.contentType == null ? "" : r.contentType.toLowerCase();
-        if (r.code != 200 || (ct.indexOf("audio") < 0 && r.body.length < 500)) {
-            String msg = "在线语音暂时不可用";
-            try {
-                String t = r.text();
-                if (t.startsWith("{")) {
-                    org.json.JSONObject j = new org.json.JSONObject(t);
-                    if (j.has("error")) msg = j.optString("error", msg);
-                }
-            } catch (Exception ignored) {
+    private static String jsonError(Resp r, String fallback) {
+        String msg = fallback;
+        try {
+            String t = r == null ? "" : r.text();
+            if (t.startsWith("{")) {
+                org.json.JSONObject j = new org.json.JSONObject(t);
+                if (j.has("error")) msg = j.optString("error", msg);
             }
-            throw new IOException(msg);
+        } catch (Exception ignored) {
+        }
+        return msg;
+    }
+
+    /**
+     * 2.4.2：探测服务器已安装的语音模型目录（POST JSON probe，避免依赖 GET 路由）。
+     * 返回服务器原始 JSON 字符串；HTTP/网络错误抛 IOException。
+     */
+    public static String probeTts() throws IOException {
+        Resp r = postJson("tts.php", null, "{\"action\":\"probe\",\"probe\":1}");
+        String ct = r.contentType == null ? "" : r.contentType.toLowerCase();
+        if (r.code != 200 || ct.indexOf("json") < 0) {
+            throw new IOException(jsonError(r, "服务器语音目录不可用（HTTP " + r.code + "）"));
+        }
+        return r.text();
+    }
+
+    /**
+     * 2.4.2：按服务器上已安装的模型+音色取在线语音（POST JSON，返回 mp3 或 wav 字节）。
+     * model / voice 必须来自 probe 目录；不再硬编码 xiaoxiao。
+     */
+    public static byte[] getTts(String text, String lang, String model, String voice, int pitch) throws IOException {
+        org.json.JSONObject req = new org.json.JSONObject();
+        try {
+            req.put("text", text == null ? "" : text);
+            req.put("lang", lang == null ? "zh-CN" : lang);
+            req.put("model", model == null ? "" : model);
+            req.put("voice", voice == null ? "" : voice);
+            req.put("pitch", pitch);
+        } catch (Exception e) {
+            throw new IOException("构造语音请求失败");
+        }
+        Resp r = postJson("tts.php", null, req.toString());
+        String ct = r.contentType == null ? "" : r.contentType.toLowerCase();
+        if (r.code != 200 || ct.indexOf("audio") < 0) {
+            throw new IOException(jsonError(r, "在线语音暂时不可用（HTTP " + r.code + "）"));
         }
         if (r.body.length < 400) throw new IOException("在线语音数据为空");
         return r.body;
