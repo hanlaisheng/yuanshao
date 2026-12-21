@@ -1,5 +1,18 @@
 # 掌勺（Zhangshao）· 家常菜谱（默认离线，联网可选）
 
+<p align="center">
+  <a href="https://hanlaisheng.github.io/zhangshao/"><img src="docs/assets/og-cover.png" alt="掌勺 Zhangshao：把家常菜谱、步骤图、计时器和离线语音一起装进手机，60 道家常菜一步一图一语音" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://hanlaisheng.github.io/zhangshao/"><b>🌐 项目主页</b></a>　·　
+  <a href="https://github.com/hanlaisheng/zhangshao/releases/latest"><b>⬇️ 下载 Android 安装包（v2.4.0）</b></a>　·　
+  <a href="https://github.com/hanlaisheng/zhangshao/releases"><b>全部版本</b></a>　·　
+  <a href="#常见问题"><b>常见问题</b></a>
+</p>
+
+> **掌勺（Zhangshao）**：免费开源、离线优先的中文家常菜谱 App。60 道家常菜、271 个步骤一步一图一语音，含蒸米饭、煮面条、熬粥与早午晚饭指南；内置离线语音，可选微软 Edge 神经语音，支持成果打卡、三语言和在线内容包。
+>
 > 把菜谱、步骤图、计时器和**离线语音**一起装进手机：不联网也能看、能听、能计时，连系统语音包都不用装。**乐意用离线就离线，乐意用联网就联网，乐意注册登录就用账号云同步——全部由你选。**
 
 - 版本：**2.4.0**（2.0 起内置 Matcha-TTS 中文语音引擎；2.0.2 补全图解、三语言与新版设置页；2.1.0 新增可切换的在线联网语音、可选账号注册登录与云同步、检查更新；2.1.1 新增注销账号并删除云端数据、隐私政策、登录令牌哈希存库、双通道检查更新、在线语音失败不播半句与 7 天缓存；2.2.0 新增更新提醒与自动检查、多源下载/断点续传/镜像/强制 SHA-256、设置页 6 组折叠 + 搜索 + 大触控区；2.3.0 新增「新手入门 / 厨神进阶」两大栏目、蒸米饭/煮面条/熬稀饭与早/午/晚饭指南、带语音的新用户分步指引，项目更名为 Zhangshao；**2.4.0 重构「我的厨房」与设置页，修复开源与商用授权排版；新增登录后独立一页「掌勺成果打卡」；注册改为邮箱验证码、支持找回密码、两次密码不一致报红；在线语音升级为微软 Edge 神经语音（4 音色 + 音调可调）；移除无用的高对比度开关；新增在线内容包，菜谱、图解与配音可经服务器热更新**）
@@ -7,6 +20,14 @@
 - 同时提供两种形态：**安卓 App**（`android/`）和**网页版 / PWA**（根目录的 `index.html`）
 - 开源但**非商业免费使用，任何商业用途须事先取得项目方书面同意**（详见 [`LICENSE`](./LICENSE) 与下文「许可与商用授权」）
 - 配套服务端源码在 [`server/`](./server)（PHP + SQLite，可选部署，不部署也不影响离线功能）
+
+## 界面预览
+
+| 首页 | 设置 · 朗读与语音 | 掌勺成果打卡 |
+|---|---|---|
+| ![掌勺首页：新手入门与厨神进阶栏目、今日推荐](docs/assets/screen-home.jpg) | ![掌勺设置页：离线内置与微软 Edge 神经语音、4 种音色与 5 档音调](docs/assets/screen-voice.jpg) | ![掌勺成果打卡：自动日期时间、备注感悟与打卡记录](docs/assets/screen-journal.jpg) |
+
+> 图片来自 2.4.0 版本界面。更多介绍、菜谱与下载见项目主页：<https://hanlaisheng.github.io/zhangshao/>
 
 ## 功能
 
@@ -356,3 +377,48 @@ cd android
 - **删除数据**：App 设置 → 账号与同步 →「注销账号并删除云端数据」（两次确认 + 密码）会永久删除云端账号、全部登录令牌与同步快照，本机数据保留；「退出登录」只清本机令牌与当前会话，不删云端快照。忘记密码可通过 GitHub Issues 联系项目方协助。
 - 换手机前可在「我的 → 设置 → 数据与存储」导出 JSON 备份；注册并登录后也可用「上传本机到云端 / 从云端恢复」在设备间迁移。
 - 完整条款见 [`PRIVACY.md`](./PRIVACY.md)。
+
+## 常见问题
+
+<details>
+<summary><b>掌勺真的免费吗？可以商用吗？</b></summary>
+<p>个人学习与非商业使用免费，没有广告或付费弹窗。开源不等于可以商用：任何商业用途须事先取得项目方书面同意，详见 <a href="./LICENSE">LICENSE</a>。</p>
+</details>
+
+<details>
+<summary><b>不联网、不注册能用吗？</b></summary>
+<p>可以。60 道菜、271 张步骤图、离线语音和计时器全部在安装包内，飞行模式下也能看、能听、能计时。注册登录只用于可选的云同步与成果打卡。</p>
+</details>
+
+<details>
+<summary><b>为什么 GitHub 仓库叫 zhangshao 而不是「掌勺」？</b></summary>
+<p>GitHub 仓库名只支持英文字母、数字、点和连字符，不能直接使用中文。「掌勺」是应用显示名、页面主标题和搜索关键词；zhangshao 是英文标识与仓库地址，两者指向同一个项目。</p>
+</details>
+
+<details>
+<summary><b>本地仓库和项目主页是什么关系？</b></summary>
+<p><code>docs/</code> 是发布在 GitHub Pages 上的项目主页（<a href="https://hanlaisheng.github.io/zhangshao/">hanlaisheng.github.io/zhangshao</a>）；网页版 / PWA 源码仍是仓库根目录的 <code>index.html</code>，可独立部署到任意静态托管，两者互不影响。</p>
+</details>
+
+<details>
+<summary><b>离线语音和联网语音有什么区别？</b></summary>
+<p>离线语音是内置的 Matcha-TTS 中文引擎，不联网也能朗读；联网语音走微软 Edge 神经语音，4 种音色、5 档音调，首次约 1 秒、之后本机缓存，没网自动切回离线并从当前句接着念。</p>
+</details>
+
+<details>
+<summary><b>有了新菜谱必须重新安装 APK 吗？</b></summary>
+<p>不必。2.4.0 起可在「设置 → 更新与关于 → 检查内容更新」通过在线内容包下载新菜谱、步骤图解与配音，校验 SHA-256 后保存到本机，装完离线可用。</p>
+</details>
+
+## 找到掌勺
+
+- 项目主页（GitHub Pages）：<https://hanlaisheng.github.io/zhangshao/>
+- GitHub 仓库：<https://github.com/hanlaisheng/zhangshao>
+- 下载安装包：<https://github.com/hanlaisheng/zhangshao/releases/latest>
+- 问题反馈与建议：<https://github.com/hanlaisheng/zhangshao/issues>
+
+如果掌勺对你有帮助，欢迎在 GitHub 点一个 Star，或把它推荐给身边正在学做饭的朋友。
+
+---
+
+<p align="center"><sub>设计与开发：韩赉圣（<a href="https://github.com/hanlaisheng">@hanlaisheng</a>）</sub></p>

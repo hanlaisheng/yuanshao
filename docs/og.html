@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#2A211B;
+    background:
+      radial-gradient(620px 420px at 88% 18%, rgba(226,163,92,.34), transparent 70%),
+      radial-gradient(520px 380px at 78% 96%, rgba(194,78,42,.20), transparent 70%),
+      linear-gradient(135deg,#FBF6EE 0%,#F6ECDD 100%);
+    display:flex;position:relative}
+  .left{width:720px;padding:56px 0 0 72px;position:relative;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #EADCC8;border-radius:999px;
+    padding:10px 20px;font-size:20px;font-weight:600;color:#A85A1E;letter-spacing:.5px;box-shadow:0 8px 22px -16px rgba(74,50,30,.5)}
+  .pill i{width:10px;height:10px;border-radius:50%;background:#C24E2A;display:inline-block}
+  h1{font-family:"Songti SC","SimSun",serif;font-size:104px;line-height:1.08;letter-spacing:4px;margin-top:22px;font-weight:700;color:#241A14}
+  h1 small{display:block;font-family:Georgia,"Times New Roman",serif;font-size:40px;letter-spacing:7px;color:#B0652A;font-weight:600;margin-top:6px;text-transform:uppercase}
+  .tag{font-size:30px;line-height:1.5;color:#4A3B30;margin-top:18px;font-weight:600}
+  .feats{display:flex;flex-wrap:wrap;gap:11px 12px;margin-top:22px;width:640px}
+  .feats span{background:rgba(255,255,255,.82);border:1px solid #EADCC8;border-radius:12px;padding:9px 16px;font-size:21px;color:#5A4636}
+  .feats b{color:#B8402A;font-weight:700}
+  .foot{margin-top:26px;font-size:19px;color:#7C6A5A;letter-spacing:.2px;white-space:nowrap}
+  .foot b{color:#3A2C22}
+  .phone{position:absolute;right:88px;top:52px;width:300px;height:600px;border-radius:44px;background:#1E1611;padding:10px;
+    box-shadow:0 46px 80px -34px rgba(50,28,12,.65), 0 0 0 1px rgba(255,255,255,.25) inset;transform:rotate(4deg);z-index:3}
+  .phone .scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#FAF6EF}
+  .phone img{width:100%;display:block}
+  .blob1{position:absolute;right:-80px;top:-90px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#E7B172 0%,rgba(231,177,114,0) 70%);opacity:.55}
+  .blob2{position:absolute;right:250px;bottom:-130px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,#D87852 0%,rgba(216,120,82,0) 70%);opacity:.35}
+  .badge{position:absolute;left:610px;top:96px;z-index:4;background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 20px 36px -22px rgba(60,35,15,.55);
+    border:1px solid #F0E1CE;font-size:19px;font-weight:700;color:#B8402A;transform:rotate(-5deg)}
+  .badge2{position:absolute;right:44px;bottom:52px;z-index:4;background:#2E2119;color:#FBF1E4;border-radius:18px;padding:13px 20px;box-shadow:0 22px 40px -22px rgba(20,10,4,.75);
+    font-size:19px;font-weight:600;transform:rotate(3deg);letter-spacing:.4px}
+  .badge2 b{color:#F3B77E}
+</style>
+</head>
+<body>
+  <div class="blob1"></div><div class="blob2"></div>
+  <div class="left">
+    <div class="pill"><i></i>免费开源 · 离线可用 · 无广告</div>
+    <h1>掌勺<small>Zhangshao</small></h1>
+    <div class="tag">把家常菜谱、步骤图、计时器和离线语音<br>一起装进手机</div>
+    <div class="feats">
+      <span><b>60</b> 道家常菜 · 一步一图一语音</span>
+      <span>新手入门 / 厨神进阶</span>
+      <span>离线内置 · Edge 神经语音</span>
+      <span>成果打卡 · 三语言</span>
+    </div>
+    <div class="foot"><b>hanlaisheng.github.io/zhangshao</b>　·　安卓 App · 网页版 PWA</div>
+  </div>
+  <div class="badge">一步一图一语音</div>
+  <div class="phone"><div class="scr"><img src="assets/screen-home.jpg" alt=""></div></div>
+  <div class="badge2">🔊 <b>离线也能听</b> · 打开就能做</div>
+</body>
+</html>
