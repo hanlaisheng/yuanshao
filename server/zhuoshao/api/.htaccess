@@ -1,13 +1,14 @@
 # 禁止外网直接访问公共库与部署配置（auth.php / sync.php / tts.php / content.php 仍可正常访问）
 # 2.1.1：配合配置与数据目录分离，防止 lib.php、config.php、config.sample.php 被直接请求。
 # 2.4.0：edge_tts.php（语音上游客户端）与 mailer.php（邮件发送库）也禁止直接请求。
+# 2.4.2：tts_lib.php（语音模型目录与合成库）一并禁止直接请求，只允许经 tts.php 调用。
 <IfModule mod_authz_core.c>
-    <FilesMatch "^(lib|config|config\.sample|edge_tts|mailer)\.php$">
+    <FilesMatch "^(lib|tts_lib|config|config\.sample|edge_tts|mailer)\.php$">
         Require all denied
     </FilesMatch>
 </IfModule>
 <IfModule !mod_authz_core.c>
-    <FilesMatch "^(lib|config|config\.sample|edge_tts|mailer)\.php$">
+    <FilesMatch "^(lib|tts_lib|config|config\.sample|edge_tts|mailer)\.php$">
         Order allow,deny
         Deny from all
     </FilesMatch>

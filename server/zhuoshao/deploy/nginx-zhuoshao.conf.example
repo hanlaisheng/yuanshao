@@ -39,6 +39,10 @@ location = /zhuoshao/api/lib.php {
     deny all;
     return 403;
 }
+location = /zhuoshao/api/tts_lib.php {
+    deny all;
+    return 403;
+}
 
 # 4) 参考：PHP-FPM（具体 socket / fastcgi_pass 按主机实际填写）
 # location ~ ^/zhuoshao/api/(auth|sync|tts)\.php$ {

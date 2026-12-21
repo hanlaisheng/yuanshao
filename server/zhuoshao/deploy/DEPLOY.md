@@ -13,7 +13,8 @@ zhuoshao/                          放到 Web 根（或子目录）下，对外�
     auth.php                       注册（需邮箱验证码）/ 登录 / 退出 / 当前用户 / 注销账号 / send_code / reset_password
     sync.php                       云同步 GET/POST（含 checkins 打卡，整包 ≤4MB）
     tts.php                        在线语音入口与缓存（Edge 主通道 + Google 兜底，透传 voice / pitch）
-    edge_tts.php                   内部库：Edge Read Aloud WebSocket 客户端（禁止外网直接访问）
+    edge_tts.php                   内部库：Edge Read Aloud WebSocket 客户端（禁止外网直接访问；2.4.2 起仅在 config.php 显式登记 edge 模型时启用）
+    tts_lib.php                    内部库（2.4.2）：读取 tts_models 目录、校验模型/音色与三引擎合成（禁止外网直接访问）
     mailer.php                     内部库：验证码邮件发送 smtp / resend / mail / log / auto（禁止外网直接访问）
     content.php                    在线内容包：manifest 清单与白名单文件下载（公开）
     config.sample.php              配置示例（复制为 config.php 后生效；config.php 不提交）
@@ -161,6 +162,7 @@ location ^~ /zhuoshao/backup/ { deny all; return 403; }
 location ^~ /zhuoshao/tools/ { deny all; return 403; }
 location = /zhuoshao/api/config.php { deny all; return 403; }
 location = /zhuoshao/api/lib.php { deny all; return 403; }
+location = /zhuoshao/api/tts_lib.php { deny all; return 403; }
 location = /zhuoshao/api/edge_tts.php { deny all; return 403; }
 location = /zhuoshao/api/mailer.php { deny all; return 403; }
 location ~ ^/zhuoshao/api/config\.sample\.php$ { deny all; return 403; }
@@ -181,12 +183,16 @@ curl -s -o /dev/null -w "%{http_code}\n" https://<域名>/zhuoshao/data/secret.k
 # 3) 内部文件不可直接访问
 curl -s -o /dev/null -w "%{http_code}\n" https://<域名>/zhuoshao/api/config.php         # 403/404
 curl -s -o /dev/null -w "%{http_code}\n" https://<域名>/zhuoshao/api/lib.php            # 403/404
+curl -s -o /dev/null -w "%{http_code}\n" https://<域名>/zhuoshao/api/tts_lib.php        # 403/404
 curl -s -o /dev/null -w "%{http_code}\n" https://<域名>/zhuoshao/api/edge_tts.php       # 403/404
 curl -s -o /dev/null -w "%{http_code}\n" https://<域名>/zhuoshao/api/mailer.php         # 403/404
 
-# 4) 在线语音（Edge 神经语音）：应返回 audio/mpeg 且体积 > 几 KB
-curl -s -D - -o /tmp/zs_edge.mp3 "https://<域名>/zhuoshao/api/tts.php?text=%E7%9B%90%E5%B0%91%E8%AE%B8&lang=zh-CN&voice=xiaoyi&pitch=2" | head -20
-file /tmp/zs_edge.mp3
+# 4) 在线语音（2.4.2 起由 config.php 的 tts_models 自行登记模型；未登记任何模型时 probe 返回 installed:false、合成返回 503）
+curl -s -X POST https://<域名>/zhuoshao/api/tts.php -H "Content-Type: application/json" -d '{"action":"probe","probe":1}'
+# 安装并登记模型后（示例 kokoro / zf_xiaobei），应返回 audio/mpeg 或 audio/wav 且体积 > 几 KB：
+curl -s -D - -o /tmp/zs_tts.bin -X POST https://<域名>/zhuoshao/api/tts.php -H "Content-Type: application/json" -d '{"text":"盐少许","model":"kokoro","voice":"zf_xiaobei","lang":"zh-CN","pitch":0}' | head -20
+file /tmp/zs_tts.bin
+php tools/tts_models_check.php --test --model=kokoro --out=/tmp/zs_check.mp3   # 需把 tools 放在能读取 api/config.php 的位置
 
 # 5) 在线内容包清单（空清单）
 curl -s https://<域名>/zhuoshao/api/content.php?action=manifest
@@ -220,4 +226,9 @@ php tools/verify_token_hashes.php            # 期望 PASS，non_hash=0
    - 在**线上** `api/config.php` 里补充 `mail_mode` / `mail_from` / `smtp_*` 或 `resend_*`，并确认 `expose_dev_code` 为 false（没有 config.php 就用 `config.sample.php` 复制一份）；
    - `data/` 目录保持可写；首次请求会自动创建 `email_codes` 表与 `secret.key`，无需手工迁移数据库；
    - 用第 5 节第 4、5、6 条分别在线上验证 Edge 语音、内容包清单、验证码发送；
-   - 旧版 2.3.0 客户端仍可正常使用（新增参数都有默认值），无需强制升级；2.4.0 客户端才需要新接口（注册验证码、打卡同步、Edge 音色、内容包）。
+   - 旧版 2.3.0 客户端仍可正常使用（新增参数都有默认值），无需强制升级；2.4.0 客户端才需要新接口（注册验证码、打卡同步、音色、内容包）。
+9. **2.4.2 上线（在线语音改为真实调用服务器自选模型）**：
+   - 上传/覆盖 `api/tts_lib.php`（新增）、`api/tts.php`（重写）、`api/config.sample.php`、`api/.htaccess`、`privacy.html`、`../tools/tts_models_check.php`；
+   - 在线上 `api/config.php` 中新增 `tts_models` 数组（参考 `config.sample.php` 三类注释示例），至少启用一个真实模型；可选 `tts_default_model` / `tts_default_voice`；**未配置任何模型时客户端会明确显示空态，合成返回 503**；
+   - 部署后运行 `php server/tools/tts_models_check.php` 与 `--test --model=<模型id> --out=/tmp/sample.mp3` 验证；再按第 5 节第 4 条 `curl` POST probe/合成验证；`GET ?probe=1` 若因站点路由仍 404 不影响新版客户端（App/网页均已改 POST），但建议一并修好；
+   - 同步更新 `zhuoshao/version.json` 为 2.4.2（`version_code: 22`、`download_url`/`download_url_backup`、`sha256`、`size`）与 `privacy.html` 为 2.4.2。
