@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://hanlaisheng.github.io/zhangshao/"><b>🌐 项目主页</b></a>　·　
-  <a href="https://github.com/hanlaisheng/zhangshao/releases/latest"><b>⬇️ 下载 Android 安装包（v2.4.0）</b></a>　·　
+  <a href="https://github.com/hanlaisheng/zhangshao/releases/latest"><b>⬇️ 下载 Android 安装包（v2.4.1）</b></a>　·　
   <a href="https://github.com/hanlaisheng/zhangshao/releases"><b>全部版本</b></a>　·　
   <a href="#常见问题"><b>常见问题</b></a>
 </p>
@@ -15,7 +15,7 @@
 >
 > 把菜谱、步骤图、计时器和**离线语音**一起装进手机：不联网也能看、能听、能计时，连系统语音包都不用装。**乐意用离线就离线，乐意用联网就联网，乐意注册登录就用账号云同步——全部由你选。**
 
-- 版本：**2.4.0**（2.0 起内置 Matcha-TTS 中文语音引擎；2.0.2 补全图解、三语言与新版设置页；2.1.0 新增可切换的在线联网语音、可选账号注册登录与云同步、检查更新；2.1.1 新增注销账号并删除云端数据、隐私政策、登录令牌哈希存库、双通道检查更新、在线语音失败不播半句与 7 天缓存；2.2.0 新增更新提醒与自动检查、多源下载/断点续传/镜像/强制 SHA-256、设置页 6 组折叠 + 搜索 + 大触控区；2.3.0 新增「新手入门 / 厨神进阶」两大栏目、蒸米饭/煮面条/熬稀饭与早/午/晚饭指南、带语音的新用户分步指引，项目更名为 Zhangshao；**2.4.0 重构「我的厨房」与设置页，修复开源与商用授权排版；新增登录后独立一页「掌勺成果打卡」；注册改为邮箱验证码、支持找回密码、两次密码不一致报红；在线语音升级为微软 Edge 神经语音（4 音色 + 音调可调）；移除无用的高对比度开关；新增在线内容包，菜谱、图解与配音可经服务器热更新**）
+- 版本：**2.4.1**（2.0 起内置 Matcha-TTS 中文语音引擎；2.0.2 补全图解、三语言与新版设置页；2.1.0 新增可切换的在线联网语音、可选账号注册登录与云同步、检查更新；2.1.1 新增注销账号并删除云端数据、隐私政策、登录令牌哈希存库、双通道检查更新、在线语音失败不播半句与 7 天缓存；2.2.0 新增更新提醒与自动检查、多源下载/断点续传/镜像/强制 SHA-256、设置页 6 组折叠 + 搜索 + 大触控区；2.3.0 新增「新手入门 / 厨神进阶」两大栏目、蒸米饭/煮面条/熬稀饭与早/午/晚饭指南、带语音的新用户分步指引，项目更名为 Zhangshao；2.4.0 重构「我的厨房」与设置页，修复开源与商用授权排版；新增登录后独立一页「掌勺成果打卡」；注册改为邮箱验证码、支持找回密码、两次密码不一致报红；在线语音升级为微软 Edge 神经语音（4 音色 + 音调可调）；移除无用的高对比度开关；新增在线内容包，菜谱、图解与配音可经服务器热更新；**2.4.1 客户端 API 迁至 Altare `api.hls.gt.tc`，修复邮箱验证码、找回密码、在线语音与云同步连接**）
 - 内置 60 道家常菜（含新手入门 5 道、厨神进阶 4 道）、271 个步骤**每一步都有步骤图**；另有 3 篇早/午/晚饭搭配指南（`assets/` 共 331 张 jpg：60 张封面 + 271 张步骤图）
 - 同时提供两种形态：**安卓 App**（`android/`）和**网页版 / PWA**（根目录的 `index.html`）
 - 开源但**非商业免费使用，任何商业用途须事先取得项目方书面同意**（详见 [`LICENSE`](./LICENSE) 与下文「许可与商用授权」）
@@ -27,7 +27,7 @@
 |---|---|---|
 | ![掌勺首页：新手入门与厨神进阶栏目、今日推荐](docs/assets/screen-home.jpg) | ![掌勺设置页：离线内置与微软 Edge 神经语音、4 种音色与 5 档音调](docs/assets/screen-voice.jpg) | ![掌勺成果打卡：自动日期时间、备注感悟与打卡记录](docs/assets/screen-journal.jpg) |
 
-> 图片来自 2.4.0 版本界面。更多介绍、菜谱与下载见项目主页：<https://hanlaisheng.github.io/zhangshao/>
+> 图片来自掌勺界面（2.4.0 起沿用）。更多介绍、菜谱与下载见项目主页：<https://hanlaisheng.github.io/zhangshao/>
 
 ## 功能
 
@@ -50,8 +50,15 @@
 | 账号与云同步（可选） | 不注册不登录也完全能用。**2.4.0 注册需邮箱验证码**（6 位数字、10 分钟有效、一次性、60 秒冷却），密码输入两次并实时校验不一致报红；**支持「忘记密码」邮箱验证码找回**，重置后撤销全部旧令牌；登录后在设置页手动「上传本机到云端 / 从云端恢复」，登录状态下保存 / 删除 / 清空打卡也会自动上传整份快照；同步收藏、采购清单、自建菜谱、设置、做菜进度与打卡记录（最多 1000 条，整包 ≤4MB）；可退出登录；App 内可「注销账号并删除云端数据」（两次确认 + 密码校验，云端数据永久删除，本机数据保留） |
 | 在线内容包（2.4.0 新增） | 设置 → 更新与关于 →「检查内容更新」：从服务器读取内容清单，按需下载新菜谱 JSON、步骤图解与配音，逐个校验 SHA-256 后保存到本机；装完离线可用，**不必每次重构 APK**；同 id 菜谱覆盖内置并排在最前；服务器暂未发布内容包时显示空态提示，不影响内置 60 道菜 |
 | 检查更新 | 自动检查（默认开，启动/打开设置时静默只查版本号，24h 最多一次、不带标识、可在设置关闭；关掉后绝不自动联网）+ 手动「检查更新」；有新版本时「我的」顶部横幅 + 设置 tab 小红点 + 设置状态卡与检查更新行「新版本 vX」文字徽标；可「以后再说」忽略该版本，`force_update` 不可忽略；多源下载（官方国内直链 → 国内公共镜像 → GitHub 直连，可关镜像）；Range 断点续传、暂停/继续、换源续下、移动网络二次确认、进度/速度/剩余时间；所有源都强制 **SHA-256** 校验后调起系统安装器 |
-| 隐私与安全 | 2.4.0：`PRIVACY.md` / `privacy.html` / `server/zhuoshao/privacy.html` 同步更新，新增邮箱验证码（仅存 HMAC 哈希、10 分钟 5 次、60 秒冷却）、找回密码、同步快照含打卡（4MB / 16KB / 12KB 上限）、在线语音 Edge 优先与 Google 兜底、在线内容包、微软与邮件服务商第三方表；正文统一用「项目维护方 / 项目方」，署名只保留文末；登录令牌只存 SHA-256 哈希、密码 bcrypt、重置密码撤销全部旧令牌 |
+| 隐私与安全 | 2.4.1：`PRIVACY.md` / `privacy.html` / `server/zhuoshao/privacy.html` 同步更新，服务端地址改为 `api.hls.gt.tc / zhuoshao`（Altare 自控服务器）；2.4.0 新增邮箱验证码（仅存 HMAC 哈希、10 分钟 5 次、60 秒冷却）、找回密码、同步快照含打卡（4MB / 16KB / 12KB 上限）、在线语音 Edge 优先与 Google 兜底、在线内容包、微软与邮件服务商第三方表；正文统一用「项目维护方 / 项目方」，署名只保留文末；登录令牌只存 SHA-256 哈希、密码 bcrypt、重置密码撤销全部旧令牌 |
 | 默认离线 | 菜谱、图片、离线语音全部打包在 App 内。「自动检查更新」默认开启（只查版本号、无标识、24h 最多一次、可在设置关闭）；除此之外只有你主动选择在线语音、登录账号或点检查更新/下载时才联网 |
+
+## 2.4.1 新增（服务端迁 Altare，修复验证码 / 找回密码 / 在线语音 / 云同步连接）
+
+1. **客户端 API 迁移**：`AppConfig.API_BASE` 改为 `https://api.hls.gt.tc/zhuoshao/api/`（其余客户端逻辑不动，包名 `com.zhuoshao.app`、服务端路径 `/zhuoshao/` 等兼容标识不改）；网页版 `ZS_SERVER_CFG.apiBase` / `privacyUrl` 同步指向新地址。
+2. **验证码 / 找回密码 / 在线语音 / 云同步恢复**：2.4.1 起请求发往 Altare 自控服务器，修复 2.4.0 在旧主机上「不支持的操作」/ 邮件未配导致的问题。
+3. **隐私政策**：`PRIVACY.md` / `privacy.html` / `server/zhuoshao/privacy.html` 升 2.4.1（生效日期 2026-12-21），服务器位置、内容包/托管方、HTTPS 描述统一为 `api.hls.gt.tc`（Altare）。
+4. **版本与测试**：`APP_VER = 2.4.1`、`versionCode 21` / `versionName 2.4.1`、Service Worker 缓存 `zhangshao-2.4.1`；自动化回归 59/59 通过；APK 与 2.4.0 同签名可覆盖安装。
 
 ## 2.4.0 新增（厨房重构、成果打卡、邮箱注册、神经语音与在线内容包）
 
@@ -147,7 +154,7 @@
 **P0（发版前必做）**
 
 1. **注销账号并删除云端数据**：设置 → 账号与云同步 → 已登录时点红色「注销账号并删除云端数据」→ 第一次确认说明 → 输入登录密码二次确认。服务端 `auth.php?action=delete` 校验 Bearer 令牌 + 密码（`password_verify`，10 次 / 10 分钟限流）后，在同一事务内删除该账号的 `users` 行、全部 `tokens`、`sync` 快照，并清理该账号相关限流文件；成功后 App 清空本机登录态并提示「账号已注销，云端数据已删除」，本机收藏 / 清单 / 自建菜谱 / 设置 / 进度保留。
-2. **隐私政策**：仓库根目录 [`PRIVACY.md`](./PRIVACY.md)（完整条款）与 [`privacy.html`](./privacy.html)（已发布到 <https://hls.gt.tc/zhuoshao/privacy.html>）；App「关于掌勺」新增「隐私政策」按钮。写明收集什么、存在哪里、保留多久（令牌 30 天；同步快照至覆盖或删号；语音缓存 7 天、上限约 300 清到约 220；限流文件仅窗口期）、共享方（Google 翻译 TTS、GitHub、托管商）与删除方式。
+2. **隐私政策**：仓库根目录 [`PRIVACY.md`](./PRIVACY.md)（完整条款）与 [`privacy.html`](./privacy.html)（2.4.1 已发布到 <https://api.hls.gt.tc/zhuoshao/privacy.html>，需运维放上新版后生效）；App「关于掌勺」新增「隐私政策」按钮。写明收集什么、存在哪里、保留多久（令牌 30 天；同步快照至覆盖或删号；语音缓存 7 天、上限约 300 清到约 220；限流文件仅窗口期）、共享方（微软 Edge / Google 翻译 TTS、GitHub、托管商）与删除方式。
 3. **登录令牌改为哈希存库**：`lib.php` 新增 `zs_token_key($tok)=hash('sha256',$tok)`，发令牌与校验令牌都用哈希；旧明文令牌自然失效，重新登录即可（更新说明已写明）。运维可用 `server/tools/verify_token_hashes.php` 只读核对数据库内令牌是否全部为 64 位哈希（PASS/FAIL，不打印令牌）。
 4. **备份脚本与恢复文档**：`server/backup/backup.php`（仅 CLI，`VACUUM INTO` 一致性备份 + `integrity_check`，轮转保留默认 30 份，拒绝写进 `data/`）；`server/backup/RESTORE.md`（备份、cron 定时示例、恢复演练、真实恢复步骤、敏感提示）。
 5. **清理线上测试残留**：`server/tools/cleanup_test_accounts.php`（仅 CLI，默认 dry-run，`--apply` 才删除 `zs_test_*` 账号及其 tokens / sync，事务执行；提示先跑 `backup.php`）与等价 SQL `cleanup_test_accounts.sql`。**由运维执行，豆不改线上运维。**
@@ -169,7 +176,7 @@
 
 1. **朗读方式切换**：「我的 → 设置 → 语音朗读 → 朗读方式：离线内置 / 在线联网」
    - 离线内置：与原 2.0 完全一致（整句合成、不截断）。
-   - 在线联网（2.4.0 起）：App 调 `GET https://hls.gt.tc/zhuoshao/api/tts.php?lang=&text=&voice=&pitch=` 拿 mp3（服务端按标点切句 ≤420 字、回退 Google 时 ≤95 字、缓存 7 天；主通道微软 Edge 神经语音，失败回退 Google），手机端缓存到 `cacheDir/tts_online/`，MediaPlayer 按语速播放；念当前句时预取下一句。可选 4 种音色（晓晓 / 晓伊 / 云希 / 云扬）与 5 档音调，见 `语音引擎说明.md`。
+   - 在线联网（2.4.0 起）：App 调 `GET https://api.hls.gt.tc/zhuoshao/api/tts.php?lang=&text=&voice=&pitch=` 拿 mp3（服务端按标点切句 ≤420 字、回退 Google 时 ≤95 字、缓存 7 天；主通道微软 Edge 神经语音，失败回退 Google），手机端缓存到 `cacheDir/tts_online/`，MediaPlayer 按语速播放；念当前句时预取下一句。可选 4 种音色（晓晓 / 晓伊 / 云希 / 云扬）与 5 档音调，见 `语音引擎说明.md`。
    - 降级：超时 / 无网 / 服务异常时提示「在线语音连不上…已自动切回离线语音」，把设置改回离线并从当前句继续念。
    - 网页版没有原生桥时用 `<audio>` 播放同一接口（可能受浏览器跨站限制，App 内最稳）。
 2. **账号与云同步（可选）**：设置页「账号与云同步（可选）」
@@ -188,7 +195,7 @@
 | `REQUEST_INSTALL_PACKAGES` | 仅「检查更新」下载新版 APK 并通过 SHA-256 校验后调起系统安装界面 | 不影响任何其他功能 |
 | 通知 / 精确闹钟 / 忽略电池优化 / 震动 | 2.0.2 已有：计时到点响铃震动 | 见设置页「做菜偏好 → 权限设置」 |
 
-- **完整隐私政策见 [`PRIVACY.md`](./PRIVACY.md)（在线版 <https://hls.gt.tc/zhuoshao/privacy.html>，App 设置 → 更新与关于有入口）。2.3.0 已同步更新版本号与生效日期，正文统一称「项目维护方 / 项目方」，署名信息仅保留在文末；仓库内 `PRIVACY.md`、`privacy.html`、`server/zhuoshao/privacy.html` 均为 2.3.0 版本，线上页面需运维上传新版后生效（线上地址 `/zhuoshao/` 为兼容保留，不随项目更名改变）。**
+- **完整隐私政策见 [`PRIVACY.md`](./PRIVACY.md)（在线版 <https://api.hls.gt.tc/zhuoshao/privacy.html>，App 设置 → 更新与关于有入口）。2.4.1 已同步更新版本号、生效日期与服务端地址，正文统一称「项目维护方 / 项目方」，署名信息仅保留在文末；仓库内 `PRIVACY.md`、`privacy.html`、`server/zhuoshao/privacy.html` 均为 2.4.1 版本，线上页面需运维上传新版后生效（线上路径 `/zhuoshao/` 为兼容保留，不随项目更名改变）。**
 - 默认**不上传**任何数据；在线语音只把**正在朗读的那句步骤文本**发给服务器换取音频（服务器转发给 Google 翻译 TTS 接口并缓存 mp3，不记录账号关联）；只有你主动注册登录并点上传，才会把收藏 / 清单 / 自建菜谱 / 设置 / 进度存到服务器。
 - 服务器地址统一配置（2.1.1 收敛）：客户端只需改 `android/java/com/zhuoshao/app/AppConfig.java` 里的 `API_BASE`（在线语音 / 账号 / 同步 / 注销共用）与 `VERSION_JSON_URL`（检查更新官方版本接口，单个配置项）；网页版改根目录 `index.html` 的 `ZS_SERVER_CFG`（`apiBase` / `privacyUrl`）。Java 其他文件与 `UpdateManager` 不再写死业务地址。
 - 密码用 PHP `password_hash`（bcrypt）加盐存储，不存明文；登录令牌为 256 位随机数、有效期 30 天，**服务器只保存令牌的 SHA-256 哈希**（2.1.1 起），退出登录删除当前令牌哈希，注销账号删除全部令牌、同步快照与账号行。
@@ -219,7 +226,7 @@
 - **预取**：念当前步时顺手把下一步合成好，翻页首音 ~14ms（命中缓存）
 - **厨房词表**：在 6.6 万条基础词表上补了 1736 条菜谱词（焯水、爆香、蛤蜊…），多音字更准
 
-在线引擎（2.1.0 可选 / 2.1.1 加固，默认关闭）——`https://hls.gt.tc/zhuoshao/api/tts.php`（源码 `server/zhuoshao/api/tts.php`）：
+在线引擎（2.1.0 可选 / 2.1.1 加固 / 2.4.0 升级 / 2.4.1 迁 Altare，默认关闭）——`https://api.hls.gt.tc/zhuoshao/api/tts.php`（源码 `server/zhuoshao/api/tts.php`）：
 
 - 按标点把长句切成 ≤95 字的小段，逐段调用 Google 翻译 TTS 接口取 mp3（失败自动换备用端点），按 `md5(文本)` 缓存到服务器 `data/tts-cache/`，重复朗读同一句秒出。
 - **2.1.1**：任意一段上游失败直接返回 HTTP 502，不再返回前半段残缺音频；缓存 7 天 TTL，写入后 1/10 概率清理过期文件，有效缓存超过约 300 条时按修改时间从最旧清到约 220 条。
@@ -230,7 +237,7 @@
 
 ## 服务端部署（可选，供自建）
 
-`server/zhuoshao/` 是线上 `https://hls.gt.tc/zhuoshao/` 的完整源码，放到任意支持 PHP 8+ 的虚拟主机即可：
+`server/zhuoshao/` 是线上 `https://api.hls.gt.tc/zhuoshao/`（2.4.1 起 Altare 自控服务器）的完整源码，放到任意支持 PHP 8+ 的虚拟主机即可：
 
 ```
 server/zhuoshao/
@@ -245,7 +252,7 @@ server/zhuoshao/
   api/.htaccess  拒绝外网直接访问 lib.php / config*.php / edge_tts.php / mailer.php
   data/.htaccess 拒绝外网访问 data 目录（SQLite、secret.key、语音缓存与限流计数）
   content/        在线内容包发布目录：manifest.json（默认空清单）+ packs/.gitkeep + README.md（制作/发布/接口说明）
-  privacy.html    在线版隐私政策（2.4.0，与仓库根目录 PRIVACY.md 内容一致，可放到同目录对外访问）
+  privacy.html    在线版隐私政策（2.4.1，与仓库根目录 PRIVACY.md 内容一致，可放到同目录对外访问）
   deploy/DEPLOY.md               部署与迁移指南（环境依赖、Apache / Nginx 两套规则、验证清单、迁移步骤、邮件配置、内容包发布）
   deploy/nginx-zhuoshao.conf.example  Nginx 规则示例
 server/backup/
@@ -265,7 +272,7 @@ server/tools/
 - **data 目录拒绝外网的 Apache 与 Nginx 两套规则**：
   - Apache：`data/.htaccess` 与 `api/.htaccess` 已随仓库提供（`Require all denied` / `FilesMatch`），主机允许 `.htaccess` 即生效；不允许时把规则写进 VirtualHost。
   - Nginx：使用 `deploy/nginx-zhuoshao.conf.example`（对 `/zhuoshao/data/`、`/zhuoshao/backup/`、`/zhuoshao/tools/`、`/zhuoshao/api/config.php`、`/zhuoshao/api/lib.php` 返回 403）。
-- 隐私政策网页：把根目录 `privacy.html` 上传到 `zhuoshao/privacy.html` 即可（线上已发布 <https://hls.gt.tc/zhuoshao/privacy.html>）。
+- 隐私政策网页：把根目录 `privacy.html` 上传到 `zhuoshao/privacy.html` 即可（线上地址 <https://api.hls.gt.tc/zhuoshao/privacy.html>，待运维放上 2.4.1 版本后生效）。
 - 换服务器 / 迁移到自控主机：完整步骤见 [`server/zhuoshao/deploy/DEPLOY.md`](./server/zhuoshao/deploy/DEPLOY.md)——客户端只改 `AppConfig.java` 一处配置（`API_BASE`、必要时 `VERSION_JSON_URL`），网页版只改 `ZS_SERVER_CFG`；不想用在线功能可以完全忽略本目录。
 
 ## 目录结构
@@ -273,7 +280,7 @@ server/tools/
 ```
 index.html                 网页版（单文件：样式、逻辑、60 道内置菜谱、3 篇三餐指南与数据都在里面）
 LICENSE                    Zhangshao 开源许可 1.0（中英双语：非商业免费，商用须事先取得项目方书面同意；署名在文末）
-PRIVACY.md                 隐私政策（中文正式版 2.4.0；在线版 https://hls.gt.tc/zhuoshao/privacy.html）
+PRIVACY.md                 隐私政策（中文正式版 2.4.1；在线版 https://api.hls.gt.tc/zhuoshao/privacy.html）
 privacy.html               隐私政策网页（自包含样式，可静态托管；与 server/zhuoshao/privacy.html 完全一致）
 sw.js / manifest.webmanifest / icon-*.png   PWA 离线缓存与图标
 assets/                    菜谱图片（网页版用，331 张 jpg + brand.png）
@@ -282,7 +289,7 @@ assets/i18n/               多语言数据：en-data.js（英文菜名/简介/�
 压力测试报告.md            渲染 / 大数据量 / 语音队列 / 打断风暴等压测记录
 时长与热量校核表.md        菜谱时长与热量核对
 android/                   安卓工程（不依赖 Gradle）
-  AndroidManifest.xml      minSdk 21 / targetSdk 34；2.4.0：versionCode 20 / versionName 2.4.0；声明 INTERNET、ACCESS_NETWORK_STATE（仅判断是否移动网络）、REQUEST_INSTALL_PACKAGES 等
+  AndroidManifest.xml      minSdk 21 / targetSdk 34；2.4.1：versionCode 21 / versionName 2.4.1；声明 INTERNET、ACCESS_NETWORK_STATE（仅判断是否移动网络）、REQUEST_INSTALL_PACKAGES 等
   build.ps1                一键构建脚本：aapt2 → javac → d8 → 写 assets/jniLibs → zipalign → 签名
   java/com/zhuoshao/app/
     MainActivity.java      WebView + 原生桥（存文件、外链、剪贴板、常亮、做菜模式、闹钟、语音、在线语音桥 ZhuoOnline、云账号桥 ZhuoCloud、在线内容包桥 ZhuoContent、检查更新；2.4.0 开启 setAllowFileAccessFromFileURLs 供内容包本地音频/图片）
@@ -291,7 +298,7 @@ android/                   安卓工程（不依赖 Gradle）
     OnlineTtsPlayer.java   在线语音播放器（下载缓存 mp3，缓存键含音色与音调 + MediaPlayer 调速 + 播完/失败回调前端；2.4.0 透传 voice / pitch）
     CloudBridge.java       账号与云同步桥（2.4.0 新增 sendCode 发送邮箱验证码、resetPassword 找回密码；register 带 email / code；全部返回 JSON 字符串）
     ContentBridge.java     在线内容包桥（2.4.0 新增：available / manifest / install，原生下载到 files/content/<pack>/，逐个校验文件大小与 SHA-256，进度与结果通过 window.__contentEvent(jsonString) 回推前端）
-    AppConfig.java         2.4.0：服务端地址、GitHub 仓库/Releases 地址（hanlaisheng/zhangshao）、默认镜像前缀（DEFAULT_MIRROR_PREFIXES）、自动检查间隔 24h 统一配置；迁移只改这里
+    AppConfig.java         2.4.1：API_BASE 指向 Altare（https://api.hls.gt.tc/zhuoshao/api/）；GitHub 仓库/Releases 地址（hanlaisheng/zhangshao）、默认镜像前缀（DEFAULT_MIRROR_PREFIXES）、自动检查间隔 24h 统一配置；迁移只改这里
     UpdateManager.java     更新管理（2.2.0：自动检查节流 + 状态 JSON/红点徽标；以后再说忽略；多源/移动网络确认/暂停继续/进度速度剩余时间/失败换源；强制 SHA-256；官方 version.json + GitHub 兜底）
     ApkDownloader.java     纯 Java 多源下载器（2.2.0：Range 断点续传、换源续下、暂停/继续/取消、拒绝 HTML 反爬页与大小不符、SHA-256 强制校验；可 JVM 单测）
     ApkProvider.java       FileProvider 供系统安装器读取下载好的 APK
@@ -309,11 +316,11 @@ server/tools/              测试账号残留清理、令牌哈希核对与内�
 
 ## 下载安装包
 
-到 [Releases](https://github.com/hanlaisheng/zhangshao/releases) 页面下载最新的 `zhangshao-2.4.0.apk`（约 165MB，arm64-v8a + armeabi-v7a，安卓 5.0 及以上；2.3.0、2.2.0、2.1.1、2.1.0、2.0.2 等旧版也保留在同一页面）。
+到 [Releases](https://github.com/hanlaisheng/zhangshao/releases) 页面下载最新的 `zhangshao-2.4.1.apk`（约 165MB，arm64-v8a + armeabi-v7a，安卓 5.0 及以上；2.4.0、2.3.0、2.2.0、2.1.1 等旧版也保留在同一页面）。
 
-- 2.4.0 安装包：`zhangshao-2.4.0.apk`（本地构建文件名 `掌勺-2.4.0.apk`），字节数 `173,305,821`，SHA-256 `876D67901BADC0116225290DE40B714CB0CB8E453A1AFCD700446E7C282E1504`（`versionCode 20` / `versionName 2.4.0`，签名证书 SHA-256 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`，与 2.1.1 / 2.2.0 / 2.3.0 同签名，可直接覆盖安装）。
-- 直接下载：<https://github.com/hanlaisheng/zhangshao/releases/download/v2.4.0/zhangshao-2.4.0.apk>（备用：<https://api.hls.gt.tc/zhuoshao/zhangshao-2.4.0.apk>，需运维先把包放到线上；未放包时 App 会自动用镜像 / GitHub 源）。
-- 2.3.0 安装包（旧）：`zhangshao-2.3.0.apk`，字节数 `173,281,245`，SHA-256 `2905824B3C8111ABBE1F9E28C5AB53C9BB2070E027AE36D402E7713DDFC96D1F`。
+- 2.4.1 安装包：`zhangshao-2.4.1.apk`（本地构建文件名 `掌勺-2.4.1.apk`），字节数 `173,305,821`，SHA-256 `7FC63AB9C21F291AD8AE0206F3535469AA1D6F921343C39D0EBA48E9B3B60DDA`（`versionCode 21` / `versionName 2.4.1`，签名证书 SHA-256 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`，与 2.4.0 同签名，可直接覆盖安装）。
+- 直接下载：<https://github.com/hanlaisheng/zhangshao/releases/download/v2.4.1/zhangshao-2.4.1.apk>（备用：<https://api.hls.gt.tc/zhuoshao/zhangshao-2.4.1.apk>，需运维先把包放到线上；未放包时 App 会自动用镜像 / GitHub 源）。
+- 2.4.0 安装包（旧，验证码不可用）：`zhangshao-2.4.0.apk`，SHA-256 `876D67901BADC0116225290DE40B714CB0CB8E453A1AFCD700446E7C282E1504`。
 
 ## 构建安卓 App
 
@@ -323,7 +330,7 @@ server/tools/              测试账号残留清理、令牌哈希核对与内�
 cd android
 .\build.ps1 -Sdk "D:\Android\Sdk" `
             -JavaHome "D:\Java\jdk-17" `
-            -OutName "掌勺-2.4.0.apk" `
+            -OutName "掌勺-2.4.1.apk" `
             -Abis "arm64-v8a,armeabi-v7a"
 ```
 
@@ -335,7 +342,7 @@ cd android
 ## 网页版
 
 直接用浏览器打开 `index.html` 即可（离线朗读走浏览器自带的 `speechSynthesis`；设置里切到「在线联网」时会尝试用 `<audio>` 播放在线语音接口，浏览器可能受跨站限制，App 内最稳；账号云同步与检查更新只在 App 内可用，网页版会给出说明）。
-部署到任意静态托管（如 GitHub Pages）后，首次打开会被 Service Worker（2.4.0 缓存名 `zhangshao-2.4.0`）缓存，之后断网也能用。
+部署到任意静态托管（如 GitHub Pages）后，首次打开会被 Service Worker（2.4.1 缓存名 `zhangshao-2.4.1`）缓存，之后断网也能用。
 
 ## 修改读音 / 换模型
 

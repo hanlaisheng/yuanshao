@@ -13,8 +13,8 @@ package com.zhuoshao.app;
 public final class AppConfig {
     private AppConfig() {}
 
-    /** 掌勺 API 根地址（auth.php / sync.php / tts.php 都在它下面） */
-    public static final String API_BASE = "https://hls.gt.tc/zhuoshao/api/";
+    /** 掌勺 API 根地址（auth.php / sync.php / tts.php 都在它下面）；2.4.1 起迁至 Altare：api.hls.gt.tc */
+    public static final String API_BASE = "https://api.hls.gt.tc/zhuoshao/api/";
 
     /** 检查更新的官方版本接口（先查它，失败再回退 GitHub Releases） */
     public static final String VERSION_JSON_URL = "https://api.hls.gt.tc/zhuoshao/version.json";

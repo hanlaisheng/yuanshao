@@ -999,10 +999,10 @@ html[data-theme="dark"] .ct-prog{background:#3A2E25}
    单文件离线应用：菜谱数据 + 图解 + 流程 + 语音 + 图谱 + 导入
    ========================================================= */
 
-/* 2.1.1 服务端地址统一配置（网页版）。迁移服务器时只改这里：apiBase / privacyUrl */
+/* 2.1.1 服务端地址统一配置（网页版）；2.4.1 起服务端迁至 Altare（api.hls.gt.tc），迁移服务器时只改这里：apiBase / privacyUrl */
 const ZS_SERVER_CFG = {
-  apiBase: 'https://hls.gt.tc/zhuoshao/api/',
-  privacyUrl: 'https://hls.gt.tc/zhuoshao/privacy.html'
+  apiBase: 'https://api.hls.gt.tc/zhuoshao/api/',
+  privacyUrl: 'https://api.hls.gt.tc/zhuoshao/privacy.html'
 };
 
 let BUILTIN = [
@@ -4170,6 +4170,7 @@ const I18N = {
       {re:/^内容包逐个文件校验 SHA-256 后保存到本机，只接受服务器清单登记过的文件；安装前不影响内置内容，安装后自动合入菜谱列表、图解和配音。$/, en:'Each file in a pack is verified with SHA-256 before saving to this device, and only files listed in the server manifest are accepted. Built-in content stays untouched until you install; after installing, new recipes, photos and voice-overs merge in automatically.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^已安装《(.+)》，新菜谱已就绪$/, en:(m,self)=>'Installed '+(self.tr(m[1])||m[1])+' — new recipes are ready', tw:(m,self)=>self.s2t(m[0])},
       {re:/^内容更新失败：(.+)$/, en:(m,self)=>'Content update failed: '+self.tr(m[1]), tw:(m,self)=>self.s2t(m[0])},
+      {re:/^2\.4\.1：.*$/, en:'2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync connectivity. Everything else is unchanged from 2.4.0. 2.4.0: Rebuilt My Kitchen and Settings, fixed the Open-source & Commercial License layout; added Cooking Journal (a dedicated page after signing in, with automatic date/time, notes and reflections, plus cloud sync); registration now requires an email verification code, supports password reset, and shows a red error when the two passwords differ; online voice upgraded to Microsoft Edge neural voices with four voices and pitch tuning for a warmer, clearer sound; removed the ineffective high-contrast switch; added online content packs so new recipes, step photos and voice-overs can be hot-updated from the server without rebuilding the APK. 2.3.0: Beginner / Master sections and meal guides; voice-guided first-run tour; renamed to Zhangshao with author credit moved to the end. 2.2.0: update badge and auto-check switch; multi-source downloads, mirror acceleration and resume; rebuilt Settings; privacy policy updated. 2.1.1: account deletion with cloud data wipe; hashed login tokens; automatic fallback for online voice. 2.1.0: optional offline/online voice and account cloud sync. 2.0.2: all 231 step photos complete; multilingual UI and dark mode. 2.0.1: rebuilt voice engine with whole-sentence synthesis. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.4\.0：重构「我的厨房」.*$/, en:'2.4.0: Rebuilt My Kitchen and Settings, fixed the Open-source & Commercial License layout; added Cooking Journal (a dedicated page after signing in, with automatic date/time, notes and reflections, plus cloud sync); registration now requires an email verification code, supports password reset, and shows a red error when the two passwords differ; online voice upgraded to Microsoft Edge neural voices with four voices and pitch tuning for a warmer, clearer sound; removed the ineffective high-contrast switch; added online content packs so new recipes, step photos and voice-overs can be hot-updated from the server without rebuilding the APK. 2.3.0: Beginner / Master sections and meal guides; voice-guided first-run tour; renamed to Zhangshao with author credit moved to the end. 2.2.0: update badge and auto-check switch; multi-source downloads, mirror acceleration and resume; rebuilt Settings; privacy policy updated. 2.1.1: account deletion with cloud data wipe; hashed login tokens; automatic fallback for online voice. 2.1.0: optional offline/online voice and account cloud sync. 2.0.2: all 231 step photos complete; multilingual UI and dark mode. 2.0.1: rebuilt voice engine with whole-sentence synthesis. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       /* 注册 / 登录 / 找回密码 */
       {re:/^注册$/, en:'Register', tw:'註冊'},
@@ -5505,7 +5506,7 @@ function graphSVG(r){
    - 前端只根据 state.badge 渲染红点 + 文字徽标（不只靠颜色）；
    - 设置页 6 组折叠 + 搜索全部在前端完成，不改原生。
    ========================================================= */
-const APP_VER = '2.4.0';
+const APP_VER = '2.4.1';
 const UPDATE = { state: null };
 function updBadgeOn(){ return !!(UPDATE.state && UPDATE.state.badge && UPDATE.state.latest); }
 function updBadgeLabel(){ return updBadgeOn() ? ('新版本 v' + UPDATE.state.latest) : ''; }
@@ -6076,7 +6077,7 @@ function viewMine(){
       + '<p class="lic-foot">商业授权请通过项目主页联系项目方；未经书面同意，不得用于任何商业用途。</p>'
       + '</div>', '开源 商用 授权 许可 隐私 license privacy');
     updHtml += '<div class="set-item" data-kw="内容包 菜谱 图解 配音 热更新 content pack" id="contentBox">' + contentBoxHtml() + '</div>';
-    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增掌勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Zhangshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.4.0 changelog');
+    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.4.1：服务端迁移至 api.hls.gt.tc（Altare），修复邮箱验证码、找回密码、在线语音与云同步连接；其余功能与 2.4.0 一致。2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增掌勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Zhangshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.4.1 2.4.0 changelog');
     h += grp('update', '更新与关于', 'v' + APP_VER + ' · ' + updSummary(), updHtml);
   }
 
