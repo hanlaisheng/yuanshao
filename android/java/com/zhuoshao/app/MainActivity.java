@@ -70,6 +70,8 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
+        // 2.4.0：在线内容包安装在 files/content 下，页面需要能加载这些本地 file:// 图片与配音
+        try { s.setAllowFileAccessFromFileURLs(true); } catch (Throwable ignored) { }
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
         s.setSupportZoom(false);
@@ -135,6 +137,7 @@ public class MainActivity extends Activity {
         onlineTts = new OnlineTtsPlayer(this);
         web.addJavascriptInterface(onlineTts, "ZhuoOnline");
         web.addJavascriptInterface(new CloudBridge(), "ZhuoCloud");
+        web.addJavascriptInterface(new ContentBridge(this), "ZhuoContent");
         sWeb = web;
         voice = new OfflineTtsEngine(this);
         setContentView(web);

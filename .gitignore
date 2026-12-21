@@ -25,3 +25,7 @@ android/make_icon*.ps1
 .DS_Store
 Thumbs.db
 *.log
+# 服务端本地配置与运行数据（含邮箱授权码 / 验证码日志 / SQLite，绝不入库）
+server/zhuoshao/api/config.php
+server/zhuoshao/data/
+server/zhuoshao/api/data/

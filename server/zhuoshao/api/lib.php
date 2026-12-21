@@ -109,6 +109,19 @@ function zs_db() {
         rev INTEGER NOT NULL DEFAULT 1,
         updated INTEGER NOT NULL
     )');
+    /* 2.4.0：邮箱验证码（注册 / 找回密码），只存 HMAC 哈希，不存明文验证码 */
+    $db->exec('CREATE TABLE IF NOT EXISTS email_codes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT NOT NULL,
+        purpose TEXT NOT NULL,
+        code_hash TEXT NOT NULL,
+        exp INTEGER NOT NULL,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        used INTEGER NOT NULL DEFAULT 0,
+        created INTEGER NOT NULL,
+        ip TEXT DEFAULT ""
+    )');
+    try { $db->exec('CREATE INDEX IF NOT EXISTS idx_email_codes ON email_codes(email, purpose, created)'); } catch (Exception $e) {}
     return $db;
 }
 
@@ -155,4 +168,51 @@ function zs_issue_token($uid) {
     /* 顺手清掉过期 token（2.1.1 之前的旧明文令牌永远不会再匹配，等于自然失效） */
     try { $db->prepare('DELETE FROM tokens WHERE exp < ?')->execute(array(time())); } catch (Exception $e) {}
     return array($tok, $exp);
+}
+
+/* ---------------- 2.4.0 邮箱验证码公共函数 ---------------- */
+function zs_norm_email($email) {
+    return strtolower(trim((string)$email));
+}
+
+/** 验证码哈希密钥：首次使用时生成到 data/secret.key（0640），不写进代码库 */
+function zs_secret_key() {
+    global $ZS_DATA_DIR;
+    $f = $ZS_DATA_DIR . '/secret.key';
+    if (is_file($f)) {
+        $k = trim((string)@file_get_contents($f));
+        if (strlen($k) >= 32) return $k;
+    }
+    $k = bin2hex(random_bytes(32));
+    @file_put_contents($f, $k);
+    @chmod($f, 0640);
+    return $k;
+}
+function zs_code_hash($email, $purpose, $code) {
+    return hash_hmac('sha256', zs_norm_email($email) . '|' . $purpose . '|' . (string)$code, zs_secret_key());
+}
+
+/** 校验验证码：成功返回 true 并把该码标记为已用；失败写 $err */
+function zs_verify_code($db, $email, $purpose, $code, &$err = '') {
+    $err = '';
+    $email = zs_norm_email($email);
+    $code = trim((string)$code);
+    if (!preg_match('/^\d{6}$/', $code)) { $err = '请输入邮件里的 6 位数字验证码。'; return false; }
+    $st = $db->prepare('SELECT id, code_hash, exp, attempts, used FROM email_codes WHERE email = ? AND purpose = ? ORDER BY id DESC LIMIT 1');
+    $st->execute(array($email, $purpose));
+    $row = $st->fetch(PDO::FETCH_ASSOC);
+    if (!$row || (int)$row['used'] === 1) { $err = '验证码不存在或已使用，请重新获取。'; return false; }
+    if ((int)$row['exp'] < time()) { $err = '验证码已过期，请重新获取。'; return false; }
+    if ((int)$row['attempts'] >= 5) { $err = '验证码错误次数过多，请重新获取。'; return false; }
+    if (!hash_equals($row['code_hash'], zs_code_hash($email, $purpose, $code))) {
+        $db->prepare('UPDATE email_codes SET attempts = attempts + 1 WHERE id = ?')->execute(array((int)$row['id']));
+        $err = '验证码不对，请检查邮件里的 6 位数字。';
+        return false;
+    }
+    $db->prepare('UPDATE email_codes SET used = 1 WHERE id = ?')->execute(array((int)$row['id']));
+    return true;
+}
+
+function zs_cleanup_codes($db) {
+    try { $db->prepare('DELETE FROM email_codes WHERE exp < ? OR used = 1')->execute(array(time() - 86400)); } catch (Exception $e) {}
 }

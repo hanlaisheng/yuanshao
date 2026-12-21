@@ -4,8 +4,9 @@
  * 需要 Authorization: Bearer <token>
  *   GET  sync.php                     → {ok, rev, updated, data}   data 为 JSON 对象或 null
  *   POST sync.php  {data:{...}}       → 覆盖保存，返回 {ok, rev, updated}
- * 每个账号只保存一份最新快照（收藏、采购清单、自建菜谱、设置、做菜进度）。
+ * 每个账号只保存一份最新快照（收藏、采购清单、自建菜谱、设置、做菜进度、成果打卡）。
  * 2.1.1：GET 也限流；POST 逐字段校验类型与嵌套大小；settings 只允许标量字段。
+ * 2.4.0：新增 checkins（成果打卡，最多 1000 条）；整包上限提高到约 4MB，避免长期打卡后同步失败。
  */
 require_once __DIR__ . '/lib.php';
 zs_cors();
@@ -33,7 +34,7 @@ if ($method === 'POST') {
     if (!is_array($data)) zs_json(array('ok' => false, 'error' => '没有收到要保存的数据。'), 400);
     /* 白名单：只收这几类字段，避免塞垃圾 */
     $clean = array();
-    foreach (array('fav', 'shop', 'custom', 'settings', 'prog') as $k) {
+    foreach (array('fav', 'shop', 'custom', 'settings', 'prog', 'checkins') as $k) {
         if (array_key_exists($k, $data)) $clean[$k] = $data[$k];
     }
     if (!$clean) zs_json(array('ok' => false, 'error' => '数据是空的，没有可同步的内容。'), 400);
@@ -122,6 +123,26 @@ if ($method === 'POST') {
             elseif (count($v) > 500) $bad = '做菜进度（prog）条目过多';
         }
     }
+    if ($bad === '' && array_key_exists('checkins', $clean)) {
+        /* 2.4.0：掌勺成果打卡记录（登录后单开一页记录；自动时间 + 自定义备注/感悟） */
+        $v = $clean['checkins'];
+        if (!zs_is_list($v)) $bad = '成果打卡（checkins）应为列表';
+        elseif (count($v) > 1000) $bad = '成果打卡（checkins）数量超过上限';
+        else {
+            foreach ($v as $it) {
+                if (!is_array($it) || zs_is_list($it)) { $bad = '成果打卡（checkins）条目应为对象'; break; }
+                $enc = json_encode($it, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                if ($enc === false || strlen($enc) > 16000) { $bad = '单条打卡记录超过 16KB 上限'; break; }
+                if (!zs_scalar_tree($it, 3, 12000)) { $bad = '成果打卡（checkins）条目格式不对'; break; }
+                foreach (array('id', 'dishId', 'dishName', 'note', 'insight', 'cover') as $fk) {
+                    if (isset($it[$fk]) && !is_string($it[$fk])) { $bad = '成果打卡（checkins）字段 ' . $fk . ' 应为文字'; break 2; }
+                }
+                if (!isset($it['at']) || !(is_int($it['at']) || is_float($it['at']))) { $bad = '成果打卡（checkins）缺少有效时间 at'; break; }
+                if (isset($it['note']) && mb_strlen($it['note'], 'UTF-8') > 1000) { $bad = '打卡备注过长（上限 1000 字）'; break; }
+                if (isset($it['insight']) && mb_strlen($it['insight'], 'UTF-8') > 2000) { $bad = '打卡感悟过长（上限 2000 字）'; break; }
+            }
+        }
+    }
     if ($bad !== '') zs_json(array('ok' => false, 'error' => '同步数据格式不对：' . $bad . '。'), 400);
 
     if (isset($clean['settings']) && is_array($clean['settings'])) {
@@ -129,7 +150,7 @@ if ($method === 'POST') {
         foreach (array('cloudToken', 'cloudUser', 'cloudEmail', 'cloudExp', 'cloudLast') as $k) unset($clean['settings'][$k]);
     }
     $json = json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    if ($json === false || strlen($json) > 300000) zs_json(array('ok' => false, 'error' => '数据太大（上限约 300KB），请精简自建菜谱或封面后再试。'), 413);
+    if ($json === false || strlen($json) > 4000000) zs_json(array('ok' => false, 'error' => '数据太大（上限约 4MB），请精简自建菜谱或打卡内容后再试。'), 413);
     $now = time();
     $st = $db->prepare('SELECT rev FROM sync WHERE uid = ?');
     $st->execute(array($uid));

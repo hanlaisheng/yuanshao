@@ -2,7 +2,7 @@
 
 > 把菜谱、步骤图、计时器和**离线语音**一起装进手机：不联网也能看、能听、能计时，连系统语音包都不用装。**乐意用离线就离线，乐意用联网就联网，乐意注册登录就用账号云同步——全部由你选。**
 
-- 版本：**2.3.0**（2.0 起内置 Matcha-TTS 中文语音引擎；2.0.2 补全图解、三语言与新版设置页；2.1.0 新增可切换的在线联网语音、可选账号注册登录与云同步、检查更新；2.1.1 新增注销账号并删除云端数据、隐私政策、登录令牌哈希存库、双通道检查更新、在线语音失败不播半句与 7 天缓存；2.2.0 新增更新提醒与自动检查、多源下载/断点续传/镜像/强制 SHA-256、设置页 6 组折叠 + 搜索 + 大触控区；**2.3.0 新增「新手入门 / 厨神进阶」两大栏目、蒸米饭/煮面条/熬稀饭与早/午/晚饭指南、带语音的新用户分步指引，项目更名为 Zhangshao**）
+- 版本：**2.4.0**（2.0 起内置 Matcha-TTS 中文语音引擎；2.0.2 补全图解、三语言与新版设置页；2.1.0 新增可切换的在线联网语音、可选账号注册登录与云同步、检查更新；2.1.1 新增注销账号并删除云端数据、隐私政策、登录令牌哈希存库、双通道检查更新、在线语音失败不播半句与 7 天缓存；2.2.0 新增更新提醒与自动检查、多源下载/断点续传/镜像/强制 SHA-256、设置页 6 组折叠 + 搜索 + 大触控区；2.3.0 新增「新手入门 / 厨神进阶」两大栏目、蒸米饭/煮面条/熬稀饭与早/午/晚饭指南、带语音的新用户分步指引，项目更名为 Zhangshao；**2.4.0 重构「我的厨房」与设置页，修复开源与商用授权排版；新增登录后独立一页「掌勺成果打卡」；注册改为邮箱验证码、支持找回密码、两次密码不一致报红；在线语音升级为微软 Edge 神经语音（4 音色 + 音调可调）；移除无用的高对比度开关；新增在线内容包，菜谱、图解与配音可经服务器热更新**）
 - 内置 60 道家常菜（含新手入门 5 道、厨神进阶 4 道）、271 个步骤**每一步都有步骤图**；另有 3 篇早/午/晚饭搭配指南（`assets/` 共 331 张 jpg：60 张封面 + 271 张步骤图）
 - 同时提供两种形态：**安卓 App**（`android/`）和**网页版 / PWA**（根目录的 `index.html`）
 - 开源但**非商业免费使用，任何商业用途须事先取得项目方书面同意**（详见 [`LICENSE`](./LICENSE) 与下文「许可与商用授权」）
@@ -20,14 +20,36 @@
 | 做菜模式 | 全屏大字 + 屏幕常亮；翻到哪一步念到哪一步；步骤倒计时到点响铃 + 震动 |
 | 计时 | 多个计时器并行；App 里交给系统闹钟排程，切后台/锁屏也准点响 |
 | 食材图谱 | 看这道菜和别的菜共用哪些食材 |
-| 语音朗读（可选两种方式） | **离线内置**（默认）：Matcha-TTS + Vocos 约 125MB 模型，纯本地推理、不联网；**在线联网**：经掌勺服务器获取更自然清晰的女声 mp3 并缓存到手机，首次约 1 秒、之后几乎秒出；没网或连不上**自动切回离线**并从当前句接着念 |
-| 多语言 | 简体中文 / 繁體中文 / English 随时切换，单选即生效并记住；覆盖界面、60 道菜名与简介、3 篇三餐指南、新手指引与设置页 |
-| 外观与适老 | 跟随系统 / 浅色 / 深色三档主题；三档字号、高对比度、语速三档（慢 / 正常 / 快）、试试听 |
-| 设置页 | 顶部状态卡（账号 / 云同步 / 版本与更新状态）+ 6 组可折叠分组（朗读与语音、做菜偏好、显示与语言、账号与同步、数据与存储、更新与关于），每组标题带当前状态一句话摘要；内置设置搜索；可点击区域 ≥48dp；深色适配；三语言同步；「显示与语言」组末有「重新学习一遍新手指引」 |
-| 账号与云同步（可选） | 不注册不登录也完全能用。乐意注册的可用用户名 / 邮箱 + 密码注册登录；登录后在设置页手动「上传本机到云端 / 从云端恢复」，同步收藏、采购清单、自建菜谱、设置与做菜进度；可随时退出登录；App 内可「注销账号并删除云端数据」（两次确认 + 密码校验，云端数据永久删除，本机数据保留） |
+| 语音朗读（可选两种方式） | **离线内置**（默认）：Matcha-TTS + Vocos 约 125MB 模型，纯本地推理、不联网；**在线联网（2.4.0 升级）**：经掌勺服务器使用微软 Edge Read Aloud 神经语音（晓晓 / 晓伊 / 云希 / 云扬 4 种音色 + 5 档音调），声音更细腻温柔，首次约 1 秒、之后本机缓存秒出；没网或连不上**自动切回离线**并从当前句接着念（旧 Google 通道仅作服务端兜底） |
+| 多语言 | 简体中文 / 繁體中文 / English 随时切换，单选即生效并记住；覆盖界面、60 道菜名与简介、3 篇三餐指南、新手指引、设置页及 2.4.0 新增的成果打卡、注册找回密码、在线音色与内容包文案 |
+| 外观与适老 | 跟随系统 / 浅色 / 深色三档主题；三档字号、语速三档（慢 / 正常 / 快）、试试听；**2.4.0 移除无效的高对比度开关** |
+| 我的厨房（2.4.0 重构） | 顶部账号卡（头像 / 用户名 / 上次同步）+ 4 项统计（菜谱总数、收藏、待采购、打卡）+「掌勺成果打卡」入口卡；下方 4 个 tab：收藏、采购清单、导入菜谱、设置；整体简洁大方，360px 窄屏不横向溢出 |
+| 掌勺成果打卡（2.4.0 新增） | 登录后从「我的厨房」或做菜最后一步「完成 · 打卡」进入**独立一页**（无底部导航）；自动附带日期时间，选菜品、写备注（≤1000 字）与感悟（≤2000 字）、可拍照/封面快照；3 项统计（累计打卡、打卡菜品、本月打卡）；记录列表按时间倒序、可单条删除；登录状态下保存 / 删除 / 清空自动把整份快照同步云端；不登录也能正常用全部菜谱与离线语音 |
+| 设置页（2.4.0 优化） | 去掉旧顶部大卡，搜索框 + 6 组可折叠分组（朗读与语音、做菜偏好、显示与语言、账号与同步、数据与存储、更新与关于），每组标题带当前状态摘要；内置设置搜索；可点击区域 ≥48dp；深色适配；三语言同步；「显示与语言」组末有「重新学习一遍新手指引」；「更新与关于」里在线内容包与开源商用授权卡排版已修复 |
+| 账号与云同步（可选） | 不注册不登录也完全能用。**2.4.0 注册需邮箱验证码**（6 位数字、10 分钟有效、一次性、60 秒冷却），密码输入两次并实时校验不一致报红；**支持「忘记密码」邮箱验证码找回**，重置后撤销全部旧令牌；登录后在设置页手动「上传本机到云端 / 从云端恢复」，登录状态下保存 / 删除 / 清空打卡也会自动上传整份快照；同步收藏、采购清单、自建菜谱、设置、做菜进度与打卡记录（最多 1000 条，整包 ≤4MB）；可退出登录；App 内可「注销账号并删除云端数据」（两次确认 + 密码校验，云端数据永久删除，本机数据保留） |
+| 在线内容包（2.4.0 新增） | 设置 → 更新与关于 →「检查内容更新」：从服务器读取内容清单，按需下载新菜谱 JSON、步骤图解与配音，逐个校验 SHA-256 后保存到本机；装完离线可用，**不必每次重构 APK**；同 id 菜谱覆盖内置并排在最前；服务器暂未发布内容包时显示空态提示，不影响内置 60 道菜 |
 | 检查更新 | 自动检查（默认开，启动/打开设置时静默只查版本号，24h 最多一次、不带标识、可在设置关闭；关掉后绝不自动联网）+ 手动「检查更新」；有新版本时「我的」顶部横幅 + 设置 tab 小红点 + 设置状态卡与检查更新行「新版本 vX」文字徽标；可「以后再说」忽略该版本，`force_update` 不可忽略；多源下载（官方国内直链 → 国内公共镜像 → GitHub 直连，可关镜像）；Range 断点续传、暂停/继续、换源续下、移动网络二次确认、进度/速度/剩余时间；所有源都强制 **SHA-256** 校验后调起系统安装器 |
-| 隐私与安全 | 2.3.0：[`PRIVACY.md`](./PRIVACY.md) / `privacy.html` / `server/zhuoshao/privacy.html` 同步更新为 2.3.0，正文统一用「项目维护方 / 项目方」，署名只保留文末；登录令牌在服务器上只存 SHA-256 哈希、密码长度按字符计 6–64 位、同步接口逐字段类型校验 |
+| 隐私与安全 | 2.4.0：`PRIVACY.md` / `privacy.html` / `server/zhuoshao/privacy.html` 同步更新，新增邮箱验证码（仅存 HMAC 哈希、10 分钟 5 次、60 秒冷却）、找回密码、同步快照含打卡（4MB / 16KB / 12KB 上限）、在线语音 Edge 优先与 Google 兜底、在线内容包、微软与邮件服务商第三方表；正文统一用「项目维护方 / 项目方」，署名只保留文末；登录令牌只存 SHA-256 哈希、密码 bcrypt、重置密码撤销全部旧令牌 |
 | 默认离线 | 菜谱、图片、离线语音全部打包在 App 内。「自动检查更新」默认开启（只查版本号、无标识、24h 最多一次、可在设置关闭）；除此之外只有你主动选择在线语音、登录账号或点检查更新/下载时才联网 |
+
+## 2.4.0 新增（厨房重构、成果打卡、邮箱注册、神经语音与在线内容包）
+
+1. **「我的厨房」重构**：`viewMine` 改为 `.mine-head` 账号卡 + `.mine-card` 4 项统计（菜谱总数 / 收藏 / 待采购 / 累计打卡）+「掌勺成果打卡」入口卡 + 4 个 tab（收藏、采购清单、导入菜谱、设置）；删除旧 `.set-hero` 顶部大卡；头像卡副标题只显示「上次同步 12月21日 19:40」，360px 窄屏不溢出。
+2. **「开源与商用授权」排版修复**：`.lic-card` 卡片 + `.lic-head` 标题行可换行、`.lic-badge` 不折行；「项目主页 / 许可协议 / 隐私政策」三按钮等宽排列；英文界面标题不再被挤成多行。
+3. **设置页优化**：移除无效的「高对比度」开关（并清掉已保存的旧字段）；朗读与语音组新增 `.vox-grid` 4 个在线音色卡片（晓晓 · 温柔治愈 / 晓伊 · 细腻灵动 / 云希 · 温润男声 / 云扬 · 沉稳舒展）与 5 档音调（低沉 -4 / 偏柔 -2 / 自然 0 / 明亮 +2 / 清亮 +4），保存在 `settings.ttsVoice` / `settings.ttsPitch`；更新与关于组新增在线内容包 `#contentBox`；「数据与存储」里的清空打卡会同时同步云端。
+4. **在线语音升级（微软 Edge 神经语音）**：服务端新增 `api/edge_tts.php`（纯 PHP 实现 Edge Read Aloud WebSocket 协议，无需安装第三方库），`api/tts.php` 改为 Edge 优先、Google 兜底；`OnlineApi` / `OnlineTtsPlayer` 与网页端 `speak()` / `prefetch` 透传 `voice`、`pitch` 参数；服务端按 4 种音色 × 语言缓存 mp3（缓存键含引擎、语言、音色、音调、文本哈希），仍 7 天过期、上限约 300 条。详见 [`语音引擎说明.md`](./语音引擎说明.md)。
+5. **账号注册登录优化**：
+   - 注册需填用户名（2–20 位）、邮箱（必填，唯一）、6 位邮箱验证码、密码（6–64 位）并输入两次；两次不一致时输入框立即红框（`.bad`）并在下方显示红字（`.ferr.on`），提交按钮同时拦截。
+   - 「获取验证码」按钮 60 秒倒计时防连点；验证码 10 分钟有效、一次性、最多输错 5 次；数据库只保存验证码的 HMAC-SHA256 哈希（密钥 `secret.key` 自动生成于数据目录）。
+   - 登录弹窗新增「忘记密码？」：切到 reset 模式，输入注册邮箱 + 验证码 + 新密码两次；重置成功后自动切回登录并预填邮箱，同时撤销该账号全部旧令牌。
+   - 邮件通道 `api/mailer.php` 支持 `smtp`（原生 socket SMTP，STARTTLS / SSL）、`resend`（HTTPS API）、`mail()`、`log`（仅联调，可配 `expose_dev_code` 回传验证码）与 `auto`。
+   - 服务端 `api/auth.php` 新增 `send_code`、`reset_password` 动作，`register` 校验邮箱验证码；`api/lib.php` 新增 `email_codes` 表与限流键（验证码按 IP / 邮箱分别限流）。
+6. **掌勺成果打卡（登录后独立一页）**：`viewJournal` 不显示底部导航；顶部返回、标题、3 项统计（累计打卡 / 打卡菜品 / 本月打卡）；表单含菜品选择（内置 + 自建 + 在线内容包）、自动日期时间（不可手改，保存时自动带当前时间）、备注（≤1000 字）与感悟（≤2000 字）、封面快照（选菜品或拍照，带暖色兜底背景）；记录列表按时间倒序、每条显示菜品缩略图、日期时间、备注/感悟与删除按钮（需确认）。登录状态下保存、删除、清空后自动 `cloudPushSilent` 同步；未登录时只存本机。做菜模式最后一步新增「完成 · 打卡」按钮进入打卡页。云同步白名单新增 `checkins`（最多 1000 条）；备份导入/导出包含打卡；设置页「清空打卡记录」也会同步云端。
+7. **在线内容包（服务器热更新菜谱 / 图解 / 配音）**：服务端新增 `api/content.php`（`?action=manifest` 读取 `content/manifest.json`；`?action=file&pack=&path=` 仅放行清单登记过的文件并校验路径防目录穿越，带 ETag / 缓存头）与打包工具 `server/tools/build_content_pack.php`；Android 新增 `ContentBridge.java`（原生下载到 `files/content/<pack>/`，逐个校验 SHA-256，输出进度，重启后仍可读；`MainActivity` 注册 `ZhuoContent` 并开启 `setAllowFileAccessFromFileURLs(true)` 让 WebView 能读 `file://` 图片与 `<audio>`）；前端「检查内容更新」显示清单、逐个安装并显示进度，安装完成后同 id 菜谱覆盖内置并排最前，步骤图与配音自动改写为本地路径；可移除已安装内容包。发布步骤见 [`server/zhuoshao/content/README.md`](./server/zhuoshao/content/README.md)。
+8. **三语言与时间格式**：2.4.0 新增界面、弹窗、校验错误、toast 约 120 条英文规则与繁体转换；打卡时间按语言输出（简中「12月21日 周一 14:43」、繁中「12月21日 週一 14:43」、英文「Dec 21, 2026 · Mon 14:43」）。
+9. **同步限制修正**：`api/sync.php` 整包上限 300KB → 约 4MB（`4000000` 字节），单条打卡 8KB → 16KB，单字段 4K → 12KB（修复 2000 字中文感悟被误杀）；超限错误码 413 并说明上限。
+10. **隐私政策**：`PRIVACY.md` / `privacy.html` / `server/zhuoshao/privacy.html` 更新为 2.4.0（新增邮箱验证码与找回密码、打卡同步、Edge 在线语音与 Google 兜底、在线内容包、邮件服务商与微软第三方表），作者署名仍只在文末。
+11. **版本与测试**：`APP_VER = 2.4.0`、`versionCode 20` / `versionName 2.4.0`、Service Worker 缓存 `zhangshao-2.4.0`；自动化压力测试 56/56 通过，详见 [`压力测试报告.md`](./压力测试报告.md)。
 
 ## 2.3.0 新增（新手/厨神栏目、三餐指南、新用户指引与更名）
 
@@ -126,7 +148,7 @@
 
 1. **朗读方式切换**：「我的 → 设置 → 语音朗读 → 朗读方式：离线内置 / 在线联网」
    - 离线内置：与原 2.0 完全一致（整句合成、不截断）。
-   - 在线联网：App 调 `GET https://hls.gt.tc/zhuoshao/api/tts.php?lang=&text=` 拿 mp3（服务端按标点切句、缓存），手机端缓存到 `cacheDir/tts_online/`，MediaPlayer 按语速播放；念当前句时预取下一句。
+   - 在线联网（2.4.0 起）：App 调 `GET https://hls.gt.tc/zhuoshao/api/tts.php?lang=&text=&voice=&pitch=` 拿 mp3（服务端按标点切句 ≤420 字、回退 Google 时 ≤95 字、缓存 7 天；主通道微软 Edge 神经语音，失败回退 Google），手机端缓存到 `cacheDir/tts_online/`，MediaPlayer 按语速播放；念当前句时预取下一句。可选 4 种音色（晓晓 / 晓伊 / 云希 / 云扬）与 5 档音调，见 `语音引擎说明.md`。
    - 降级：超时 / 无网 / 服务异常时提示「在线语音连不上…已自动切回离线语音」，把设置改回离线并从当前句继续念。
    - 网页版没有原生桥时用 `<audio>` 播放同一接口（可能受浏览器跨站限制，App 内最稳）。
 2. **账号与云同步（可选）**：设置页「账号与云同步（可选）」
@@ -140,7 +162,7 @@
 
 | 权限 | 用途 | 不授权 / 不用时的影响 |
 |---|---|---|
-| `INTERNET` | 仅用于：① 你切到「在线联网语音」时下载朗读音频；② 你注册/登录并点上传/恢复/注销账号时联网；③ 自动检查更新（默认开，只查版本号，可在设置关闭）或你点「检查更新」/ 下载安装包 | 关闭自动检查且不用可选联网功能时与离线版无差别 |
+| `INTERNET` | 仅用于：① 你切到「在线联网语音」时下载朗读音频；② 你注册/登录/找回密码并点上传/恢复/同步/注销账号时联网；③ 自动检查更新（默认开，只查版本号，可在设置关闭）或你点「检查更新」/ 下载安装包；④ 你点「检查内容更新」并安装在线内容包 | 关闭自动检查且不用可选联网功能时与离线版无差别 |
 | `ACCESS_NETWORK_STATE`（2.2.0 新增） | 仅用于下载更新前在本机判断当前是否移动网络，以弹二次确认 | 不读取内容、不上传，只读网络类型 |
 | `REQUEST_INSTALL_PACKAGES` | 仅「检查更新」下载新版 APK 并通过 SHA-256 校验后调起系统安装界面 | 不影响任何其他功能 |
 | 通知 / 精确闹钟 / 忽略电池优化 / 震动 | 2.0.2 已有：计时到点响铃震动 | 见设置页「做菜偏好 → 权限设置」 |
@@ -191,15 +213,19 @@
 
 ```
 server/zhuoshao/
-  api/lib.php    公共库：CORS、JSON、SQLite 连接（自动建表 users/tokens/sync）、Bearer 解析、令牌 SHA-256 哈希（zs_token_key）、IP 限流；可选读取同目录 config.php（data_dir / tts_ttl / tts_cache_max）
-  api/auth.php   注册 / 登录 / 退出 / 当前用户 / 注销账号并删除云端数据（password_hash 30 天令牌；注销需 Bearer + 密码二次校验，事务删 users/tokens/sync 并清限流文件）
-  api/sync.php   GET 拉取（120 次/5 分钟/账号）/ POST 覆盖保存（逐字段类型与大小校验：fav/shop/custom/settings/prog，剔除 settings 中的 cloudToken 等、总 ≤300KB、rev+1）
-  api/tts.php    GET/POST 在线语音：?probe=1 探活；?text=&lang= 返回 audio/mpeg；180 次/5 分钟/IP；任一段失败 502；缓存默认 7 天 TTL、上限约 300（可由 config.php 调整）
-  api/config.sample.php  部署配置示例（复制为 config.php 可把 data_dir 指向 Web 根外私有目录；不提交 config.php 也能用默认值）
-  api/.htaccess  拒绝外网直接访问 lib.php / config*.php
-  data/.htaccess 拒绝外网访问 data 目录（SQLite、语音缓存与限流计数）
-  privacy.html   在线版隐私政策（与仓库根目录 PRIVACY.md 内容一致，可放到同目录对外访问）
-  deploy/DEPLOY.md               部署与迁移指南（环境依赖、Apache / Nginx 两套规则、验证清单、迁移步骤）
+  api/lib.php    公共库：CORS、JSON、SQLite 连接（自动建表 users/tokens/sync/email_codes）、Bearer 解析、令牌 SHA-256 哈希（zs_token_key）、IP 限流、secret.key 自动生成；读取同目录 config.php（data_dir / tts_ttl / tts_cache_max / 邮件配置 / expose_dev_code）
+  api/auth.php   注册（需邮箱验证码）/ 登录 / 退出 / 当前用户 / 注销账号并删除云端数据 / send_code（发送验证码）/ reset_password（重置密码并撤销全部旧令牌）；password_hash、30 天令牌
+  api/sync.php   GET 拉取（120 次/5 分钟/账号）/ POST 覆盖保存（逐字段类型与大小校验：fav/shop/custom/settings/prog/checkins，剔除 settings 中的 cloudToken 等、总 ≤4MB、打卡 ≤1000 条、单条 ≤16KB、备注 ≤1000 字、感悟 ≤2000 字、rev+1）
+  api/tts.php    GET/POST 在线语音：?probe=1 探活；?text=&lang=&voice=&pitch= 返回 audio/mpeg；主通道 edge_tts.php（微软 Edge 神经语音），失败回退 Google；180 次/5 分钟/IP；任一段失败 502；缓存默认 7 天 TTL、上限约 300
+  api/edge_tts.php  纯 PHP 的 Edge Read Aloud WebSocket 客户端（Sec-WebSocket-Protocol: speech.platform.bing.com，输出 24kHz mp3）
+  api/mailer.php     验证码邮件发送：smtp（原生 socket，支持 STARTTLS / SSL）/ resend（HTTPS API）/ mail() / log（联调）/ auto
+  api/content.php    在线内容包：?action=manifest 返回清单；?action=file&pack=&path= 只放行清单登记文件（路径防穿越、ETag、缓存头）
+  api/config.sample.php  部署配置示例（data_dir、邮件 mail_mode / smtp_* / resend_* / mail_from、tts 参数；不提交 config.php 也能用默认值，但生产必须配邮件通道）
+  api/.htaccess  拒绝外网直接访问 lib.php / config*.php / edge_tts.php / mailer.php
+  data/.htaccess 拒绝外网访问 data 目录（SQLite、secret.key、语音缓存与限流计数）
+  content/        在线内容包发布目录：manifest.json（默认空清单）+ packs/.gitkeep + README.md（制作/发布/接口说明）
+  privacy.html    在线版隐私政策（2.4.0，与仓库根目录 PRIVACY.md 内容一致，可放到同目录对外访问）
+  deploy/DEPLOY.md               部署与迁移指南（环境依赖、Apache / Nginx 两套规则、验证清单、迁移步骤、邮件配置、内容包发布）
   deploy/nginx-zhuoshao.conf.example  Nginx 规则示例
 server/backup/
   backup.php     仅 CLI：SQLite VACUUM INTO 一致性备份 + integrity_check + 轮转保留（默认 30 份，可 --db/--out/--keep 或 ZS_BACKUP_DIR；自动读取 api/config.php 的 data_dir）
@@ -208,9 +234,12 @@ server/tools/
   cleanup_test_accounts.php  仅 CLI：清理 zs_test_* 测试账号（默认 dry-run，--apply 才删除，事务执行；先跑 backup.php）
   cleanup_test_accounts.sql  等价纯 SQL 与复核查询
   verify_token_hashes.php    仅 CLI：只读核对 tokens 表是否全部为 64 位 SHA-256 哈希（PASS/FAIL，不打印令牌），供 P0 验收
+  build_content_pack.php     仅 CLI：把菜谱 JSON、图解与配音打包成在线内容包并更新 manifest.json（用法见 content/README.md）
 ```
 
-- 要求：PHP 7.4+ / 8.x，扩展 **pdo_sqlite、curl、openssl、mbstring、json**；数据目录可写（建议 `0750`），首次访问会自动创建 `sqlite`、`tts-cache/`、`ratelimit/`。
+- 要求：PHP 7.4+ / 8.x，扩展 **pdo_sqlite、curl、openssl、mbstring、json**；数据目录可写（建议 `0750`），首次访问会自动创建 `sqlite`、`tts-cache/`、`ratelimit/`。**在线语音（Edge 主通道）、邮件发送（smtp / resend）与在线内容包都需要服务器能访问外网**（`speech.platform.bing.com:443`、`api.resend.com:443` 或你的 SMTP 主机端口），部分虚拟主机默认禁外连，部署后请按 `deploy/DEPLOY.md` 的验证清单实测；Edge 不可达时 `tts.php` 会自动回退 Google。
+- **邮件配置（生产必须）**：在 `api/config.php` 里设置 `mail_mode`（`smtp` 或 `resend`）、`mail_from` 与对应账号参数；未配置时注册与找回密码无法收到验证码。`mail_mode=log` 与 `expose_dev_code=true` 仅用于本地联调，**生产必须关闭**。
+- **在线内容包**：把打包好的内容包上传到 `server/zhuoshao/content/packs/<id>/` 并更新 `content/manifest.json`，客户端「检查内容更新」即可看到，无需重新发 APK；仓库默认提交的是空清单。详见 `server/zhuoshao/content/README.md`。
 - **配置与数据目录分离**：复制 `api/config.sample.php` 为 `api/config.php` 即可把 `data_dir` 指到 Web 根外的私有目录（迁移服务器时推荐）；改数据目录前先把原 `zhuoshao/data/zhuoshao.sqlite` 及 `-wal/-shm` 迁过去；`backup.php` / `cleanup_test_accounts.php` / `verify_token_hashes.php` 会自动读取同一份 `config.php`。
 - **data 目录拒绝外网的 Apache 与 Nginx 两套规则**：
   - Apache：`data/.htaccess` 与 `api/.htaccess` 已随仓库提供（`Require all denied` / `FilesMatch`），主机允许 `.htaccess` 即生效；不允许时把规则写进 VirtualHost。
@@ -223,8 +252,8 @@ server/tools/
 ```
 index.html                 网页版（单文件：样式、逻辑、60 道内置菜谱、3 篇三餐指南与数据都在里面）
 LICENSE                    Zhangshao 开源许可 1.0（中英双语：非商业免费，商用须事先取得项目方书面同意；署名在文末）
-PRIVACY.md                 隐私政策（中文正式版；在线版 https://hls.gt.tc/zhuoshao/privacy.html）
-privacy.html               隐私政策网页（自包含样式，可静态托管）
+PRIVACY.md                 隐私政策（中文正式版 2.4.0；在线版 https://hls.gt.tc/zhuoshao/privacy.html）
+privacy.html               隐私政策网页（自包含样式，可静态托管；与 server/zhuoshao/privacy.html 完全一致）
 sw.js / manifest.webmanifest / icon-*.png   PWA 离线缓存与图标
 assets/                    菜谱图片（网页版用，331 张 jpg + brand.png）
 assets/i18n/               多语言数据：en-data.js（英文菜名/简介/标签）、en-ui.js（英文界面词条）、hant-data.js（繁体全量菜谱与界面词表，由脚本生成）
@@ -232,15 +261,16 @@ assets/i18n/               多语言数据：en-data.js（英文菜名/简介/�
 压力测试报告.md            渲染 / 大数据量 / 语音队列 / 打断风暴等压测记录
 时长与热量校核表.md        菜谱时长与热量核对
 android/                   安卓工程（不依赖 Gradle）
-  AndroidManifest.xml      minSdk 21 / targetSdk 34；2.3.0：versionCode 19 / versionName 2.3.0；声明 INTERNET、ACCESS_NETWORK_STATE（仅判断是否移动网络）、REQUEST_INSTALL_PACKAGES 等
+  AndroidManifest.xml      minSdk 21 / targetSdk 34；2.4.0：versionCode 20 / versionName 2.4.0；声明 INTERNET、ACCESS_NETWORK_STATE（仅判断是否移动网络）、REQUEST_INSTALL_PACKAGES 等
   build.ps1                一键构建脚本：aapt2 → javac → d8 → 写 assets/jniLibs → zipalign → 签名
   java/com/zhuoshao/app/
-    MainActivity.java      WebView + 原生桥（存文件、外链、剪贴板、常亮、做菜模式、闹钟、语音、在线语音桥 ZhuoOnline、云账号桥 ZhuoCloud、检查更新）
+    MainActivity.java      WebView + 原生桥（存文件、外链、剪贴板、常亮、做菜模式、闹钟、语音、在线语音桥 ZhuoOnline、云账号桥 ZhuoCloud、在线内容包桥 ZhuoContent、检查更新；2.4.0 开启 setAllowFileAccessFromFileURLs 供内容包本地音频/图片）
     OfflineTtsEngine.java  内置离线语音引擎（sherpa-onnx，流式播放）
-    OnlineApi.java         在线接口客户端（HttpURLConnection，自动求解站点 JS 反爬挑战 Cookie，超时 9s/25s）
-    OnlineTtsPlayer.java   在线语音播放器（下载缓存 mp3 + MediaPlayer 调速 + 播完/失败回调前端）
-    CloudBridge.java       账号与云同步桥（注册/登录/退出/拉取/上传/注销 deleteAccount，全部返回 JSON 字符串）
-    AppConfig.java         2.3.0：服务端地址、GitHub 仓库/Releases 地址（hanlaisheng/zhangshao）、默认镜像前缀（DEFAULT_MIRROR_PREFIXES）、自动检查间隔 24h 统一配置；迁移只改这里
+    OnlineApi.java         在线接口客户端（2.4.0：tts 请求支持 lang / voice / pitch；自动求解站点 JS 反爬挑战 Cookie，超时 9s/25s）
+    OnlineTtsPlayer.java   在线语音播放器（下载缓存 mp3，缓存键含音色与音调 + MediaPlayer 调速 + 播完/失败回调前端；2.4.0 透传 voice / pitch）
+    CloudBridge.java       账号与云同步桥（2.4.0 新增 sendCode 发送邮箱验证码、resetPassword 找回密码；register 带 email / code；全部返回 JSON 字符串）
+    ContentBridge.java     在线内容包桥（2.4.0 新增：available / manifest / install，原生下载到 files/content/<pack>/，逐个校验文件大小与 SHA-256，进度与结果通过 window.__contentEvent(jsonString) 回推前端）
+    AppConfig.java         2.4.0：服务端地址、GitHub 仓库/Releases 地址（hanlaisheng/zhangshao）、默认镜像前缀（DEFAULT_MIRROR_PREFIXES）、自动检查间隔 24h 统一配置；迁移只改这里
     UpdateManager.java     更新管理（2.2.0：自动检查节流 + 状态 JSON/红点徽标；以后再说忽略；多源/移动网络确认/暂停继续/进度速度剩余时间/失败换源；强制 SHA-256；官方 version.json + GitHub 兜底）
     ApkDownloader.java     纯 Java 多源下载器（2.2.0：Range 断点续传、换源续下、暂停/继续/取消、拒绝 HTML 反爬页与大小不符、SHA-256 强制校验；可 JVM 单测）
     ApkProvider.java       FileProvider 供系统安装器读取下载好的 APK
@@ -251,17 +281,18 @@ android/                   安卓工程（不依赖 Gradle）
   jniLibs/                 sherpa-onnx / onnxruntime 的 .so（arm64-v8a、armeabi-v7a、x86_64）
   res/                     图标、主题、字符串
   tts-tools/               厨房词表构建脚本（pinyin-pro + segmentit）与基础词表
-server/zhuoshao/           可选服务端（PHP + SQLite）：在线语音代理与缓存、账号注册登录/注销、云同步、隐私政策网页、deploy/ 部署迁移文档
+server/zhuoshao/           可选服务端（PHP + SQLite）：在线语音代理与 Edge 神经语音（edge_tts.php）、账号注册/邮箱验证码/找回密码/注销（auth.php + mailer.php）、云同步含打卡、在线内容包（content.php + content/）、隐私政策网页、deploy/ 部署迁移文档
 server/backup/             数据库备份脚本与恢复文档（backup.php、RESTORE.md）
-server/tools/              测试账号残留清理与令牌哈希核对脚本（cleanup_test_accounts.php / .sql、verify_token_hashes.php）
+server/tools/              测试账号残留清理、令牌哈希核对与内容包打包脚本（cleanup_test_accounts.php / .sql、verify_token_hashes.php、build_content_pack.php）
 ```
 
 ## 下载安装包
 
-到 [Releases](https://github.com/hanlaisheng/zhangshao/releases) 页面下载最新的 `zhangshao-2.3.0.apk`（约 165MB，arm64-v8a + armeabi-v7a，安卓 5.0 及以上；2.2.0、2.1.1、2.1.0、2.0.2 等旧版也保留在同一页面）。
+到 [Releases](https://github.com/hanlaisheng/zhangshao/releases) 页面下载最新的 `zhangshao-2.4.0.apk`（约 165MB，arm64-v8a + armeabi-v7a，安卓 5.0 及以上；2.3.0、2.2.0、2.1.1、2.1.0、2.0.2 等旧版也保留在同一页面）。
 
-- 2.3.0 安装包：`zhangshao-2.3.0.apk`（本地构建文件名 `掌勺-2.3.0.apk`），字节数 `173,281,245`，SHA-256 `2905824B3C8111ABBE1F9E28C5AB53C9BB2070E027AE36D402E7713DDFC96D1F`（`versionCode 19` / `versionName 2.3.0`，签名证书 SHA-256 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`，与 2.1.1 / 2.2.0 同签名，可直接覆盖安装）。
-- 直接下载：<https://github.com/hanlaisheng/zhangshao/releases/download/v2.3.0/zhangshao-2.3.0.apk>（备用：<https://api.hls.gt.tc/zhuoshao/zhangshao-2.3.0.apk>，需运维先把包放到线上；未放包时 App 会自动用镜像 / GitHub 源）。
+- 2.4.0 安装包：`zhangshao-2.4.0.apk`（本地构建文件名 `掌勺-2.4.0.apk`），字节数 `173,305,821`，SHA-256 `876D67901BADC0116225290DE40B714CB0CB8E453A1AFCD700446E7C282E1504`（`versionCode 20` / `versionName 2.4.0`，签名证书 SHA-256 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`，与 2.1.1 / 2.2.0 / 2.3.0 同签名，可直接覆盖安装）。
+- 直接下载：<https://github.com/hanlaisheng/zhangshao/releases/download/v2.4.0/zhangshao-2.4.0.apk>（备用：<https://api.hls.gt.tc/zhuoshao/zhangshao-2.4.0.apk>，需运维先把包放到线上；未放包时 App 会自动用镜像 / GitHub 源）。
+- 2.3.0 安装包（旧）：`zhangshao-2.3.0.apk`，字节数 `173,281,245`，SHA-256 `2905824B3C8111ABBE1F9E28C5AB53C9BB2070E027AE36D402E7713DDFC96D1F`。
 
 ## 构建安卓 App
 
@@ -270,8 +301,8 @@ server/tools/              测试账号残留清理与令牌哈希核对脚本�
 ```powershell
 cd android
 .\build.ps1 -Sdk "D:\Android\Sdk" `
-            -JavaHome "C:\path\to\jdk-17" `
-            -OutName "掌勺-2.3.0.apk" `
+            -JavaHome "D:\Java\jdk-17" `
+            -OutName "掌勺-2.4.0.apk" `
             -Abis "arm64-v8a,armeabi-v7a"
 ```
 
@@ -283,7 +314,7 @@ cd android
 ## 网页版
 
 直接用浏览器打开 `index.html` 即可（离线朗读走浏览器自带的 `speechSynthesis`；设置里切到「在线联网」时会尝试用 `<audio>` 播放在线语音接口，浏览器可能受跨站限制，App 内最稳；账号云同步与检查更新只在 App 内可用，网页版会给出说明）。
-部署到任意静态托管（如 GitHub Pages）后，首次打开会被 Service Worker（2.3.0 缓存名 `zhangshao-2.3.0`）缓存，之后断网也能用。
+部署到任意静态托管（如 GitHub Pages）后，首次打开会被 Service Worker（2.4.0 缓存名 `zhangshao-2.4.0`）缓存，之后断网也能用。
 
 ## 修改读音 / 换模型
 
@@ -298,7 +329,8 @@ cd android
 - 词表构建用到 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)（MIT）与 segmentit（MIT）
 - 繁体数据用 [OpenCC](https://github.com/BYVoid/OpenCC)（Apache-2.0）的 JS 版 `opencc-js`（MIT）在构建时生成
 - 步骤图中的图片（2.0.2 补画 47 张、2.3.0 新增 49 张）由本项目用 AI 生成后人工筛选；菜谱文字、步骤图、代码均适用下方「许可与商用授权」
-- 在线语音（2.1.0 可选，2.1.1 加固）：服务端 `server/zhuoshao/api/tts.php` 调用 Google 翻译 TTS 公开接口获取音频（非官方接口，若不可用可自行替换 `tts.php` 内的取音源实现）；Android 端 `org.json` 为系统自带，无额外第三方库
+- 在线语音（2.4.0 可选，2.4.0 升级）：服务端 `server/zhuoshao/api/edge_tts.php` 纯 PHP 调用微软 Edge Read Aloud 神经语音（非官方接口，4 种音色 + 音调），`tts.php` 在 Edge 失败时回退 Google 翻译 TTS 公开接口（非官方接口，若不可用可自行替换 `tts.php` 内的取音源实现）；Android 端 `org.json` 为系统自带，无额外第三方库
+- 验证码邮件（2.4.0 可选）：`api/mailer.php` 通过部署方自备的 SMTP 服务（原生 socket）或 [Resend](https://resend.com/) HTTPS API 发送，或 PHP `mail()`；不绑定任何特定服务商
 - 检查更新兜底接口使用 GitHub REST API（`api.github.com/repos/hanlaisheng/zhangshao/releases/latest`）与 Release 下载，遵循 GitHub 服务条款
 
 ## 许可与商用授权

@@ -45,11 +45,47 @@ public class CloudBridge {
         }
     }
 
+    /** 2.4.0：发送邮箱验证码（purpose=register 注册 / reset 找回密码） */
     @JavascriptInterface
-    public String register(String username, String password, String email) {
+    public String sendCode(String email, String purpose) {
+        try {
+            String body = authBody("send_code", "email", email == null ? "" : email,
+                    "purpose", purpose == null ? "" : purpose);
+            OnlineApi.Resp r = OnlineApi.postJson("auth.php", null, body);
+            String t = r.text();
+            if (t.startsWith("{")) return t;
+            return err("服务器返回异常（" + r.code + "）");
+        } catch (Throwable e) {
+            return err("连不上服务器，请检查网络后重试。");
+        }
+    }
+
+    /** 2.4.0：注册（邮箱验证码 + 两次密码一致校验由服务端与前端共同把关） */
+    @JavascriptInterface
+    public String register(String username, String password, String password2, String email, String code) {
         try {
             String body = authBody("register", "username", username == null ? "" : username,
-                    "password", password == null ? "" : password, "email", email == null ? "" : email);
+                    "password", password == null ? "" : password,
+                    "password2", password2 == null ? "" : password2,
+                    "email", email == null ? "" : email,
+                    "code", code == null ? "" : code);
+            OnlineApi.Resp r = OnlineApi.postJson("auth.php", null, body);
+            String t = r.text();
+            if (t.startsWith("{")) return t;
+            return err("服务器返回异常（" + r.code + "）");
+        } catch (Throwable e) {
+            return err("连不上服务器，请检查网络后重试。");
+        }
+    }
+
+    /** 2.4.0：邮箱验证码找回密码 */
+    @JavascriptInterface
+    public String resetPassword(String email, String code, String password, String password2) {
+        try {
+            String body = authBody("reset_password", "email", email == null ? "" : email,
+                    "code", code == null ? "" : code,
+                    "password", password == null ? "" : password,
+                    "password2", password2 == null ? "" : password2);
             OnlineApi.Resp r = OnlineApi.postJson("auth.php", null, body);
             String t = r.text();
             if (t.startsWith("{")) return t;

@@ -148,9 +148,11 @@ public class OnlineApi {
         return request("POST", path, token, jsonBody);
     }
 
-    /** 取在线语音 mp3；失败时把服务端返回的中文错误带出来 */
-    public static byte[] getTts(String text, String lang) throws IOException {
+    /** 取在线语音 mp3；失败时把服务端返回的中文错误带出来（2.4.0：支持音色与音调） */
+    public static byte[] getTts(String text, String lang, String voice, int pitch) throws IOException {
         String path = "tts.php?lang=" + URLEncoder.encode(lang == null ? "zh-CN" : lang, "UTF-8")
+                + "&voice=" + URLEncoder.encode(voice == null ? "xiaoxiao" : voice, "UTF-8")
+                + "&pitch=" + pitch
                 + "&text=" + URLEncoder.encode(text, "UTF-8");
         Resp r = request("GET", path, null, null);
         String ct = r.contentType == null ? "" : r.contentType.toLowerCase();

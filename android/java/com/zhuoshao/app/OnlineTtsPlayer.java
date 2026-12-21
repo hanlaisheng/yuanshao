@@ -51,14 +51,28 @@ public class OnlineTtsPlayer {
         }
     }
 
-    private File fileFor(String text, String lang) {
-        return new File(cacheDir(), md5((lang == null ? "zh-CN" : lang) + "|" + text) + ".mp3");
+    private static String safeVoice(String voice) {
+        if (voice == null || voice.length() == 0) return "xiaoxiao";
+        if (voice.equals("xiaoxiao") || voice.equals("xiaoyi") || voice.equals("yunxi") || voice.equals("yunyang")) return voice;
+        return "xiaoxiao";
     }
 
-    private File ensureFile(String text, String lang) throws Exception {
-        File f = fileFor(text, lang);
+    private static int safePitch(double pitch) {
+        int p = (int) Math.round(pitch);
+        if (p < -12) p = -12;
+        if (p > 12) p = 12;
+        return p;
+    }
+
+    private File fileFor(String text, String lang, String voice, int pitch) {
+        String k = (lang == null ? "zh-CN" : lang) + "|" + safeVoice(voice) + "|" + pitch + "|" + text;
+        return new File(cacheDir(), md5(k) + ".mp3");
+    }
+
+    private File ensureFile(String text, String lang, String voice, int pitch) throws Exception {
+        File f = fileFor(text, lang, voice, pitch);
         if (f.exists() && f.length() > 500) return f;
-        byte[] data = OnlineApi.getTts(text, lang);
+        byte[] data = OnlineApi.getTts(text, lang, safeVoice(voice), pitch);
         File tmp = new File(f.getAbsolutePath() + ".tmp");
         FileOutputStream fo = new FileOutputStream(tmp);
         fo.write(data);
@@ -76,15 +90,17 @@ public class OnlineTtsPlayer {
         return true;
     }
 
-    /** 预取：只下载缓存不播放，翻到下一步几乎秒出 */
+    /** 预取：只下载缓存不播放，翻到下一步几乎秒出（2.4.0：带音色与音调） */
     @JavascriptInterface
-    public void prefetch(final String text, double rate, final String lang) {
+    public void prefetch(final String text, double rate, final String lang, final String voice, double pitch) {
         if (released || text == null || text.length() == 0) return;
+        final int fpitch = safePitch(pitch);
+        final String fvoice = safeVoice(voice);
         pool.execute(new Runnable() {
             @Override
             public void run() {
                 try {
-                    ensureFile(text, lang);
+                    ensureFile(text, lang, fvoice, fpitch);
                 } catch (Throwable ignored) {
                 }
             }
@@ -93,9 +109,11 @@ public class OnlineTtsPlayer {
 
     /** 朗读任意文字；读完回调前端 __ttsDone */
     @JavascriptInterface
-    public void speak(final String text, double rate, final String lang) {
+    public void speak(final String text, double rate, final String lang, final String voice, double pitch) {
         if (released || text == null || text.length() == 0) return;
         final float frate = (float) rate;
+        final int fpitch = safePitch(pitch);
+        final String fvoice = safeVoice(voice);
         final int my = ++token;
         main.post(new Runnable() {
             @Override
@@ -107,7 +125,7 @@ public class OnlineTtsPlayer {
             @Override
             public void run() {
                 try {
-                    final File f = ensureFile(text, lang);
+                    final File f = ensureFile(text, lang, fvoice, fpitch);
                     main.post(new Runnable() {
                         @Override
                         public void run() {
