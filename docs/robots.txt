@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hanlaisheng.github.io/yuanshao/sitemap.xml
+Sitemap: https://hanlaisheng.github.io/sitemap.xml
