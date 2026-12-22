@@ -346,18 +346,24 @@ server/tools/              测试账号残留清理、令牌哈希核对、内�
 
 ## 构建安卓 App
 
-需要：Windows + PowerShell 7、Android SDK（build-tools 34、platforms/android-34）、JDK 17。
+需要：Windows + PowerShell 7、Android SDK（build-tools 34、platforms/android-34）、JDK 17，以及项目所有者提供的签名密钥 `android/keystore/zhuoshao.jks`（不在仓库中，勿提交）。
+
+签名口令只从当前 PowerShell 会话的环境变量读取，**不要写进脚本、仓库或文档**：
 
 ```powershell
 cd android
+$env:ZS_KS_PASS  = Read-Host "Keystore 口令" -MaskInput
+$env:ZS_KEY_PASS = Read-Host "Key 口令（与上面相同可留空）" -MaskInput
 .\build.ps1 -Sdk "D:\Android\Sdk" `
             -JavaHome "D:\Java\jdk-17" `
             -OutName "掌勺-2.4.2.apk" `
             -Abis "arm64-v8a,armeabi-v7a"
+Remove-Item Env:ZS_KS_PASS, Env:ZS_KEY_PASS -ErrorAction SilentlyContinue
 ```
 
 - 输出在 `android/` 的上一级目录；`-Abis` 默认 `arm64-v8a,armeabi-v7a`（真机）；只给模拟器测速可传 `x86_64`。
-- 首次构建若没有 `android/keystore/zhuoshao.jks`，脚本会自动生成一个测试签名；正式发布请换成你自己的 keystore（`android/keystore/` 已在 `.gitignore` 中）。
+- 脚本**不会**再自动生成新密钥：缺少 `android/keystore/zhuoshao.jks` 会直接报错停止，避免签名变化导致老用户无法覆盖安装。`android/keystore/` 已在 `.gitignore` 中。
+- 打包后核对签名证书 SHA-256 必须仍是 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`。
 - 仓库不带 APK（成品约 160MB，超过 GitHub 单文件 100MB 限制），请按上面步骤自行构建，或从 Releases 下载。
 - 改动 `index.html` / `assets/i18n/*` 后记得同步到 `android/assets/`：`index.html`、`sw.js` → `android/assets/`；`assets/i18n/*` → `android/assets/assets/i18n/`。
 

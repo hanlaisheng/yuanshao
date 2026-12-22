@@ -1,5 +1,8 @@
 # 掌勺 APK 构建脚本（不依赖 Gradle，只用 Android SDK build-tools + JDK）
-# 用法： pwsh -File build.ps1
+# 用法（签名口令只从环境变量读取，禁止写进脚本/仓库/文档）：
+#   $env:ZS_KS_PASS  = Read-Host "Keystore 口令" -MaskInput
+#   $env:ZS_KEY_PASS = Read-Host "Key 口令（与上面相同可留空）" -MaskInput
+#   pwsh -File build.ps1 -Sdk "D:\Android\Sdk" -JavaHome "D:\Java\jdk-17" -OutName "掌勺-x.y.z.apk"
 param(
   [string]$Sdk      = "D:\Android\Sdk",
   [string]$JavaHome = "C:\Users\27606\AppData\Local\Temp\zhuoshao-build\jdk17\jdk-17.0.21.1+2",
@@ -8,6 +11,10 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+if ([string]::IsNullOrWhiteSpace($env:ZS_KS_PASS)) {
+  throw '缺少签名口令：请先在当前 PowerShell 会话设置 $env:ZS_KS_PASS（见 README「构建安卓 App」）；不要把口令写进脚本或仓库。'
+}
+if ([string]::IsNullOrWhiteSpace($env:ZS_KEY_PASS)) { $env:ZS_KEY_PASS = $env:ZS_KS_PASS }
 $bt       = Join-Path $Sdk "build-tools\34.0.0"
 $platform = Join-Path $Sdk "platforms\android-34\android.jar"
 $env:JAVA_HOME = $JavaHome
@@ -15,6 +22,9 @@ $env:PATH      = "$JavaHome\bin;$env:PATH"
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
+if (-not (Test-Path .\keystore\zhuoshao.jks)) {
+  throw '找不到签名密钥 .\keystore\zhuoshao.jks：请向项目所有者获取原始 keystore（脚本不再自动生成新密钥，避免签名变化导致老用户无法覆盖安装）。'
+}
 
 Write-Host "[1/7] 清理"
 Remove-Item -Recurse -Force .\build -ErrorAction SilentlyContinue
@@ -73,14 +83,9 @@ Write-Host "[7/7] 对齐 + 签名"
 & "$bt\zipalign.exe" -f 4 build\app-unsigned.apk build\app-aligned.apk
 if($LASTEXITCODE -ne 0){ throw "zipalign 失败" }
 
-New-Item -ItemType Directory -Force -Path .\keystore | Out-Null
-if(-not (Test-Path .\keystore\zhuoshao.jks)){
-  & "$JavaHome\bin\keytool.exe" -genkeypair -keystore .\keystore\zhuoshao.jks -alias zhuoshao `
-    -keyalg RSA -keysize 2048 -validity 10000 -storepass zhuoshao2024 -keypass zhuoshao2024 `
-    -dname "CN=ZhuoShao, OU=App, O=ZhuoShao, L=Zhengzhou, ST=Henan, C=CN" | Out-Null
-}
+# 使用 env: 方式传递口令给 apksigner，避免口令出现在命令行参数/进程列表里
 & "$JavaHome\bin\java.exe" -jar "$bt\lib\apksigner.jar" sign --ks .\keystore\zhuoshao.jks `
-  --ks-pass pass:zhuoshao2024 --key-pass pass:zhuoshao2024 `
+  --ks-pass env:ZS_KS_PASS --key-pass env:ZS_KEY_PASS `
   --out ".\build\$OutName" .\build\app-aligned.apk
 if($LASTEXITCODE -ne 0){ throw "签名失败" }
 
