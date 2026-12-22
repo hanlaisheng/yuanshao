@@ -1,12 +1,12 @@
-# 掌勺 APK 构建脚本（不依赖 Gradle，只用 Android SDK build-tools + JDK）
+# 源勺 APK 构建脚本（不依赖 Gradle，只用 Android SDK build-tools + JDK）
 # 用法（签名口令只从环境变量读取，禁止写进脚本/仓库/文档）：
 #   $env:ZS_KS_PASS  = Read-Host "Keystore 口令" -MaskInput
 #   $env:ZS_KEY_PASS = Read-Host "Key 口令（与上面相同可留空）" -MaskInput
-#   pwsh -File build.ps1 -Sdk "D:\Android\Sdk" -JavaHome "D:\Java\jdk-17" -OutName "掌勺-x.y.z.apk"
+#   pwsh -File build.ps1 -Sdk "D:\Android\Sdk" -JavaHome "D:\Java\jdk-17" -OutName "源勺-x.y.z.apk"
 param(
   [string]$Sdk      = "D:\Android\Sdk",
   [string]$JavaHome = "C:\Users\27606\AppData\Local\Temp\zhuoshao-build\jdk17\jdk-17.0.21.1+2",
-  [string]$OutName  = "掌勺-1.0.apk",
+  [string]$OutName  = "源勺-1.0.apk",
   [string]$Abis   = "arm64-v8a,armeabi-v7a"
 )
 

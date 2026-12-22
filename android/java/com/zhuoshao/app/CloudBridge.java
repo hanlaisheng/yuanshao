@@ -5,7 +5,7 @@ import android.webkit.JavascriptInterface;
 import org.json.JSONObject;
 
 /**
- * 掌勺可选账号与云同步桥（window.ZhuoCloud）。
+ * 源勺可选账号与云同步桥（window.ZhuoCloud）。
  * 所有方法都在 WebView 的 JS 桥线程里同步执行，直接返回 JSON 字符串（与服务器返回格式一致）。
  * 不登录时前端不会调用这里，App 依旧完全离线可用。
  */

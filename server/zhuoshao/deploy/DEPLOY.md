@@ -1,4 +1,4 @@
-# 掌勺服务端 · 部署与迁移指南（2.4.0）
+# 源勺服务端 · 部署与迁移指南（2.4.0）
 
 > 目标：服务端可以整包搬到项目方自控的服务器（例如 Hoody VM / `slyfz.eu.org`），不依赖 Site.pro 免费主机；配置与数据目录分离；Apache / Nginx 都有明确的拒绝外网访问规则；客户端只改 `AppConfig.java` 一处地址。
 >
@@ -72,7 +72,7 @@ return array(
     // auto：配了 smtp_host 走 smtp；否则配了 resend_api_key 走 resend；否则走 PHP mail()
     'mail_mode' => 'smtp',      // smtp | resend | mail | log | auto
     'mail_from' => 'no-reply@example.com', // 发件邮箱（SMTP 通常必须与 smtp_user 一致）
-    'mail_from_name' => '掌勺 Zhangshao',
+    'mail_from_name' => '源勺 Yuanshao',
     // --- SMTP ---
     'smtp_host' => 'smtp.qq.com',
     'smtp_port' => 465,         // 465=ssl；587=tls（STARTTLS）；25=none（不推荐）

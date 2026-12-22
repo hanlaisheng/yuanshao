@@ -1,6 +1,6 @@
 Add-Type -AssemblyName System.Drawing
 
-# 掌勺 1.9.1 图标：红底 + 白碗 + 汤 + 斜插的勺子（纯几何，无文字）
+# 源勺 1.9.1 图标：红底 + 白碗 + 汤 + 斜插的勺子（纯几何，无文字）
 $root = "E:\prrj\掌勺\android\res"
 
 function New-RoundedPath([single]$x,[single]$y,[single]$w,[single]$h,[single]$r){

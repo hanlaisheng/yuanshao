@@ -1,6 +1,6 @@
 <?php
 /**
- * 掌勺服务端 · 部署配置示例（2.4.2）
+ * 源勺服务端 · 部署配置示例（2.4.2）
  *
  * 用法：复制本文件为同目录的 config.php 并按需修改；不存在 config.php 时全部使用默认值。
  * config.php 含邮箱授权码、语音服务密钥等敏感信息，切勿提交到 Git / 发给他人；建议权限 0640。
@@ -114,7 +114,7 @@ return array(
      */
     'mail_mode' => 'auto',
     'mail_from' => 'no-reply@example.com',       // 发件邮箱（需与 SMTP 账号/域名一致）
-    'mail_from_name' => '掌勺 Zhangshao',
+    'mail_from_name' => '源勺 Yuanshao',
 
     // 方式一：SMTP（QQ 邮箱 / 163 / 阿里云邮件推送 / 自建 Postfix 等）
     'smtp_host' => '',                           // 例：smtp.qq.com

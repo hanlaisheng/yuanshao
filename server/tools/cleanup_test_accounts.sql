@@ -1,7 +1,7 @@
--- 掌勺服务端 · 清理测试残留账号（SQL 版，供有 sqlite3 命令行的运维使用）
+-- 源勺服务端 · 清理测试残留账号（SQL 版，供有 sqlite3 命令行的运维使用）
 -- 等价于 tools/cleanup_test_accounts.php
 -- ★ 执行前务必先备份：
---   php backup.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --out=/私有路径/掌勺备份 --keep=30
+--   php backup.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --out=/私有路径/源勺备份 --keep=30
 -- 用法：sqlite3 /站点/zhuoshao/data/zhuoshao.sqlite < cleanup_test_accounts.sql
 
 BEGIN IMMEDIATE;

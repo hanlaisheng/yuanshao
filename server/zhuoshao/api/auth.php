@@ -1,6 +1,6 @@
 <?php
 /**
- * 掌勺账号接口（可选功能：不登录也能完整使用 App）
+ * 源勺账号接口（可选功能：不登录也能完整使用 App）
  * POST /zhuoshao/api/auth.php   JSON 或表单
  *   {action:'send_code', email, purpose:'register'|'reset'}  → 发送 6 位邮箱验证码
  *   {action:'register', username, email, code, password, password2} → {ok, token, exp, user}
@@ -39,20 +39,20 @@ function zs_check_password_pair($password, $password2, &$err) {
 }
 
 function zs_mail_template($purpose, $code) {
-    $title = $purpose === 'reset' ? '重置掌勺账号密码' : '注册掌勺账号';
+    $title = $purpose === 'reset' ? '重置源勺账号密码' : '注册源勺账号';
     $actionText = $purpose === 'reset' ? '重置密码' : '完成注册';
-    $subject = '掌勺 Zhangshao · ' . $title . '验证码';
-    $text = "你好：\n\n你正在{$actionText}，验证码是：{$code}\n\n验证码 10 分钟内有效，只能使用一次。请勿转发给他人。\n如果这不是你本人的操作，忽略这封邮件即可，你的账号不会发生变化。\n\n—— 掌勺 Zhangshao";
+    $subject = '源勺 Yuanshao · ' . $title . '验证码';
+    $text = "你好：\n\n你正在{$actionText}，验证码是：{$code}\n\n验证码 10 分钟内有效，只能使用一次。请勿转发给他人。\n如果这不是你本人的操作，忽略这封邮件即可，你的账号不会发生变化。\n\n—— 源勺 Yuanshao";
     $safeCode = htmlspecialchars($code, ENT_QUOTES, 'UTF-8');
     $safeAction = htmlspecialchars($actionText, ENT_QUOTES, 'UTF-8');
     $html = '<div style="margin:0;padding:28px 12px;background:#F6F0E7;font-family:-apple-system,BlinkMacSystemFont,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;color:#2A1F19">'
         . '<div style="max-width:480px;margin:0 auto;background:#FFFDF9;border-radius:18px;padding:30px 28px;border:1px solid rgba(42,31,25,.08)">'
-        . '<div style="font-size:13px;letter-spacing:3px;color:#B4863B;font-weight:700">掌勺 · ZHANGSHAO</div>'
+        . '<div style="font-size:13px;letter-spacing:3px;color:#B4863B;font-weight:700">源勺 · YUANSHAO</div>'
         . '<h1 style="font-size:22px;margin:14px 0 8px;font-weight:600">' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1>'
         . '<p style="font-size:14px;line-height:1.8;color:#6B5849;margin:0 0 18px">你正在' . $safeAction . '，请在页面中输入下面的 6 位验证码：</p>'
         . '<div style="background:#F9E6DF;border-radius:14px;padding:18px;text-align:center;font-size:34px;letter-spacing:10px;font-weight:700;color:#BC3F26;font-variant-numeric:tabular-nums">' . $safeCode . '</div>'
         . '<p style="font-size:13px;line-height:1.8;color:#9E8A79;margin:18px 0 0">验证码 <b>10 分钟内有效</b>，只能使用一次，请勿转发给他人。<br>如果这不是你本人的操作，忽略这封邮件即可，账号不会发生变化。</p>'
-        . '<p style="font-size:13px;color:#9E8A79;margin:22px 0 0;padding-top:14px;border-top:1px solid rgba(42,31,25,.08)">—— 掌勺 Zhangshao</p>'
+        . '<p style="font-size:13px;color:#9E8A79;margin:22px 0 0;padding-top:14px;border-top:1px solid rgba(42,31,25,.08)">—— 源勺 Yuanshao</p>'
         . '</div></div>';
     return array($subject, $html, $text);
 }

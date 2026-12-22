@@ -1,6 +1,6 @@
 <?php
 /**
- * 掌勺在线内容包接口（2.4.0：无需重装 APK 即可更新新菜谱 / 步骤图解 / 配音）
+ * 源勺在线内容包接口（2.4.0：无需重装 APK 即可更新新菜谱 / 步骤图解 / 配音）
  *   GET content.php                          → 清单 {ok, schema, version, updated, packs:[...]}
  *   GET content.php?action=manifest          → 同上
  *   GET content.php?action=file&pack=ID&path=recipes.json → 下载文件（仅允许清单里登记过的文件）

@@ -1,10 +1,10 @@
 <?php
 /**
- * 掌勺 · 在线神经语音（Microsoft Edge Read Aloud / 晓晓等神经音色）
+ * 源勺 · 在线神经语音（Microsoft Edge Read Aloud / 晓晓等神经音色）
  * 纯 PHP 实现（PHP 7.4+，依赖 openssl 扩展做 TLS，不依赖 curl / Composer）：
  *   - Sec-MS-GEC v2 签名与 edge-tts 官方客户端算法保持一致（时钟按整 5 分钟取整）
  *   - WebSocket 握手、发送 speech.config + SSML、接收 audio 二进制帧拼接为 MP3
- * 说明：仅作为掌勺 App 的可选朗读通道（经自己的服务器代理并缓存），不提供公开 API。
+ * 说明：仅作为源勺 App 的可选朗读通道（经自己的服务器代理并缓存），不提供公开 API。
  */
 if (!defined('ZS_EDGE_TTS')) define('ZS_EDGE_TTS', 1);
 

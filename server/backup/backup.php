@@ -1,10 +1,10 @@
 <?php
 /**
- * 掌勺服务端 · SQLite 一致性备份脚本（2.1.1 新增）
+ * 源勺服务端 · SQLite 一致性备份脚本（2.1.1 新增）
  *
  * 用法（只能在命令行 / CLI 运行，不能通过浏览器访问）：
- *   php backup.php --out=/私有目录/掌勺备份 --keep=30
- *   php backup.php --db=/可选/自定义/zhuoshao.sqlite --out=/私有目录/掌勺备份 --keep=30
+ *   php backup.php --out=/私有目录/源勺备份 --keep=30
+ *   php backup.php --db=/可选/自定义/zhuoshao.sqlite --out=/私有目录/源勺备份 --keep=30
  *
  * 说明：
  *  - 用 SQLite 的 VACUUM INTO 生成一致快照，不会拷贝到"正在写一半"的库；不需要 sqlite3 命令行工具，只要有 pdo_sqlite。

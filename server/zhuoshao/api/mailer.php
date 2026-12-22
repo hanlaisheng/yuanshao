@@ -1,6 +1,6 @@
 <?php
 /**
- * 掌勺 · 邮件发送（2.4.0 注册验证码 / 找回密码）
+ * 源勺 · 邮件发送（2.4.0 注册验证码 / 找回密码）
  * 支持三种通道，由 api/config.php 决定（config.sample.php 有完整示例）：
  *   1) mail_mode='smtp'   自建/第三方 SMTP（推荐；支持 ssl / tls(STARTTLS) / none）
  *   2) mail_mode='resend' Resend HTTPS API（只需 resend_api_key，适合不方便开 SMTP 端口的服务器）
@@ -36,7 +36,7 @@ function zs_send_mail($to, $subject, $html, $text, &$err = '') {
     $to = trim((string)$to);
     if (!filter_var($to, FILTER_VALIDATE_EMAIL)) { $err = '收件邮箱格式不对'; return false; }
     $from = zs_mail_cfg('mail_from', 'no-reply@' . (isset($_SERVER['HTTP_HOST']) ? preg_replace('/[^a-z0-9.\-]/i', '', $_SERVER['HTTP_HOST']) : 'localhost'));
-    $fromName = zs_mail_cfg('mail_from_name', '掌勺 Zhangshao');
+    $fromName = zs_mail_cfg('mail_from_name', '源勺 Yuanshao');
     $mode = zs_mail_mode();
 
     if ($mode === 'log') {

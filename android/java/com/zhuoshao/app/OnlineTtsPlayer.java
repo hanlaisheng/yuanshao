@@ -16,7 +16,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * 掌勺在线语音播放器（2.4.2）
+ * 源勺在线语音播放器（2.4.2）
  * 语音来自「服务器上由管理员安装并登记」的模型：前端先通过 catalog() 读取服务器真实目录（probe），
  * 朗读时把 model + voice + lang + pitch 一并传进来，原生层 POST 到 tts.php 取 mp3/wav，缓存后播放。
  *  - 不再硬编码 xiaoxiao，也不再把未知音色偷偷替换成 xiaoxiao；

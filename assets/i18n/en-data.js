@@ -1,4 +1,4 @@
-/* 掌勺 2.0.2 · English data (hand-written)
+/* 源勺 2.0.2 · English data (hand-written)
    - ZS_EN_RECIPE: dish names + one-line summaries (keyed by recipe id)
    - ZS_I18N_EN: UI dictionary, Chinese source string -> English
    Recipe ingredients / steps stay in Chinese on purpose (the offline TTS is Chinese-only). */

@@ -1,11 +1,11 @@
 /**
- * 掌勺语音词表构建：给 Matcha 中文模型补一份"厨房词表"。
+ * 源勺语音词表构建：给 Matcha 中文模型补一份"厨房词表"。
  *
  * 为什么要这一步：matcha-icefall-zh-baker 自带 lexicon 是通用词表（66375 条），
  * 菜谱里的"焯水、爆香、收汁、郫县豆瓣"查不到时会退化成逐字读，多音字容易读错。
  * 这里把 index.html 里的全部中文文本切词，挑出词典里没有的词，用 pinyin-pro 生成注音后追加。
  *
- * 用法（在掌勺根目录执行，需要 stress/node_modules 里的 pinyin-pro 与 segmentit）：
+ * 用法（在源勺根目录执行，需要 stress/node_modules 里的 pinyin-pro 与 segmentit）：
  *   node android/tts-tools/build_lexicon.js
  *
  * 输入： lexicon.base.txt（模型原版词表）、tokens.txt（音素集）

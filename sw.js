@@ -1,5 +1,5 @@
-/* 掌勺 · 离线缓存：第一次打开后，断网也能继续看 */
-const CACHE = 'zhangshao-2.4.2';
+/* 源勺 · 离线缓存：第一次打开后，断网也能继续看 */
+const CACHE = 'yuanshao-2.5.0';
 const ASSETS = [
   './',
   './index.html',

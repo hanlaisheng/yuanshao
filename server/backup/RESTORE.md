@@ -1,4 +1,4 @@
-# 掌勺服务端 · 备份与恢复演练（2.1.1）
+# 源勺服务端 · 备份与恢复演练（2.1.1）
 
 服务端数据库只有两个需要备份的文件（其实是一组）：`zhuoshao/data/zhuoshao.sqlite`。
 `data/tts-cache/`（在线语音缓存，7 天过期自动清）、`data/ratelimit/`（限流计数）**不需要备份**。
@@ -18,16 +18,16 @@
 2. 手动跑一次确认：
 
 ```bash
-php /私有路径/backup.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --out=/私有路径/掌勺备份 --keep=30
+php /私有路径/backup.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --out=/私有路径/源勺备份 --keep=30
 ```
 
-   - 也可用环境变量：`ZS_BACKUP_DIR=/私有路径/掌勺备份`，`--db` 省略时脚本会按 `server/` 的目录结构自动找 `zhuoshao/data/zhuoshao.sqlite`。
+   - 也可用环境变量：`ZS_BACKUP_DIR=/私有路径/源勺备份`，`--db` 省略时脚本会按 `server/` 的目录结构自动找 `zhuoshao/data/zhuoshao.sqlite`。
    - 看到 `OK 备份完成` 且 `integrity_check=ok`、`users=…` 数字合理即可。
 
 3. 加每日定时（主机支持 cron 时）：
 
 ```cron
-15 3 * * * /usr/bin/php /私有路径/backup.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --out=/私有路径/掌勺备份 --keep=30 >> /私有路径/backup.log 2>&1
+15 3 * * * /usr/bin/php /私有路径/backup.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --out=/私有路径/源勺备份 --keep=30 >> /私有路径/backup.log 2>&1
 ```
 
    - 主机没有 cron（免费虚拟主机常见）：用主机面板的「计划任务 / Cron Jobs」配同样的命令；或由 dsh 每天定时触发一次。**待灵月确认主机是否支持定时任务**。
@@ -39,7 +39,7 @@ php /私有路径/backup.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --out=/�
 
 ```bash
 # 1) 选一份备份，复制到临时路径
-cp /私有路径/掌勺备份/zhuoshao-20261221-031500.sqlite /tmp/zhuoshao-restore-test.sqlite
+cp /私有路径/源勺备份/zhuoshao-20261221-031500.sqlite /tmp/zhuoshao-restore-test.sqlite
 
 # 2) 完整性检查（有 sqlite3 时）
 sqlite3 /tmp/zhuoshao-restore-test.sqlite "PRAGMA integrity_check; SELECT COUNT(*) FROM users; SELECT COUNT(*) FROM tokens; SELECT COUNT(*) FROM sync;"
@@ -54,7 +54,7 @@ php -r '$p=new PDO("sqlite:/tmp/zhuoshao-restore-test.sqlite"); echo $p->query("
 
 1. 再跑一次 `backup.php` 留一份"事故现场"备份（若主库还能读）。
 2. 把主库文件改名留档：`mv zhuoshao.sqlite zhuoshao.sqlite.broken-$(date +%Y%m%d-%H%M%S)`；如存在 `zhuoshao.sqlite-wal` / `-shm` 一并移走。
-3. 拷入选定的备份：`cp /私有路径/掌勺备份/zhuoshao-<时间>.sqlite zhuoshao/data/zhuoshao.sqlite`，权限保持 Web 进程可写（一般 0640 / 0660，按主机要求）。
+3. 拷入选定的备份：`cp /私有路径/源勺备份/zhuoshao-<时间>.sqlite zhuoshao/data/zhuoshao.sqlite`，权限保持 Web 进程可写（一般 0640 / 0660，按主机要求）。
 4. 校验：`GET https://hls.gt.tc/zhuoshao/api/tts.php?probe=1` 应为 `{"ok":true,...}`；用一个测试账号登录、`me`、`sync` GET 应正常；`users`/`sync` 计数与备份一致。
 5. 注意恢复后：备份时间点之后新注册的账号、同步的变更、新发的令牌会丢失；已退出/过期的旧令牌是否还能用在备份里——按备份时间点为准。恢复后请通知受影响用户重新登录（如需）。
 6. 恢复完成后，确认 `zhuoshao/data/.htaccess` 仍在（防止 SQLite 被外网下载）。

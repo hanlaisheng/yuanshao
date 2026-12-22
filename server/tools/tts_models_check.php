@@ -1,12 +1,12 @@
 <?php
 /**
- * 掌勺 · 服务器语音模型检测工具（2.4.2）
+ * 源勺 · 服务器语音模型检测工具（2.4.2）
  *
  * 用法（在服务器上，用 PHP CLI 运行）：
  *   php server/tools/tts_models_check.php                 # 只读目录：列出已在 config.php 登记的模型/音色
  *   php server/tools/tts_models_check.php --test          # 逐个模型试合成一句，确认引擎能真正出声
- *   php server/tools/tts_models_check.php --test --model=kokoro --voice=zf_xiaobei --text="你好，欢迎使用掌勺"
- *   php server/tools/tts_models_check.php --test --out=/tmp/zhangshao-tts-sample.mp3
+ *   php server/tools/tts_models_check.php --test --model=kokoro --voice=zf_xiaobei --text="你好，欢迎使用源勺"
+ *   php server/tools/tts_models_check.php --test --out=/tmp/yuanshao-tts-sample.mp3
  *
  * 说明：
  *  - 读取的是 zhuoshao/api/config.php 的 tts_models（与线上 tts.php 完全相同的一份配置）；
@@ -25,14 +25,14 @@ require_once $apiDir . '/lib.php';
 require_once $apiDir . '/edge_tts.php';
 require_once $apiDir . '/tts_lib.php';
 
-$opts = array('test' => false, 'model' => '', 'voice' => '', 'text' => '欢迎使用掌勺，今天也要好好吃饭。', 'out' => '');
+$opts = array('test' => false, 'model' => '', 'voice' => '', 'text' => '欢迎使用源勺，今天也要好好吃饭。', 'out' => '');
 foreach (array_slice($argv, 1) as $arg) {
     if ($arg === '--test') { $opts['test'] = true; continue; }
     if (preg_match('/^--(model|voice|text|out)=(.*)$/su', $arg, $m)) { $opts[$m[1]] = $m[2]; }
 }
 
 $catalog = zs_tts_catalog();
-echo "掌勺语音模型检测（" . date('Y-m-d H:i:s') . "）\n";
+echo "源勺语音模型检测（" . date('Y-m-d H:i:s') . "）\n";
 echo "配置文件：api/config.php " . (is_file($apiDir . '/config.php') ? "[已存在]\n" : "[不存在，使用默认空配置]\n");
 echo "数据目录：{$ZS_DATA_DIR}\n\n";
 

@@ -19,7 +19,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * 掌勺在线内容包桥（2.4.0，window.ZhuoContent）：
+ * 源勺在线内容包桥（2.4.0，window.ZhuoContent）：
  * 通过服务器 content.php 拉取新菜谱 / 步骤图解 / 配音到 App 私有目录，校验 SHA-256 后离线可用。
  * - manifest() 同步返回清单 JSON；
  * - install(packId) 异步安装，进度与结果通过 window.__contentEvent(jsonString) 回推前端。

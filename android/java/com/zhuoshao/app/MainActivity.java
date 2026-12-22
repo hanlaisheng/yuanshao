@@ -33,7 +33,7 @@ import java.io.OutputStream;
 import java.util.Locale;
 
 /**
- * 掌勺：用一个 WebView 装本地页面，所有菜谱和图片都在 assets 里，不联网也能用。
+ * 源勺：用一个 WebView 装本地页面，所有菜谱和图片都在 assets 里，不联网也能用。
  * 语音走内置的离线引擎（Matcha-TTS + Vocos），不依赖手机语音包、不联网。
  */
 public class MainActivity extends Activity {
@@ -212,7 +212,7 @@ public class MainActivity extends Activity {
                     cv.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
                     cv.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
                     cv.put(MediaStore.MediaColumns.RELATIVE_PATH,
-                            Environment.DIRECTORY_DOWNLOADS + "/掌勺");
+                            Environment.DIRECTORY_DOWNLOADS + "/源勺");
                     Uri uri = getContentResolver()
                             .insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                     if (uri == null) return "";
@@ -221,7 +221,7 @@ public class MainActivity extends Activity {
                     os.write(content.getBytes("UTF-8"));
                     os.flush();
                     os.close();
-                    return "下载/掌勺/" + safe;
+                    return "下载/源勺/" + safe;
                 } else {
                     File dir = new File(getExternalFilesDir(null), "备份");
                     if (!dir.exists() && !dir.mkdirs()) return "";
@@ -254,7 +254,7 @@ public class MainActivity extends Activity {
                         ClipboardManager cm =
                                 (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
                         if (cm != null) {
-                            cm.setPrimaryClip(ClipData.newPlainText("掌勺", text));
+                            cm.setPrimaryClip(ClipData.newPlainText("源勺", text));
                         }
                     } catch (Exception ignored) {
                     }
@@ -552,7 +552,7 @@ public class MainActivity extends Activity {
                     long now = System.currentTimeMillis();
                     if (now - lastBack > 2000) {
                         lastBack = now;
-                        Toast.makeText(MainActivity.this, "再按一次退出掌勺", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(MainActivity.this, "再按一次退出源勺", Toast.LENGTH_SHORT).show();
                     } else {
                         finish();
                     }

@@ -424,7 +424,7 @@ public class UpdateManager {
             }
             String gh = backup;
             if (gh.length() == 0 && latest.length() > 0) {
-                gh = AppConfig.GITHUB_REPO + "/releases/download/v" + latest + "/zhangshao-" + latest + ".apk";
+                gh = AppConfig.GITHUB_REPO + "/releases/download/v" + latest + "/yuanshao-" + latest + ".apk";
             }
             if (gh.length() > 0 && mirrorPrefixes != null) {
                 for (String pre : mirrorPrefixes) {
@@ -800,7 +800,7 @@ public class UpdateManager {
                 && !act.getPackageManager().canRequestPackageInstalls()) {
             new AlertDialog.Builder(act)
                     .setTitle("需要允许安装")
-                    .setMessage("第一次在应用内更新，需要在系统设置里允许掌勺安装应用。允许后回来再点一次「检查更新」即可。")
+                    .setMessage("第一次在应用内更新，需要在系统设置里允许源勺安装应用。允许后回来再点一次「检查更新」即可。")
                     .setPositiveButton("去设置", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface d, int w) {
@@ -895,7 +895,7 @@ public class UpdateManager {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(connectMs);
         c.setReadTimeout(readMs);
-        c.setRequestProperty("User-Agent", "zhangshao-app");
+        c.setRequestProperty("User-Agent", "yuanshao-app");
         c.setRequestProperty("Accept", "application/json");
         c.setInstanceFollowRedirects(true);
         int code = c.getResponseCode();

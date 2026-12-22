@@ -1,6 +1,6 @@
 <?php
 /**
- * 掌勺在线服务 · 公共库（PHP 7.4+ / 8.x）
+ * 源勺在线服务 · 公共库（PHP 7.4+ / 8.x）
  * 放在站点 zhuoshao/api/ 下；数据（SQLite、缓存、限流）默认在 zhuoshao/data/，该目录由 .htaccess / Nginx 规则禁止外网访问。
  * 2.1.1：配置与数据目录分离——可选 api/config.php（复制 config.sample.php 为 config.php）返回配置数组：
  *   data_dir       数据目录（默认 ../data；可指向 Web 根外的私有目录）

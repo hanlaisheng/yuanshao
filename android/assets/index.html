@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FAF6EF" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<title>掌勺 · 家常菜谱图解</title>
+<title>源勺 · 家常菜谱图解</title>
 <link rel="preload" as="image" href="assets/hongshaorou.jpg" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icon-192.png" />
@@ -1078,7 +1078,7 @@ html[data-theme="dark"] .tts-model.on .tmi{background:var(--red);color:#fff}
 <script src="assets/i18n/hant-data.js"></script>
 <script>
 /* =========================================================
-   掌勺 · 家常菜谱图解
+   源勺 · 家常菜谱图解
    单文件离线应用：菜谱数据 + 图解 + 流程 + 语音 + 图谱 + 导入
    ========================================================= */
 
@@ -4168,15 +4168,15 @@ const I18N = {
       /* 2.4.0：我的厨房 / 成果打卡 / 在线神经语音 / 邮箱验证码与找回密码 / 在线内容包 / 授权卡 */
       {re:/^收藏、清单、成果记录与设置，都安静地收在这里$/, en:'Favorites, shopping list, cooking journal and settings — all quietly kept here.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^打卡$/, en:'Check-ins', tw:'打卡'},
-      {re:/^掌勺 (\d+\.\d+\.\d+)$/, en:'Zhangshao $1', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^源勺 (\d+\.\d+\.\d+)$/, en:'Yuanshao $1', tw:(m,self)=>self.s2t(m[0])},
       {re:/^备注$/, en:'Note', tw:'備註'},
       {re:/^感悟$/, en:'Reflection', tw:'感悟'},
-      {re:/^掌勺成果打卡$/, en:'Cooking Journal', tw:'掌勺成果打卡'},
+      {re:/^源勺成果打卡$/, en:'Cooking Journal', tw:'源勺成果打卡'},
       {re:/^已记录 (\d+) 次 · 最近：(.+)（(\d+)\/(\d+)）$/, en:(m,self)=>m[1]+' check-ins · Latest: '+self.tr(m[2])+' ('+m[3]+'/'+m[4]+')', tw:(m,self)=>self.s2t(m[0])},
       {re:/^登录后开启 · 自动记时间，可写备注与感悟$/, en:'Sign in to start · time is logged automatically, with notes and reflections', tw:(m,self)=>self.s2t(m[0])},
       {re:/^记录每一次下厨的成果与感悟$/, en:'Record each dish, with notes & reflections', tw:(m,self)=>self.s2t(m[0])},
       {re:/^已登录$/, en:'Signed in', tw:'已登入'},
-      {re:/^进入掌勺成果打卡$/, en:'Open Cooking Journal', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^进入源勺成果打卡$/, en:'Open Cooking Journal', tw:(m,self)=>self.s2t(m[0])},
       {re:/^单独一页，记录每次下厨成果、备注与感悟$/, en:'A dedicated page for each dish, notes and reflections', tw:(m,self)=>self.s2t(m[0])},
       {re:/^登录后记录每一次下厨的成果与感悟$/, en:'Sign in to record each dish you cook, with notes and reflections', tw:(m,self)=>self.s2t(m[0])},
       {re:/^登录后开启成果打卡$/, en:'Sign in to start your Cooking Journal', tw:(m,self)=>self.s2t(m[0])},
@@ -4263,14 +4263,15 @@ const I18N = {
       {re:/^内容包逐个文件校验 SHA-256 后保存到本机，只接受服务器清单登记过的文件；安装前不影响内置内容，安装后自动合入菜谱列表、图解和配音。$/, en:'Each file in a pack is verified with SHA-256 before saving to this device, and only files listed in the server manifest are accepted. Built-in content stays untouched until you install; after installing, new recipes, photos and voice-overs merge in automatically.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^已安装《(.+)》，新菜谱已就绪$/, en:(m,self)=>'Installed '+(self.tr(m[1])||m[1])+' — new recipes are ready', tw:(m,self)=>self.s2t(m[0])},
       {re:/^内容更新失败：(.+)$/, en:(m,self)=>'Content update failed: '+self.tr(m[1]), tw:(m,self)=>self.s2t(m[0])},
+      {re:/^2\.5\.0：.*$/, en:'2.5.0: Rebranded to Yuanshao: new app name, icon label, website, screenshots and documentation; GitHub repository moved to hanlaisheng/yuanshao. The Android package name and server API paths stay the same, so existing users can upgrade in place. 2.4.2: Online voice now uses only the voice models installed and enabled by the server owner; Settings shows the real server models and voices and clearly says when the server has no model installed. Online playback failures report the error and stop instead of falling back to offline or browser voice; fixed truncation, squeezing and overlap at Extra Large font in My Kitchen, Settings, Cook Mode and the Cooking Journal. 2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync. 2.4.0: Rebuilt My Kitchen and Settings; added Cooking Journal; email verification registration and password reset; removed high-contrast switch; online content packs. 2.3.0: Beginner / Master sections, meal guides and voice-guided tour. 2.2.0: update badge, mirror downloads, rebuilt Settings. 2.1.1: account deletion and hashed tokens. 2.1.0: optional offline/online voice and cloud sync. 2.0.2: all step photos, multilingual UI and dark mode. 2.0.1: rebuilt voice engine. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.4\.2：.*$/, en:'2.4.2: Online voice now uses only the voice models installed and enabled by the server owner; Settings shows the real server models and voices (no hard-coded four voices, no fake voices) and clearly says when the server has no model installed. Online playback failures now report the error and stop instead of silently falling back to offline or browser voice; fixed truncation, squeezing and overlap at Extra Large font in My Kitchen, Settings, Cook Mode and the Cooking Journal. 2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync connectivity. Everything else is unchanged from 2.4.0. 2.4.0: Rebuilt My Kitchen and Settings; added Cooking Journal; email verification registration and password reset; Edge neural voices; removed high-contrast switch; online content packs. 2.3.0: Beginner / Master sections, meal guides and voice-guided tour. 2.2.0: update badge, mirror downloads, rebuilt Settings. 2.1.1: account deletion and hashed tokens. 2.1.0: optional offline/online voice and cloud sync. 2.0.2: all step photos, multilingual UI and dark mode. 2.0.1: rebuilt voice engine. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
-      {re:/^2\.4\.1：.*$/, en:'2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync connectivity. Everything else is unchanged from 2.4.0. 2.4.0: Rebuilt My Kitchen and Settings, fixed the Open-source & Commercial License layout; added Cooking Journal (a dedicated page after signing in, with automatic date/time, notes and reflections, plus cloud sync); registration now requires an email verification code, supports password reset, and shows a red error when the two passwords differ; online voice upgraded to Microsoft Edge neural voices with four voices and pitch tuning for a warmer, clearer sound; removed the ineffective high-contrast switch; added online content packs so new recipes, step photos and voice-overs can be hot-updated from the server without rebuilding the APK. 2.3.0: Beginner / Master sections and meal guides; voice-guided first-run tour; renamed to Zhangshao with author credit moved to the end. 2.2.0: update badge and auto-check switch; multi-source downloads, mirror acceleration and resume; rebuilt Settings; privacy policy updated. 2.1.1: account deletion with cloud data wipe; hashed login tokens; automatic fallback for online voice. 2.1.0: optional offline/online voice and account cloud sync. 2.0.2: all 231 step photos complete; multilingual UI and dark mode. 2.0.1: rebuilt voice engine with whole-sentence synthesis. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
-      {re:/^2\.4\.0：重构「我的厨房」.*$/, en:'2.4.0: Rebuilt My Kitchen and Settings, fixed the Open-source & Commercial License layout; added Cooking Journal (a dedicated page after signing in, with automatic date/time, notes and reflections, plus cloud sync); registration now requires an email verification code, supports password reset, and shows a red error when the two passwords differ; online voice upgraded to Microsoft Edge neural voices with four voices and pitch tuning for a warmer, clearer sound; removed the ineffective high-contrast switch; added online content packs so new recipes, step photos and voice-overs can be hot-updated from the server without rebuilding the APK. 2.3.0: Beginner / Master sections and meal guides; voice-guided first-run tour; renamed to Zhangshao with author credit moved to the end. 2.2.0: update badge and auto-check switch; multi-source downloads, mirror acceleration and resume; rebuilt Settings; privacy policy updated. 2.1.1: account deletion with cloud data wipe; hashed login tokens; automatic fallback for online voice. 2.1.0: optional offline/online voice and account cloud sync. 2.0.2: all 231 step photos complete; multilingual UI and dark mode. 2.0.1: rebuilt voice engine with whole-sentence synthesis. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^2\.4\.1：.*$/, en:'2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync connectivity. Everything else is unchanged from 2.4.0. 2.4.0: Rebuilt My Kitchen and Settings, fixed the Open-source & Commercial License layout; added Cooking Journal (a dedicated page after signing in, with automatic date/time, notes and reflections, plus cloud sync); registration now requires an email verification code, supports password reset, and shows a red error when the two passwords differ; online voice upgraded to Microsoft Edge neural voices with four voices and pitch tuning for a warmer, clearer sound; removed the ineffective high-contrast switch; added online content packs so new recipes, step photos and voice-overs can be hot-updated from the server without rebuilding the APK. 2.3.0: Beginner / Master sections and meal guides; voice-guided first-run tour; renamed to Yuanshao with author credit moved to the end. 2.2.0: update badge and auto-check switch; multi-source downloads, mirror acceleration and resume; rebuilt Settings; privacy policy updated. 2.1.1: account deletion with cloud data wipe; hashed login tokens; automatic fallback for online voice. 2.1.0: optional offline/online voice and account cloud sync. 2.0.2: all 231 step photos complete; multilingual UI and dark mode. 2.0.1: rebuilt voice engine with whole-sentence synthesis. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^2\.4\.0：重构「我的厨房」.*$/, en:'2.4.0: Rebuilt My Kitchen and Settings, fixed the Open-source & Commercial License layout; added Cooking Journal (a dedicated page after signing in, with automatic date/time, notes and reflections, plus cloud sync); registration now requires an email verification code, supports password reset, and shows a red error when the two passwords differ; online voice upgraded to Microsoft Edge neural voices with four voices and pitch tuning for a warmer, clearer sound; removed the ineffective high-contrast switch; added online content packs so new recipes, step photos and voice-overs can be hot-updated from the server without rebuilding the APK. 2.3.0: Beginner / Master sections and meal guides; voice-guided first-run tour; renamed to Yuanshao with author credit moved to the end. 2.2.0: update badge and auto-check switch; multi-source downloads, mirror acceleration and resume; rebuilt Settings; privacy policy updated. 2.1.1: account deletion with cloud data wipe; hashed login tokens; automatic fallback for online voice. 2.1.0: optional offline/online voice and account cloud sync. 2.0.2: all 231 step photos complete; multilingual UI and dark mode. 2.0.1: rebuilt voice engine with whole-sentence synthesis. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       /* 注册 / 登录 / 找回密码 */
       {re:/^注册$/, en:'Register', tw:'註冊'},
-      {re:/^创建掌勺账号$/, en:'Create your Zhangshao account', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^创建源勺账号$/, en:'Create your Yuanshao account', tw:(m,self)=>self.s2t(m[0])},
       {re:/^用邮箱注册，需填写收到的 6 位验证码；邮箱也用于找回密码$/, en:'Register with your email and the 6-digit code we send you; the email is also used to reset your password.', tw:(m,self)=>self.s2t(m[0])},
-      {re:/^欢迎回到掌勺$/, en:'Welcome back to Zhangshao', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^欢迎回到源勺$/, en:'Welcome back to Yuanshao', tw:(m,self)=>self.s2t(m[0])},
       {re:/^登录后可同步收藏、采购清单、自建菜谱与打卡记录$/, en:'Sign in to sync favorites, shopping list, custom recipes and check-ins.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^忘记密码？$/, en:'Forgot password?', tw:'忘記密碼？'},
       {re:/^找回密码$/, en:'Reset password', tw:'找回密碼'},
@@ -4459,7 +4460,7 @@ function applyTheme(){
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   try{ if(typeof NATIVE !== 'undefined' && NATIVE.barTheme) NATIVE.barTheme(dark); }catch(e){}
 }
-/* 本机占用：只统计掌勺自己写在 localStorage 里的数据 */
+/* 本机占用：只统计源勺自己写在 localStorage 里的数据 */
 function storageUsage(){
   let bytes = 0;
   try{
@@ -4515,7 +4516,7 @@ window.__ttsDone = function(){
 window.__ttsErr = function(msg){
   if(!voice.playing) return;
   voice.stop();
-  toast(msg || '语音引擎没起来，完全退出掌勺再开一次试试', 5000);
+  toast(msg || '语音引擎没起来，完全退出源勺再开一次试试', 5000);
 };
 /* 2.4.2：在线语音失败（没网 / 服务器未装模型 / 模型合成失败 / 播放失败）→ 明确提示并停止。
    绝不自动切回离线，也不落到浏览器 speechSynthesis 或 Matcha：在线模式只用服务器已安装的模型。 */
@@ -4594,7 +4595,7 @@ const NATIVE = {
       }
     }catch(e){}
   },
-  /* 2.1：可选在线语音（经掌勺服务器获取；仅用户选「在线」时调用） */
+  /* 2.1：可选在线语音（经源勺服务器获取；仅用户选「在线」时调用） */
   onlineTts(){ try{ return !!(window.ZhuoOnline && window.ZhuoOnline.available && window.ZhuoOnline.available()); }catch(e){ return false; } },
   ttsLang(text){
     if(!/[\u3400-\u9fff]/.test(text)) return 'en';
@@ -5154,7 +5155,7 @@ const TUT = {
       {
         target:'.home-top',
         setup(){ state.view='home'; state.cat='全部'; state.q=''; state.tab=settings.tab||'fav'; },
-        title:{zh:'欢迎来到掌勺', en:'Welcome to Zhangshao'},
+        title:{zh:'欢迎来到源勺', en:'Welcome to Yuanshao'},
         text:{zh:'这里是菜谱首页。顶部可以点「大字」放大字号，也能直接搜菜名或食材，比如搜“五花肉”。下面一行是分类和「随便来一道」，不知道吃什么就让软件帮你选。', en:'This is the recipe home. Tap Big Text at the top to enlarge text, or search by dish or ingredient — try “pork belly”. Below are categories and Surprise Me when you cannot decide.'}
       },
       {
@@ -5191,7 +5192,7 @@ const TUT = {
         target:'.seg',
         setup(){ state.tab='fav'; state.view='mine'; },
         title:{zh:'我的厨房', en:'My Kitchen'},
-        text:{zh:'底部「我的」里，收藏保存喜欢的菜，采购清单自动汇总要买的食材，还能导入自己的拿手菜。登录后还能进入独立的「掌勺成果打卡」页，记录每次下厨的成果与感悟。这里也放设置入口；不登录也完全能用，数据都保存在这台手机里。', en:'In My Kitchen you can keep favorites, collect ingredients in the shopping list and import your own recipes. When signed in, a separate Cooking Journal page records each dish you cook, with notes and reflections. Settings also lives here. No account is needed; your data stays on this phone.'}
+        text:{zh:'底部「我的」里，收藏保存喜欢的菜，采购清单自动汇总要买的食材，还能导入自己的拿手菜。登录后还能进入独立的「源勺成果打卡」页，记录每次下厨的成果与感悟。这里也放设置入口；不登录也完全能用，数据都保存在这台手机里。', en:'In My Kitchen you can keep favorites, collect ingredients in the shopping list and import your own recipes. When signed in, a separate Cooking Journal page records each dish you cook, with notes and reflections. Settings also lives here. No account is needed; your data stays on this phone.'}
       },
       {
         target:'.set-search',
@@ -5203,7 +5204,7 @@ const TUT = {
         target:null,
         setup(){ state.view='home'; state.cat='全部'; state.q=''; state.tab=settings.tab||'fav'; state.limit=60; },
         title:{zh:'默认离线，随时可以重新学习', en:'Offline by default — replay anytime'},
-        text:{zh:'掌勺默认完全离线：菜谱、图片和离线语音都在手机里，飞行模式也能用；只有你主动选择在线语音、登录账号或检查更新时才联网。隐私政策和开源许可见设置底部。以后想再听一遍指引，到「设置 → 显示与语言 → 重新学习一遍新手指引」即可。', en:'Zhangshao is fully offline by default: recipes, photos and offline voice live on the phone and work in airplane mode. It only goes online if you choose online voice, sign in or check for updates. Privacy and license links are at the bottom of Settings. To replay this guide, go to Settings → Display & Language → Relearn the guide.'}
+        text:{zh:'源勺默认完全离线：菜谱、图片和离线语音都在手机里，飞行模式也能用；只有你主动选择在线语音、登录账号或检查更新时才联网。隐私政策和开源许可见设置底部。以后想再听一遍指引，到「设置 → 显示与语言 → 重新学习一遍新手指引」即可。', en:'Yuanshao is fully offline by default: recipes, photos and offline voice live on the phone and work in airplane mode. It only goes online if you choose online voice, sign in or check for updates. Privacy and license links are at the bottom of Settings. To replay this guide, go to Settings → Display & Language → Relearn the guide.'}
       }
     ];
   },
@@ -5298,7 +5299,7 @@ function viewWelcome(){
   let h = '<div class="welcome">';
   if(settings.welcome) h += '<div style="padding:12px 14px 0"><button class="btn ghost sm" data-act="back">'+ico('back',16)+' 返回</button></div>';
   h += '<div class="wl-hero"><div class="wl-logo"><img src="assets/brand.png" alt=""></div>'
-    + '<h2>欢迎用掌勺</h2>'
+    + '<h2>欢迎用源勺</h2>'
     + '<p>' + (BUILTIN.length + custom.length) + ' 道家常菜，一步一图一语音。声音、计时、字大，一个人也能把饭做好。</p></div>';
 
   h += '<div class="wl-sec"><h3>花 20 秒把这两项定好，之后不再打扰你</h3>';
@@ -5306,7 +5307,7 @@ function viewWelcome(){
     + '<b>通知 · 计时到点提醒</b><em>炖煮计时结束响铃 + 通知，切到别的应用也收得到</em></span>'
     + chip(nof) + '</div>';
   h += '<div class="prow" data-act="perm-batt"><span class="pi">'+IC_BATT+'</span><span class="pt">'
-    + '<b>后台运行 · 锁屏计时不断</b><em>把掌勺加进电池优化白名单，锁屏后计时不会被系统掐断</em></span>'
+    + '<b>后台运行 · 锁屏计时不断</b><em>把源勺加进电池优化白名单，锁屏后计时不会被系统掐断</em></span>'
     + chip(bat) + '</div>';
   h += '</div>';
 
@@ -5315,7 +5316,7 @@ function viewWelcome(){
     + '<button class="wl-skip" data-act="perm-done">先这样，直接开始用</button>'
     + '</div>';
 
-  h += '<p class="wl-note">掌勺默认完全离线：菜谱、图、语音全在手机里，飞行模式也能用；只有你主动选在线语音或登录账号时才联网。检查更新默认开启（只查版本号，可随时在设置中关闭），关闭后绝不自动联网。<br>'
+  h += '<p class="wl-note">源勺默认完全离线：菜谱、图、语音全在手机里，飞行模式也能用；只有你主动选在线语音或登录账号时才联网。检查更新默认开启（只查版本号，可随时在设置中关闭），关闭后绝不自动联网。<br>'
     + '做菜时手上沾油，不用点屏幕：按手机侧面的音量键、或者整屏左右滑动就能翻步骤，每一步会自动念给你听。</p>';
   h += '</div>';
   return h;
@@ -5335,7 +5336,7 @@ function viewHome(){
   let h = '';
   h += '<header class="home-top">';
   h +=   '<div class="toprow">';
-  h +=     '<div class="brand"><span class="logo"><img src="assets/brand.png" alt=""></span><span>掌勺</span></div>';
+  h +=     '<div class="brand"><span class="logo"><img src="assets/brand.png" alt=""></span><span>源勺</span></div>';
   h +=     '<button class="pill-btn '+(settings.fs>1?'on':'')+'" data-act="font">'+ico('book',15)+'<span>大字</span></button>';
   h +=   '</div>';
   h +=   '<h1 class="greet serif">'+esc(hourGreet())+'</h1>';
@@ -5813,7 +5814,7 @@ function graphSVG(r){
    - 前端只根据 state.badge 渲染红点 + 文字徽标（不只靠颜色）；
    - 设置页 6 组折叠 + 搜索全部在前端完成，不改原生。
    ========================================================= */
-const APP_VER = '2.4.2';
+const APP_VER = '2.5.0';
 const UPDATE = { state: null };
 function updBadgeOn(){ return !!(UPDATE.state && UPDATE.state.badge && UPDATE.state.latest); }
 function updBadgeLabel(){ return updBadgeOn() ? ('新版本 v' + UPDATE.state.latest) : ''; }
@@ -5905,7 +5906,7 @@ function applySetFilter(){
 function maybeShowUpdateNotice(){
   if(!NATIVE.has() || settings.updNotice || state.view === 'welcome') return;
   settings.updNotice = 1; LS.set('settings', settings);
-  askConfirm('掌勺默认仍然完全离线。\n\n更新检查：从 2.2.0 起，启动或打开设置时会静默查询一次版本号（每 24 小时最多一次、不带账号或设备标识），用来提示新版本红点；可在「设置 → 更新与关于」随时关闭，关闭后绝不自动联网。\n\n镜像加速：开启「使用镜像源加速」时，下载安装包会经过第三方公共镜像代理，对方能看到你的 IP 和下载行为；关闭后只走官方 / GitHub 直连。无论哪个源，安装包都必须通过 SHA-256 校验才会安装。', '去设置', function(){
+  askConfirm('源勺默认仍然完全离线。\n\n更新检查：从 2.2.0 起，启动或打开设置时会静默查询一次版本号（每 24 小时最多一次、不带账号或设备标识），用来提示新版本红点；可在「设置 → 更新与关于」随时关闭，关闭后绝不自动联网。\n\n镜像加速：开启「使用镜像源加速」时，下载安装包会经过第三方公共镜像代理，对方能看到你的 IP 和下载行为；关闭后只走官方 / GitHub 直连。无论哪个源，安装包都必须通过 SHA-256 校验才会安装。', '去设置', function(){
     state.view = 'mine'; state.tab = 'set'; settings.tab = 'set';
     settings.setOpen = Object.assign({}, settings.setOpen || {}, {update: 1});
     LS.set('settings', settings);
@@ -6038,7 +6039,7 @@ window.__contentEvent = function(json){
   }
 };
 
-/* ---------------- 2.4.0 掌勺成果打卡（登录后独立页面） ---------------- */
+/* ---------------- 2.4.0 源勺成果打卡（登录后独立页面） ---------------- */
 function fmtShortTime(ts){
   const dt = new Date(ts * 1000);
   const p2 = n => String(n).padStart(2, '0');
@@ -6098,7 +6099,7 @@ function cloudPushSilent(what){
 function viewJournal(){
   if(!cloudLoggedIn()){
     return '<div class="jr-top"><button class="jr-back" data-act="nav" data-v="mine" aria-label="返回">'+ico('back',19)+'</button>'
-      + '<div class="jr-head"><h1 class="serif">掌勺成果打卡</h1><p>登录后记录每一次下厨的成果与感悟</p></div></div>'
+      + '<div class="jr-head"><h1 class="serif">源勺成果打卡</h1><p>登录后记录每一次下厨的成果与感悟</p></div></div>'
       + '<div class="mine-empty" style="margin-top:22px"><div class="em">'+ico('lock',20)+'</div><b>登录后开启成果打卡</b><p>打卡记录会跟随账号加密同步到云端，换手机也不会丢；不登录时仍可正常使用全部菜谱与离线语音。</p><button class="btn sm" data-act="cloud-login">登录 / 注册</button></div>';
   }
   if(!state.ckDraft) state.ckDraft = { dishId:'', dishName:'', note:'', insight:'' };
@@ -6114,7 +6115,7 @@ function viewJournal(){
   let h = '';
   h += '<div class="jr-top">'
     + '<button class="jr-back" data-act="nav" data-v="mine" aria-label="返回我的厨房">'+ico('back',19)+'</button>'
-    + '<div class="jr-head"><h1 class="serif">掌勺成果打卡</h1><p>记录每一次下厨的成果与感悟</p></div>'
+    + '<div class="jr-head"><h1 class="serif">源勺成果打卡</h1><p>记录每一次下厨的成果与感悟</p></div>'
     + '<span class="jr-sync">'+ico('cloud',12)+' 已登录</span>'
     + '</div>';
   h += '<div class="jr-sum">'
@@ -6181,7 +6182,7 @@ function viewMine(){
     + '</div>'
     + '<button class="mine-journal'+(cloudLogged?'':' locked')+'" data-act="open-journal">'
     + '<span class="mj-ic">'+ico('calendar',19)+'</span>'
-    + '<span class="mj-tx"><b>掌勺成果打卡</b><span>'+journalEntrySummary(cloudLogged)+'</span></span>'
+    + '<span class="mj-tx"><b>源勺成果打卡</b><span>'+journalEntrySummary(cloudLogged)+'</span></span>'
     + '<span class="go">'+ico(cloudLogged?'chevron':'lock',17)+'</span>'
     + '</button>'
     + '</div>';
@@ -6374,7 +6375,7 @@ function viewMine(){
       const last = settings.cloudLast ? new Date(settings.cloudLast * 1000).toLocaleString() : '还没同步过';
       accHtml += it('<div class="set-row"><span class="st"><b>已登录：'+esc(settings.cloudUser)+'</b><span>'+(settings.cloudEmail?esc(settings.cloudEmail)+' · ':'')+'上次同步：'+last+'</span></span></div>', '账号 登录 account');
       accHtml += it('<div class="btnrow" style="margin:2px 0 9px"><button class="btn sm" data-act="cloud-push">上传本机到云端</button><button class="btn ghost sm" data-act="cloud-pull">从云端恢复</button></div>', '同步 上传 恢复 cloud sync');
-      accHtml += it('<button class="set-btn" data-act="open-journal"><b>进入掌勺成果打卡</b><span style="display:block;font-size:.72rem;color:var(--ink3);font-weight:400;margin-top:3px">单独一页，记录每次下厨成果、备注与感悟</span></button>', '打卡 成果 感悟 journal checkin');
+      accHtml += it('<button class="set-btn" data-act="open-journal"><b>进入源勺成果打卡</b><span style="display:block;font-size:.72rem;color:var(--ink3);font-weight:400;margin-top:3px">单独一页，记录每次下厨成果、备注与感悟</span></button>', '打卡 成果 感悟 journal checkin');
       accHtml += it('<button class="set-btn" data-act="cloud-logout">退出登录</button>', '退出 登录 logout');
       accHtml += it('<button class="set-btn danger" data-act="cloud-delete">注销账号并删除云端数据</button>', '注销 删除账号 delete');
       accHtml += it('<p class="set-note">「上传」会把本机的收藏、采购清单、自建菜谱、打卡记录、设置和做菜进度覆盖保存到云端；「恢复」会用云端数据覆盖本机（会先确认）。两边都是整份覆盖、以最后一次上传为准，不合并多端改动。不登录时完全不会联网。</p>', '同步 覆盖 cloud');
@@ -6395,7 +6396,7 @@ function viewMine(){
 
     /* ---------- 6. 更新与关于 ---------- */
     let updHtml = '';
-    updHtml += it('<div class="set-row"><span class="st"><b>掌勺 '+APP_VER+'</b><span>'+recipeTotal+' 道菜 · '+stepTotal+' 步逐步图解 · 默认离线 · 联网功能均为可选</span></span></div>', '版本 关于 version about');
+    updHtml += it('<div class="set-row"><span class="st"><b>源勺 '+APP_VER+'</b><span>'+recipeTotal+' 道菜 · '+stepTotal+' 步逐步图解 · 默认离线 · 联网功能均为可选</span></span></div>', '版本 关于 version about');
     updHtml += it('<button class="set-row" data-act="toggle" data-k="autoUpdate"><span class="st"><b>自动检查更新</b><span>启动或打开设置时静默查一次版本号（每 24 小时最多一次，不带账号或设备标识）；关掉后绝不自动联网</span></span>'+onOff(settings.autoUpdate!==0)+'</button>', '自动 检查 更新 联网 auto update');
     updHtml += it('<button class="set-row" data-act="toggle" data-k="mirrorAccel"><span class="st"><b>使用镜像源加速</b><span>下载更新时优先走国内公共镜像，速度更快，但镜像方能看到你的 IP 和下载行为；关闭后只走官方 / GitHub 直连。所有源都强制 SHA-256 校验</span></span>'+onOff(settings.mirrorAccel!==0)+'</button>', '镜像 加速 源 下载 mirror');
     updHtml += it('<button class="set-row" data-act="check-update"><span class="st"><b>检查更新</b><span>'+esc(updSummary())+'</span></span><span id="updRowBadge">'+(updBadgeOn()?'<span class="ubadge">'+esc(updBadgeLabel())+'</span>':'')+'</span><span class="go">'+ico('chevron',14)+'</span></button>', '检查更新 新版本 红点 update check');
@@ -6405,14 +6406,14 @@ function viewMine(){
       + '<div class="lic-head"><span class="lic-badge">开源 · 非商业免费</span><b>开源与商用授权</b></div>'
       + '<p class="lic-desc">源码公开，欢迎学习、修改和非商业分享；任何商业用途（上架、售卖、内购、广告、随商品分发等）须事先取得项目方的书面同意，详见 LICENSE 与 README。</p>'
       + '<div class="lic-actions">'
-      + '<button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhangshao">项目主页</button>'
-      + '<button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/zhangshao/blob/main/LICENSE">许可协议</button>'
+      + '<button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/yuanshao">项目主页</button>'
+      + '<button class="btn ghost sm" data-act="ext" data-url="https://github.com/hanlaisheng/yuanshao/blob/main/LICENSE">许可协议</button>'
       + '<button class="btn ghost sm" data-act="ext" data-url="' + ZS_SERVER_CFG.privacyUrl + '">隐私政策</button>'
       + '</div>'
       + '<p class="lic-foot">商业授权请通过项目主页联系项目方；未经书面同意，不得用于任何商业用途。</p>'
       + '</div>', '开源 商用 授权 许可 隐私 license privacy');
     updHtml += '<div class="set-item" data-kw="内容包 菜谱 图解 配音 热更新 content pack" id="contentBox">' + contentBoxHtml() + '</div>';
-    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.4.2：在线语音改为只使用服务器上由主人安装并登记的模型，设置页真实显示服务器模型与音色（不再硬编码四音色、不再假装有音色），服务器未安装模型时明确提示；在线朗读失败只提示并停止，不再自动切回离线或浏览器语音；修复超大字体下我的厨房、设置页、做菜模式、成果打卡页的截断、挤压与遮挡。2.4.1：服务端迁移至 api.hls.gt.tc（Altare），修复邮箱验证码、找回密码、在线语音与云同步连接；其余功能与 2.4.0 一致。2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增掌勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Zhangshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.4.2 2.4.1 2.4.0 changelog');
+    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.5.0：品牌正式更名为「源勺」（英文名 Yuanshao），同步更新应用名称、图标文案、官网、截图与文档，GitHub 仓库迁至 hanlaisheng/yuanshao；包名与服务器接口路径保持不变，老用户可直接覆盖升级。2.4.2：在线语音改为只使用服务器上由主人安装并登记的模型，设置页真实显示服务器模型与音色（不再硬编码四音色、不再假装有音色），服务器未安装模型时明确提示；在线朗读失败只提示并停止，不再自动切回离线或浏览器语音；修复超大字体下我的厨房、设置页、做菜模式、成果打卡页的截断、挤压与遮挡。2.4.1：服务端迁移至 api.hls.gt.tc（Altare），修复邮箱验证码、找回密码、在线语音与云同步连接；其余功能与 2.4.0 一致。2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增源勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Yuanshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.5.0 2.4.2 2.4.1 2.4.0 changelog');
     h += grp('update', '更新与关于', 'v' + APP_VER + ' · ' + updSummary(), updHtml);
   }
 
@@ -6569,9 +6570,9 @@ function cloudDlg(mode, prefill){
     + '<button type="button" class="'+(isReg?'on':'')+'" data-cf="register">注册</button>'
     + '</div>';
   const head = isLogin
-    ? '<h3>欢迎回到掌勺</h3><p class="sub">登录后可同步收藏、采购清单、自建菜谱与打卡记录</p>'
+    ? '<h3>欢迎回到源勺</h3><p class="sub">登录后可同步收藏、采购清单、自建菜谱与打卡记录</p>'
     : isReg
-      ? '<h3>创建掌勺账号</h3><p class="sub">用邮箱注册，需填写收到的 6 位验证码；邮箱也用于找回密码</p>'
+      ? '<h3>创建源勺账号</h3><p class="sub">用邮箱注册，需填写收到的 6 位验证码；邮箱也用于找回密码</p>'
       : '<h3>找回密码</h3><p class="sub">输入注册时填写的邮箱，获取 6 位验证码后重设密码</p>';
   let fields = '';
   if(isLogin){
@@ -7004,7 +7005,7 @@ document.addEventListener('click', function(e){
       L.push('', '【小贴士】');
       r.tips.forEach((x,i)=>L.push((i+1) + '. ' + x));
     }
-    L.push('', '—— 来自「掌勺」菜谱');
+    L.push('', '—— 来自「源勺」菜谱');
     copyText(L.join('\n'), '做法已复制，去微信粘贴给家人');
     return;
   }
@@ -7309,7 +7310,7 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'try-voice'){
-    const demo = [{text:'掌勺提醒您：热锅凉油，小火慢炖，做饭没那么难。', label:'试听'}];
+    const demo = [{text:'源勺提醒您：热锅凉油，小火慢炖，做饭没那么难。', label:'试听'}];
     if(!ttsOnlineOn()){ voice.play(demo); return; }
     const go = function(){
       const sel = ttsSelection();
@@ -7460,9 +7461,9 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'export'){
-    const data = {app:'掌勺', v:2, date:new Date().toISOString(), custom:custom, fav:favs, shop:shop, checkins:checkins};
+    const data = {app:'源勺', v:2, date:new Date().toISOString(), custom:custom, fav:favs, shop:shop, checkins:checkins};
     const txt = JSON.stringify(data, null, 2);
-    const name = '掌勺备份-'+new Date().toISOString().slice(0,10)+'.json';
+    const name = '源勺备份-'+new Date().toISOString().slice(0,10)+'.json';
     const saved = NATIVE.save(name, txt);
     if(saved){ toast('备份已存到「'+saved+'」，换手机时用"导入备份"选它就行', 6000); return; }
     const blob = new Blob([txt], {type:'application/json'});

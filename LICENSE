@@ -1,9 +1,9 @@
-掌勺开源许可 1.0（Zhangshao Open Source License 1.0）
+源勺开源许可 1.0（Yuanshao Open Source License 1.0）
 ====================================================
 
 【中文】
 
-感谢你使用、阅读或改进掌勺。本项目源码公开，但“开源”不等于“随便商用”，请先看清下面几条：
+感谢你使用、阅读或改进源勺。本项目源码公开，但“开源”不等于“随便商用”，请先看清下面几条：
 
 一、允许做的事（非商业用途，免费）
 1. 个人学习、研究、自用、家庭使用，复制、运行、修改本软件（含源码、菜谱文字与步骤图）。
@@ -13,7 +13,7 @@
 二、必须遵守的条件
 1. 保留署名：再发布或衍生作品中必须保留本许可文件、版权声明和项目地址，并注明你做了哪些修改。
 2. 衍生作品沿用本许可：你修改后的版本再发布时，同样适用本许可（非商业免费，商用须经权利人书面同意），不得改换成允许商用的许可。
-3. 不得删除或隐藏软件内“关于掌勺 / 开源与商用授权”中的版权与授权说明。
+3. 不得删除或隐藏软件内“关于源勺 / 开源与商用授权”中的版权与授权说明。
 
 三、商业用途须经书面同意（重点）
 任何直接或间接的商业用途，都必须事先取得权利人的书面同意，包括但不限于：
@@ -35,7 +35,7 @@ sherpa-onnx、Matcha-TTS、Vocos、pinyin-pro、segmentit、OpenCC 等第三方�
 
 —————————————————————————————————————
 
-Zhangshao Open Source License 1.0 (English Reference)
+Yuanshao Open Source License 1.0 (English Reference)
 -----------------------------------------------------
 
 This project is open source, but NOT free for commercial use.
@@ -67,5 +67,5 @@ version prevails.
 版权与联系（署名） / Copyright & Contact
 
 Copyright (c) 2026 韩赉圣（GitHub: hanlaisheng）
-项目地址 / Repository: https://github.com/hanlaisheng/zhangshao
-商用申请 / Commercial permission: https://github.com/hanlaisheng/zhangshao/issues
+项目地址 / Repository: https://github.com/hanlaisheng/yuanshao
+商用申请 / Commercial permission: https://github.com/hanlaisheng/yuanshao/issues

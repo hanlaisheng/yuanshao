@@ -33,7 +33,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
 
 /**
- * 掌勺 2.0 内置离线语音。
+ * 源勺 2.0 内置离线语音。
  *
  * 模型：Matcha-TTS（中文 baker，72MB）+ Vocos 22kHz 声码器（51MB），sherpa-onnx 在本机推理，全程不联网。
  *
@@ -224,7 +224,7 @@ public class OfflineTtsEngine {
                     ui.post(new Runnable() {
                         @Override
                         public void run() {
-                            MainActivity.callJs("window.__ttsErr&&window.__ttsErr('语音引擎出错了，完全退出掌勺再开一次')");
+                            MainActivity.callJs("window.__ttsErr&&window.__ttsErr('语音引擎出错了，完全退出源勺再开一次')");
                         }
                     });
                 } finally {

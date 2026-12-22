@@ -14,7 +14,7 @@ import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
 /**
- * 掌勺在线服务的最小 HTTP 客户端。
+ * 源勺在线服务的最小 HTTP 客户端。
  * 站点（hls.gt.tc）前面有一层 JS 校验：首次访问会返回一段带 a/b/c 三个十六进制串的 HTML，
  * 浏览器里由 slowAES 解密出 __test cookie。App 里用 Java 的 AES/CBC/NoPadding 做同一件事，
  * 拿到 cookie 后重试即可。只在用户选择「在线语音 / 账号同步 / 检查更新」时才会联网。

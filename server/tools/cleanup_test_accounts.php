@@ -1,6 +1,6 @@
 <?php
 /**
- * 掌勺服务端 · 清理测试残留账号（2.1.1 新增）
+ * 源勺服务端 · 清理测试残留账号（2.1.1 新增）
  *
  * 作用：删除 username 以 zs_test_ 开头的测试账号，以及它们在 tokens、sync 表里的记录。
  * 默认只统计不删除（dry-run）；确认后加 --apply 才真正删除。
@@ -10,7 +10,7 @@
  *   php cleanup_test_accounts.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --apply
  *
  * ★ 执行 --apply 之前请先用 backup.php 备份一份数据库！
- *   例：php /私有路径/backup.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --out=/私有路径/掌勺备份 --keep=30
+ *   例：php /私有路径/backup.php --db=/站点/zhuoshao/data/zhuoshao.sqlite --out=/私有路径/源勺备份 --keep=30
  */
 
 if (PHP_SAPI !== 'cli') {

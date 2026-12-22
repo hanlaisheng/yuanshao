@@ -1,6 +1,6 @@
 <?php
 /**
- * 掌勺内容包打包工具（CLI，2.4.0）
+ * 源勺内容包打包工具（CLI，2.4.0）
  * 用法：
  *   php server/tools/build_content_pack.php [--version=2026.12.21-1] [--title=...] [--summary=...]
  *   php server/tools/build_content_pack.php --disable=<packId>     # 从清单下线某个内容包（保留文件）

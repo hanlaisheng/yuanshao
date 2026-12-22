@@ -1,4 +1,4 @@
-/* 掌勺 2.0.2 · English UI dictionary (hand-written). Merged into window.ZS_I18N_EN. */
+/* 源勺 2.0.2 · English UI dictionary (hand-written). Merged into window.ZS_I18N_EN. */
 (function(){
   var E = window.ZS_I18N_EN || (window.ZS_I18N_EN = {});
   Object.assign(E, {
@@ -37,7 +37,7 @@
     "先这样，直接开始用":"Skip for now",
     "光线暗或眼花时字更黑、底更亮":"Darker text and a brighter background for dim light or tired eyes",
     "全部菜谱":"All Recipes",
-    "关于掌勺":"About Zhangshao",
+    "关于源勺":"About Yuanshao",
     "关键":"Key tip",
     "内置离线引擎：模型 130MB 装在 App 里，不联网、不用装手机语音包。整句边合成边播，只在标点处换气，不会半句被切掉。目前只支持中文（简体、繁体都能读）。":"Built-in offline engine: a 130 MB model lives inside the app — no internet, no system speech pack needed. Whole sentences are synthesized and played as one, breathing only at punctuation, so nothing gets cut off. Chinese only for now (both Simplified and Traditional work).",
     "分步做法":"Step by Step",
@@ -99,13 +99,13 @@
     "手机放在围裙兜里也能感觉到":"Feel it even in your apron pocket",
     "打开菜谱就念第一步（默认关，省得吵）":"Read step 1 when a recipe opens (off by default)",
     "把家里的拿手菜存进来":"Save your family's signature dishes",
-    "把掌勺加进电池优化白名单，锁屏后计时不会被系统掐断":"Whitelist Zhangshao in battery optimization so timers aren't killed by the system",
+    "把源勺加进电池优化白名单，锁屏后计时不会被系统掐断":"Whitelist Yuanshao in battery optimization so timers aren't killed by the system",
     "把菜谱文字粘进来（自己写的、别处复制的都行）":"Paste recipe text here (written by you or copied from anywhere)",
     "按份量换算":"Adjust servings",
-    "掌勺":"Zhangshao",
-    "掌勺 2.0.2":"Zhangshao 2.0.2",
-    "掌勺不申请联网权限，菜谱、图、语音全在手机里，飞行模式也能用。":"Zhangshao requests no network permission — recipes, photos and voice all live on the phone, and it works in airplane mode.",
-    "掌勺默认完全离线：菜谱、图、语音全在手机里，飞行模式也能用；只有你主动选在线语音或登录账号时才联网。检查更新默认开启（只查版本号，可随时在设置中关闭），关闭后绝不自动联网。":"Zhangshao is offline by default — recipes, photos and voice all live on the phone, and it works in airplane mode. It only goes online when you choose online voice or log in. Update checks are on by default (version number only, can be turned off anytime in Settings); once off, it never goes online automatically.",
+    "源勺":"Yuanshao",
+    "源勺 2.0.2":"Yuanshao 2.0.2",
+    "源勺不申请联网权限，菜谱、图、语音全在手机里，飞行模式也能用。":"Yuanshao requests no network permission — recipes, photos and voice all live on the phone, and it works in airplane mode.",
+    "源勺默认完全离线：菜谱、图、语音全在手机里，飞行模式也能用；只有你主动选在线语音或登录账号时才联网。检查更新默认开启（只查版本号，可随时在设置中关闭），关闭后绝不自动联网。":"Yuanshao is offline by default — recipes, photos and voice all live on the phone, and it works in airplane mode. It only goes online when you choose online voice or log in. Update checks are on by default (version number only, can be turned off anytime in Settings); once off, it never goes online automatically.",
     "搜索结果":"Search Results",
     "支持两种格式：":"Supports two formats:",
     "收藏":"Saved",
@@ -123,7 +123,7 @@
     "本机占用":"Local storage used",
     "权限设置":"Permissions",
     "标准":"Standard",
-    "欢迎用掌勺":"Welcome to Zhangshao",
+    "欢迎用源勺":"Welcome to Yuanshao",
     "正在朗读…":"Reading aloud…",
     "正常":"Normal",
     "步骤流程":"Step Flow",
@@ -205,7 +205,7 @@
     "已关闭自动朗读":"Auto-read turned off",
     "做菜时会念每一步":"Each step will be read while cooking",
     "做菜时不再自动念":"No auto-reading while cooking",
-    "语音引擎没起来，完全退出掌勺再开一次试试":"Voice engine didn't start — fully close Zhangshao and open it again",
+    "语音引擎没起来，完全退出源勺再开一次试试":"Voice engine didn't start — fully close Yuanshao and open it again",
     "语音引擎还没准备好，等两秒再点一次":"Voice engine isn't ready yet — try again in a second",
     "第一次用语音要加载模型，稍等几秒":"Loading the voice model for the first time — one moment",
     "第一次用语音要加载模型，稍等一下":"Loading the voice model for the first time — one moment",
@@ -241,8 +241,8 @@
     "离线内置":"Offline (built-in)",
     "在线联网":"Online",
     "在线语音":"Online voice",
-    "自然中文女声 · 经掌勺服务器获取":"Natural Mandarin female voice · via Zhangshao server",
-    "在线语音由掌勺服务器提供，声音更自然清晰，需要联网；第一次听某一步要下载约 1 秒，之后有缓存几乎秒出。没网或连不上会自动切回离线语音。":"Online voice is served by the Zhangshao server: more natural and clearer, but needs internet. The first time a step is read it downloads for about a second; after that it is cached and near-instant. If you are offline or it cannot connect, it falls back to offline voice automatically.",
+    "自然中文女声 · 经源勺服务器获取":"Natural Mandarin female voice · via Yuanshao server",
+    "在线语音由源勺服务器提供，声音更自然清晰，需要联网；第一次听某一步要下载约 1 秒，之后有缓存几乎秒出。没网或连不上会自动切回离线语音。":"Online voice is served by the Yuanshao server: more natural and clearer, but needs internet. The first time a step is read it downloads for about a second; after that it is cached and near-instant. If you are offline or it cannot connect, it falls back to offline voice automatically.",
     "当前是网页版：在线语音在 App 里最稳，浏览器里可能受跨站限制。":"You are on the web version: online voice works most reliably in the App; browsers may block it cross-site.",
     "账号与云同步（可选）":"Account & Cloud Sync (optional)",
     "不登录也完全能用":"Fully usable without an account",
@@ -256,7 +256,7 @@
     "从云端恢复":"Restore from cloud",
     "退出登录":"Log out",
     "「上传」会把本机的收藏、采购清单、自建菜谱、设置和做菜进度覆盖保存到云端；「恢复」会用云端数据覆盖本机（会先确认）。不登录时完全不会联网。":"Upload overwrites the cloud copy with this phone's favorites, shopping list, custom recipes, settings and cooking progress; Restore overwrites this phone with the cloud copy (after confirmation). Nothing goes online unless you are logged in.",
-    "掌勺 2.1.0":"Zhangshao 2.1.0",
+    "源勺 2.1.0":"Yuanshao 2.1.0",
     "检查更新":"Check for updates",
     "平时不联网，点了才连服务器看有没有新版":"Stays offline until you tap this — then checks for a new version",
     "默认完全离线，数据只存在这台手机上":"Offline by default — data stays on this phone",
@@ -288,8 +288,8 @@
     "读取失败，请检查网络后重试":"Download failed — check your network and try again",
     "网页版直接刷新就是最新版":"On the web version, just refresh to get the latest",
     "网页版暂不支持账号同步，请在 App 里使用":"Cloud sync is available in the App (not in the web version)",
-    "登录掌勺账号":"Log in to Zhangshao",
-    "注册掌勺账号":"Create a Zhangshao account",
+    "登录源勺账号":"Log in to Yuanshao",
+    "注册源勺账号":"Create a Yuanshao account",
     "用户名":"Username",
     "账号":"Account",
     "邮箱":"Email",
@@ -334,7 +334,7 @@
     "继续注销":"Continue",
     "平时不联网，点了才查官方版本接口（连不上再查 GitHub）看有没有新版":"Stays offline until you tap this — then checks the official version service (falls back to GitHub) for a new version",
     "隐私政策":"Privacy Policy",
-    "掌勺 2.1.1":"Zhangshao 2.1.1",
+    "源勺 2.1.1":"Yuanshao 2.1.1",
     "朗读与语音":"Voice & reading",
     "做菜偏好":"Cooking preferences",
     "显示与语言":"Display & language",
@@ -343,7 +343,7 @@
     "未登录 · 访客模式":"Signed out · Guest mode",
     "数据只存在这台手机里，不登录也完全能用":"Your data stays on this phone — everything works without an account",
     "客":"G",
-    "掌勺 2.2.0":"Zhangshao 2.2.0",
+    "源勺 2.2.0":"Yuanshao 2.2.0",
     "在线语音（需联网）":"Online voice (needs network)",
     "离线语音（不联网）":"Offline voice (no network)",
     "云同步已登录":"Cloud sync on",
@@ -463,8 +463,8 @@
   "晚饭不是不吃，而是吃得清淡、吃七分饱，主食减半就好。": "Dinner isn't about skipping food — keep it light, stop at 70% full and halve the staple.",
   "宵夜实在饿可以喝半碗小米粥或一杯温牛奶，别吃烧烤和泡面。": "Really hungry late at night? Have half a bowl of millet congee or warm milk — skip barbecue and instant noodles.",
   "中午吃多了，晚上就选粥或蒸蛋配青菜，给肠胃放个假。": "Ate a lot at lunch? Choose congee or steamed egg with greens for dinner and give your stomach a rest.",
-  "2.3.0：新增「新手入门 / 厨神进阶」两大栏目；新手栏新增蒸大米饭、煮面条、白粥、小米粥、南瓜粥，以及早/午/晚饭搭配指南；厨神栏新增佛跳墙、松鼠鳜鱼、东坡肉、文思豆腐 4 道挑战硬菜（全部配封面与逐步图解）；新增带语音播报的新用户分步指引，右上角可跳过，完成或跳过后不再自动出现，设置里可重新学习；项目更名为 Zhangshao，隐私政策等作者署名移到文末。2.2.0：更新提醒红点与自动检查开关、以后再说忽略；多源下载、国内镜像与镜像开关、断点续传/暂停继续、移动网络二次确认、失败自动换源、SHA-256 强制校验；设置页重构为顶部状态卡 + 6 组折叠 + 搜索 + 大触控区；隐私政策同步更新。2.1.1：新增「注销账号并删除云端数据」与隐私政策；登录令牌改为哈希存库；检查更新先查官方接口、GitHub 兜底；在线语音中途失败不再播半句。2.1.0：可选「离线内置 / 在线联网」语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。": "2.3.0: new Beginner and Master tracks — Beginner adds steamed rice, boiled noodles, plain/millet/pumpkin congee plus breakfast, lunch and dinner guides; Master adds four challenge dishes (Buddha Jumps Over the Wall, Squirrel Mandarin Fish, Dongpo Pork, Wensi Tofu) with covers and step photos; new voice-guided onboarding with top-right Skip, never shown again after finish/skip, replayable in Settings; project renamed to Zhangshao and author credit moved to the end of policies. 2.2.0: update badge with text and auto-check switch, Ignore this version; multi-source downloads, China mirrors with a mirror switch, resumable download / pause & resume, mobile-network confirmation, automatic source failover, mandatory SHA-256 verification; Settings rebuilt with a status card, 6 collapsible groups, search and larger touch targets; Privacy Policy updated. 2.1.1: Delete account & cloud data and Privacy Policy; login tokens stored hashed; Check for updates asks the official service first with GitHub fallback; no half-sentence playback if online voice fails. 2.1.0: optional Offline / Online voice and account cloud sync. 2.0.2: all 231 step photos complete; three languages and dark mode. 2.0.1: rebuilt voice engine — whole sentences, no cut-offs."
+  "2.3.0：新增「新手入门 / 厨神进阶」两大栏目；新手栏新增蒸大米饭、煮面条、白粥、小米粥、南瓜粥，以及早/午/晚饭搭配指南；厨神栏新增佛跳墙、松鼠鳜鱼、东坡肉、文思豆腐 4 道挑战硬菜（全部配封面与逐步图解）；新增带语音播报的新用户分步指引，右上角可跳过，完成或跳过后不再自动出现，设置里可重新学习；项目更名为 Yuanshao，隐私政策等作者署名移到文末。2.2.0：更新提醒红点与自动检查开关、以后再说忽略；多源下载、国内镜像与镜像开关、断点续传/暂停继续、移动网络二次确认、失败自动换源、SHA-256 强制校验；设置页重构为顶部状态卡 + 6 组折叠 + 搜索 + 大触控区；隐私政策同步更新。2.1.1：新增「注销账号并删除云端数据」与隐私政策；登录令牌改为哈希存库；检查更新先查官方接口、GitHub 兜底；在线语音中途失败不再播半句。2.1.0：可选「离线内置 / 在线联网」语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。": "2.3.0: new Beginner and Master tracks — Beginner adds steamed rice, boiled noodles, plain/millet/pumpkin congee plus breakfast, lunch and dinner guides; Master adds four challenge dishes (Buddha Jumps Over the Wall, Squirrel Mandarin Fish, Dongpo Pork, Wensi Tofu) with covers and step photos; new voice-guided onboarding with top-right Skip, never shown again after finish/skip, replayable in Settings; project renamed to Yuanshao and author credit moved to the end of policies. 2.2.0: update badge with text and auto-check switch, Ignore this version; multi-source downloads, China mirrors with a mirror switch, resumable download / pause & resume, mobile-network confirmation, automatic source failover, mandatory SHA-256 verification; Settings rebuilt with a status card, 6 collapsible groups, search and larger touch targets; Privacy Policy updated. 2.1.1: Delete account & cloud data and Privacy Policy; login tokens stored hashed; Check for updates asks the official service first with GitHub fallback; no half-sentence playback if online voice fails. 2.1.0: optional Offline / Online voice and account cloud sync. 2.0.2: all 231 step photos complete; three languages and dark mode. 2.0.1: rebuilt voice engine — whole sentences, no cut-offs."
 });
 })();
 
-Object.assign(window.ZS_I18N_EN || (window.ZS_I18N_EN = {}), {"掌勺 2.3.0":"Zhangshao 2.3.0"});
+Object.assign(window.ZS_I18N_EN || (window.ZS_I18N_EN = {}), {"源勺 2.3.0":"Yuanshao 2.3.0"});

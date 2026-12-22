@@ -1,6 +1,6 @@
 <?php
 /**
- * 掌勺云同步接口（可选功能）
+ * 源勺云同步接口（可选功能）
  * 需要 Authorization: Bearer <token>
  *   GET  sync.php                     → {ok, rev, updated, data}   data 为 JSON 对象或 null
  *   POST sync.php  {data:{...}}       → 覆盖保存，返回 {ok, rev, updated}
@@ -124,7 +124,7 @@ if ($method === 'POST') {
         }
     }
     if ($bad === '' && array_key_exists('checkins', $clean)) {
-        /* 2.4.0：掌勺成果打卡记录（登录后单开一页记录；自动时间 + 自定义备注/感悟） */
+        /* 2.4.0：源勺成果打卡记录（登录后单开一页记录；自动时间 + 自定义备注/感悟） */
         $v = $clean['checkins'];
         if (!zs_is_list($v)) $bad = '成果打卡（checkins）应为列表';
         elseif (count($v) > 1000) $bad = '成果打卡（checkins）数量超过上限';
