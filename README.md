@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://hanlaisheng.github.io/yuanshao/"><b>🌐 项目主页</b></a>　·　
-  <a href="https://github.com/hanlaisheng/yuanshao/releases/latest"><b>⬇️ 下载 Android 安装包（v2.5.0）</b></a>　·　
+  <a href="https://github.com/hanlaisheng/yuanshao/releases/latest"><b>⬇️ 下载 Android 安装包（v2.6.0）</b></a>　·　
   <a href="https://github.com/hanlaisheng/yuanshao/releases"><b>全部版本</b></a>　·　
   <a href="#常见问题"><b>常见问题</b></a>
 </p>
@@ -15,8 +15,8 @@
 >
 > 把菜谱、步骤图、计时器和**离线语音**一起装进手机：不联网也能看、能听、能计时，连系统语音包都不用装。**乐意用离线就离线，乐意用联网就联网，乐意注册登录就用账号云同步——全部由你选。**
 
-- 版本：**2.5.0**（**2.5.0 正式更名为「源勺」（英文名 Yuanshao），GitHub 仓库迁至 `hanlaisheng/yuanshao`，官网、截图、图标文案与文档同步更新；包名 `com.zhuoshao.app`、线上接口路径 `/zhuoshao/`、数据库与 keystore 文件名等内部兼容标识保持不变，老用户可直接覆盖升级**；2.0 起内置 Matcha-TTS 中文语音引擎；2.0.2 补全图解、三语言与新版设置页；2.1.0 新增可切换的在线联网语音、可选账号注册登录与云同步、检查更新；2.1.1 新增注销账号并删除云端数据、隐私政策、登录令牌哈希存库、双通道检查更新、在线语音失败不播半句与 7 天缓存；2.2.0 新增更新提醒与自动检查、多源下载/断点续传/镜像/强制 SHA-256、设置页 6 组折叠 + 搜索 + 大触控区；2.3.0 新增「新手入门 / 厨神进阶」两大栏目、蒸米饭/煮面条/熬稀饭与早/午/晚饭指南、带语音的新用户分步指引，项目英文名定为 Yuanshao；2.4.0 重构「我的厨房」与设置页，修复开源与商用授权排版；新增登录后独立一页「源勺成果打卡」；注册改为邮箱验证码、支持找回密码、两次密码不一致报红；在线语音升级为微软 Edge 神经语音（4 音色 + 音调可调）；移除无用的高对比度开关；新增在线内容包，菜谱、图解与配音可经服务器热更新；2.4.1 客户端 API 迁至 Altare `api.hls.gt.tc`，修复邮箱验证码、找回密码、在线语音与云同步连接；**2.4.2 在线语音改为真实读取并调用「服务器主人自行选择安装的语音模型」，未安装模型时明确空态，失败只提示并停止、绝不偷偷回退离线或浏览器语音；修复超大字体的截断、挤压与遮挡**）
-- 内置 60 道家常菜（含新手入门 5 道、厨神进阶 4 道）、271 个步骤**每一步都有步骤图**；另有 3 篇早/午/晚饭搭配指南（`assets/` 共 331 张 jpg：60 张封面 + 271 张步骤图）
+- 版本：**2.6.0**（**2.6.0 全面瘦身 + 重做成果打卡**：APK 从约 165MB 降到约 71MB——离线语音模型权重量化到约 51MB、菜谱图解 331 张全部转 WebP（约 32MB → 16MB）、安装包只保留 arm64-v8a 原生库；App 启动/回前台自动清理已安装或超过 7 天的 `cache/update.apk` 更新包，在线语音缓存设 24MB / 30 天上限；登录后「源勺成果打卡」重做：顶部固定不裁切、新增拍照与相册选图、大图预览、重拍/移除，照片存本机、缩略图随账号同步，仅照片也能打卡；包名 `com.zhuoshao.app`、线上接口路径 `/zhuoshao/` 等内部兼容标识保持不变，老用户可直接覆盖升级**；2.5.0 品牌更名为「源勺」……；2.4.2 在线语音改为真实读取并调用「服务器主人自行选择安装的语音模型」，未安装模型时明确空态，失败只提示并停止、绝不偷偷回退离线或浏览器语音，并修复超大字体截断；其余历史见文末各版本说明）
+- 内置 60 道家常菜（含新手入门 5 道、厨神进阶 4 道）、271 个步骤**每一步都有步骤图**；另有 3 篇早/午/晚饭搭配指南（`assets/` 共 331 张 WebP：60 张封面 + 271 张步骤图，2.6.0 起由 JPG 转为 WebP）
 - 同时提供两种形态：**安卓 App**（`android/`）和**网页版 / PWA**（根目录的 `index.html`）
 - 开源但**非商业免费使用，任何商业用途须事先取得项目方书面同意**（详见 [`LICENSE`](./LICENSE) 与下文「许可与商用授权」）
 - 配套服务端源码在 [`server/`](./server)（PHP + SQLite，可选部署，不部署也不影响离线功能）
@@ -41,17 +41,34 @@
 | 做菜模式 | 全屏大字 + 屏幕常亮；翻到哪一步念到哪一步；步骤倒计时到点响铃 + 震动 |
 | 计时 | 多个计时器并行；App 里交给系统闹钟排程，切后台/锁屏也准点响 |
 | 食材图谱 | 看这道菜和别的菜共用哪些食材 |
-| 语音朗读（可选两种方式） | **离线内置**（默认）：Matcha-TTS + Vocos 约 125MB 模型，纯本地推理、不联网；**在线联网（2.4.2 重做）**：由服务器主人选择安装语音模型（支持 OpenAI 兼容服务如 Kokoro-FastAPI、本机 CLI 如 Piper、或显式登记的 Edge），客户端 `tts.php` 实时读取服务器模型目录，设置页只显示真实已安装的模型与音色，可调音色与音调（由模型能力决定）；首次合成后本机 + 服务器双缓存秒出；**服务器未安装模型时明确提示、不伪造音色；在线失败只提示并停止，不自动切回离线或浏览器语音** |
+| 语音朗读（可选两种方式） | **离线内置**（默认）：Matcha-TTS + Vocos 约 51MB（2.6.0 仅权重量化 + DequantizeLinear 后；量化前约 125MB），纯本地推理、不联网；**在线联网（2.4.2 重做）**：由服务器主人选择安装语音模型（支持 OpenAI 兼容服务如 Kokoro-FastAPI、本机 CLI 如 Piper、或显式登记的 Edge），客户端 `tts.php` 实时读取服务器模型目录，设置页只显示真实已安装的模型与音色，可调音色与音调（由模型能力决定）；首次合成后本机 + 服务器双缓存秒出；**服务器未安装模型时明确提示、不伪造音色；在线失败只提示并停止，不自动切回离线或浏览器语音** |
 | 多语言 | 简体中文 / 繁體中文 / English 随时切换，单选即生效并记住；覆盖界面、60 道菜名与简介、3 篇三餐指南、新手指引、设置页及 2.4.0 新增的成果打卡、注册找回密码、在线音色与内容包文案 |
 | 外观与适老 | 跟随系统 / 浅色 / 深色三档主题；三档字号、语速三档（慢 / 正常 / 快）、试试听；**2.4.0 移除无效的高对比度开关** |
 | 我的厨房（2.4.0 重构） | 顶部账号卡（头像 / 用户名 / 上次同步）+ 4 项统计（菜谱总数、收藏、待采购、打卡）+「源勺成果打卡」入口卡；下方 4 个 tab：收藏、采购清单、导入菜谱、设置；整体简洁大方，360px 窄屏不横向溢出 |
-| 源勺成果打卡（2.4.0 新增） | 登录后从「我的厨房」或做菜最后一步「完成 · 打卡」进入**独立一页**（无底部导航）；自动附带日期时间，选菜品、写备注（≤1000 字）与感悟（≤2000 字）、可拍照/封面快照；3 项统计（累计打卡、打卡菜品、本月打卡）；记录列表按时间倒序、可单条删除；登录状态下保存 / 删除 / 清空自动把整份快照同步云端；不登录也能正常用全部菜谱与离线语音 |
+| 源勺成果打卡（2.6.0 重做） | 登录后从「我的厨房」或做菜最后一步「完成 · 打卡」进入**独立一页**（无底部导航）；顶部毛玻璃栏固定不裁切，返回按钮始终可点；自动附带日期时间，选菜品、写备注（≤1000 字）与感悟（≤2000 字）；**新增拍照与相册选图**（拍照直接调系统相机，不申请存储权限；相册走系统图片选择器），支持成品照预览、放大查看、重拍、从相册更换与移除；原图压缩为 1280px JPEG 存本机 `files/journal_photos/`，同时生成 240px 轻量缩略图随账号同步云端，换手机也能看到照片预览；**只有照片也能打卡**；3 项统计（累计打卡、打卡菜品、本月打卡）；记录按日期分组时间线倒序展示，带照片的记录显示大图与「我的成果」标签；可单条删除（同时删本机照片）；登录状态下保存 / 删除 / 清空自动把整份快照同步云端；不登录也能正常用全部菜谱与离线语音 |
 | 设置页（2.4.0 优化） | 去掉旧顶部大卡，搜索框 + 6 组可折叠分组（朗读与语音、做菜偏好、显示与语言、账号与同步、数据与存储、更新与关于），每组标题带当前状态摘要；内置设置搜索；可点击区域 ≥48dp；深色适配；三语言同步；「显示与语言」组末有「重新学习一遍新手指引」；「更新与关于」里在线内容包与开源商用授权卡排版已修复 |
 | 账号与云同步（可选） | 不注册不登录也完全能用。**2.4.0 注册需邮箱验证码**（6 位数字、10 分钟有效、一次性、60 秒冷却），密码输入两次并实时校验不一致报红；**支持「忘记密码」邮箱验证码找回**，重置后撤销全部旧令牌；登录后在设置页手动「上传本机到云端 / 从云端恢复」，登录状态下保存 / 删除 / 清空打卡也会自动上传整份快照；同步收藏、采购清单、自建菜谱、设置、做菜进度与打卡记录（最多 1000 条，整包 ≤4MB）；可退出登录；App 内可「注销账号并删除云端数据」（两次确认 + 密码校验，云端数据永久删除，本机数据保留） |
 | 在线内容包（2.4.0 新增） | 设置 → 更新与关于 →「检查内容更新」：从服务器读取内容清单，按需下载新菜谱 JSON、步骤图解与配音，逐个校验 SHA-256 后保存到本机；装完离线可用，**不必每次重构 APK**；同 id 菜谱覆盖内置并排在最前；服务器暂未发布内容包时显示空态提示，不影响内置 60 道菜 |
 | 检查更新 | 自动检查（默认开，启动/打开设置时静默只查版本号，24h 最多一次、不带标识、可在设置关闭；关掉后绝不自动联网）+ 手动「检查更新」；有新版本时「我的」顶部横幅 + 设置 tab 小红点 + 设置状态卡与检查更新行「新版本 vX」文字徽标；可「以后再说」忽略该版本，`force_update` 不可忽略；多源下载（官方国内直链 → 国内公共镜像 → GitHub 直连，可关镜像）；Range 断点续传、暂停/继续、换源续下、移动网络二次确认、进度/速度/剩余时间；所有源都强制 **SHA-256** 校验后调起系统安装器 |
 | 隐私与安全 | 2.4.2：在线语音改为「服务器部署方自行选择安装模型」，客户端只调用服务器已登记模型，不内置第三方音色、失败不偷偷回退；2.4.1：`PRIVACY.md` / `privacy.html` / `server/zhuoshao/privacy.html` 同步更新，服务端地址改为 `api.hls.gt.tc / zhuoshao`（Altare 自控服务器）；2.4.0 新增邮箱验证码（仅存 HMAC 哈希、10 分钟 5 次、60 秒冷却）、找回密码、同步快照含打卡（4MB / 16KB / 12KB 上限）、在线内容包、邮件服务商第三方表；正文统一用「项目维护方 / 项目方」，署名只保留文末；登录令牌只存 SHA-256 哈希、密码 bcrypt、重置密码撤销全部旧令牌 |
 | 默认离线 | 菜谱、图片、离线语音全部打包在 App 内。「自动检查更新」默认开启（只查版本号、无标识、24h 最多一次、可在设置关闭）；除此之外只有你主动选择在线语音、登录账号或点检查更新/下载时才联网 |
+
+## 2.6.0 新增（全面瘦身 + 重做成果打卡）
+
+1. **APK 与存储占用大幅下降**：
+   - **离线语音模型量化**：`model-steps-3.onnx` 72.12MB → 36.26MiB，`vocos-22khz-univ.onnx` 51.39MB → 13.09MiB（仅权重量化 int8 + DequantizeLinear，保留原始浮点算子，避免 Android 内置 ONNX Runtime 不支持的 `ConvInteger` / `DynamicQuantizeLinear`）；`assets/tts2` 解包约 50.91MiB、APK 内压缩后 44.11MB；Python sherpa-onnx 与 Android x86_64 模拟器均验证加载/合成通过（`ZhuoShaoVOICE: ready sampleRate=22050`，`probe` 返回 `samples=98875 rate=22050`）；`OfflineTtsEngine` 标记升到 `.unpacked-3`，覆盖升级后旧解包文件会被新模型替换。
+   - **菜谱图解转 WebP**：331 张 JPG（31.90MB）转 WebP（quality 78，16.47MB），`index.html` 与 `sw.js` 内 363 / 282 处引用同步改为 `.webp`，`android/assets/assets` 同步更新。
+   - **只打 arm64-v8a**：`build.ps1` 默认 `-Abis "arm64-v8a"`，不再把 armeabi-v7a 原生库打进包（原生库压缩后约 9.60MB）。
+   - **自动清理缓存与残留**：`MainActivity` 启动与回前台调用 `cleanupStaleCache()`，删除已安装完成（更新包比当前版本旧）或超过 7 天未使用的 `cache/update.apk`（正在授权安装的新包会保留）以及超过 24 小时的旧拍照临时文件；`OnlineTtsPlayer` 在线语音缓存限制为 24MB / 30 天，超出自动清理。
+   - **结果**：APK 由 2.5.0 的 173,318,109 字节（约 165.2MiB）降到 74,469,338 字节（约 71.02MiB）；体积占比：tts2 44.11MB、arm64-v8a 原生库 9.60MB、WebP 图解 16.47MB、其余约 0.84MB。
+2. **登录后「源勺成果打卡」页面重做**：
+   - 顶部改为 sticky 毛玻璃栏，返回键不再被滚出视口；新增咖啡色渐变 hero 卡「好好吃饭，认真记录。」与三格统计（累计打卡 / 打卡菜品 / 本月打卡）。
+   - 表单卡新增「拍下今天的成果」照片区：**拍照**（`<input type="file" accept="image/*" capture="environment">` → `MainActivity` 调系统相机写入新增的 `PhotoProvider` 临时 URI，不申请存储权限）与**从相册选**（系统图片选择器）；选中后可预览，底部提供重拍 / 相册 / 移除胶囊按钮；支持点击放大查看。
+   - 新增 `JournalBridge`（JS 名 `ZhuoJournal`）：`savePhoto(dataUrl,id)` 将 1280px JPEG 存到本机 `files/journal_photos/<id>.jpg`，`deletePhoto(path)` 仅允许删除该目录文件，`clearPhotos()` 清空；同时生成 240px / ≤5200 字符的缩略图 `photo` 随云同步（本机路径 `photoPath` 不上云，`cloudPayload` 会自动剔除；超长条目会优先丢弃缩略图保住文字）。
+   - **仅照片也可打卡**；记录按日期分组，带照片记录显示 16:10 大图与「我的成果」标签；删除单条记录或清空记录会同步删除本机照片。
+3. **版本与缓存**：`APP_VER = 2.6.0`、`AndroidManifest` `versionCode 24` / `versionName 2.6.0`、Service Worker 缓存 `yuanshao-2.6.0`；新 Release 资产名 `yuanshao-2.6.0.apk`（本地构建名 `源勺-2.6.0.apk`）。
+4. **升级兼容**：Android 包名仍为 `com.zhuoshao.app`、签名证书 SHA-256 仍为 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`，2.5.0 及更早版本可直接覆盖安装并保留本地数据；服务器接口不变。
+5. **隐私政策**：补充说明打卡照片原图仅保存在本机应用私有目录，只有缩略图会随账号同步；相机为可选功能（Manifest 声明 `android.hardware.camera` required=false）。
 
 ## 2.5.0 新增（品牌更名为「源勺」/ Yuanshao）
 
@@ -240,7 +257,7 @@
 
 离线引擎（默认）——1.9 的 Piper 小模型 + 82 段预录 mp3 + 系统 TTS 已全部删除，换成：
 
-- **模型**：Matcha-TTS 中文（`model-steps-3.onnx`，72MB）+ Vocos 22kHz 声码器（51MB），sherpa-onnx 在手机上 CPU 推理
+- **模型**：Matcha-TTS 中文（`model-steps-3.onnx`，2.6.0 起权重量化后 36.26MiB，原 72.12MB）+ Vocos 22kHz 声码器（`vocos-22khz-univ.onnx`，量化后 13.09MiB，原 51.39MB），sherpa-onnx 在手机上 CPU 推理
 - **断句**：只在标点处断；第一段在第一个逗号（≥8 字）就断开抢先出声，之后逗号攒够 12 字再断；每段 ≤46 字并强制补句末标点，不吞尾字
 - **不裁静音**：只做 1.2 倍增量和段首尾 3ms 淡入淡出，保留字头气声（"听不清"的主因）
 - **流式播放**：AudioTrack 边算边播；非阻塞写入 + 卡死检测，停止/打断下一轮立刻生效
@@ -336,7 +353,7 @@ android/                   安卓工程（不依赖 Gradle）
     index.html / sw.js   与根目录同步的前端
     assets/                菜谱图片与 i18n 数据（App 内置）
     tts2/                  语音模型：model-steps-3.onnx、vocos-22khz-univ.onnx、词表、FST
-  jniLibs/                 sherpa-onnx / onnxruntime 的 .so（arm64-v8a、armeabi-v7a、x86_64）
+  jniLibs/                 sherpa-onnx / onnxruntime 的 .so（目录含 arm64-v8a、armeabi-v7a、x86_64；2.6.0 起正式包默认只打 arm64-v8a，模拟器测试可用 `-Abis x86_64`）
   res/                     图标、主题、字符串
   tts-tools/               厨房词表构建脚本（pinyin-pro + segmentit）与基础词表
 server/zhuoshao/           可选服务端（PHP + SQLite）：在线语音模型库与目录/合成（tts.php + tts_lib.php，模型由 config.php 的 tts_models 自选登记）、账号注册/邮箱验证码/找回密码/注销（auth.php + mailer.php）、云同步含打卡、在线内容包（content.php + content/）、隐私政策网页、deploy/ 部署迁移文档
@@ -346,10 +363,11 @@ server/tools/              测试账号残留清理、令牌哈希核对、内�
 
 ## 下载安装包
 
-到 [Releases](https://github.com/hanlaisheng/yuanshao/releases) 页面下载最新的 `yuanshao-2.5.0.apk`（约 165MB，arm64-v8a + armeabi-v7a，安卓 5.0 及以上；2.4.2、2.4.1、2.4.0 等旧版也保留在同一页面）。
+到 [Releases](https://github.com/hanlaisheng/yuanshao/releases) 页面下载最新的 `yuanshao-2.6.0.apk`（约 71MB，arm64-v8a，安卓 5.0 及以上；2.5.0、2.4.2 等旧版也保留在同一页面）。
 
-- **2.5.0 安装包**：`yuanshao-2.5.0.apk`（本地构建名 `源勺-2.5.0.apk`），字节数 `173318109`，SHA-256 `9E874E0158538162DCD467F9CC431C5D31DCB62249FAA1DE4EB9B9D2721065C2`（`versionCode 23` / `versionName 2.5.0`，与 2.4.2 同签名证书，可直接覆盖安装并保留数据）。
-- 2.5.0 直接下载：<https://github.com/hanlaisheng/yuanshao/releases/download/v2.5.0/yuanshao-2.5.0.apk>（备用：<https://api.hls.gt.tc/zhuoshao/yuanshao-2.5.0.apk>，需运维先把包放到线上；未放包时 App 会自动用镜像 / GitHub 源）。
+- **2.6.0 安装包**：`yuanshao-2.6.0.apk`（本地构建名 `源勺-2.6.0.apk`），字节数 `74469338`，SHA-256 `5813BF9000A71D480EC7264CC31ECE45632F2F6EBB10F6C7C4CA36AC59443C63`（`versionCode 24` / `versionName 2.6.0`，与 2.5.0 同签名证书 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`，可直接覆盖安装并保留数据）。
+- 2.6.0 直接下载：<https://github.com/hanlaisheng/yuanshao/releases/download/v2.6.0/yuanshao-2.6.0.apk>（备用：<https://api.hls.gt.tc/zhuoshao/yuanshao-2.6.0.apk>，需运维先把包放到线上；未放包时 App 会自动用镜像 / GitHub 源）。
+- 2.5.0 安装包（旧）：`yuanshao-2.5.0.apk`（本地构建名 `源勺-2.5.0.apk`），字节数 `173318109`，SHA-256 `9E874E0158538162DCD467F9CC431C5D31DCB62249FAA1DE4EB9B9D2721065C2`（`versionCode 23` / `versionName 2.5.0`）。
 - 2.4.2 安装包（旧）：`zhangshao-2.4.2.apk`（本地构建文件名 `掌勺-2.4.2.apk`），字节数 `173,314,013`，SHA-256 `77E7A37E9F9DF0912B2E872153C5B7E0BA6C628488BAB361AC48261082EFFBC5`（`versionCode 22` / `versionName 2.4.2`，签名证书 SHA-256 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`，与 2.4.1 同签名，可直接覆盖安装）。
 - 2.4.2 直接下载（旧）：<https://github.com/hanlaisheng/yuanshao/releases/download/v2.4.2/zhangshao-2.4.2.apk>。
 - 2.4.1 安装包（旧）：`zhangshao-2.4.1.apk`，SHA-256 `7FC63AB9C21F291AD8AE0206F3535469AA1D6F921343C39D0EBA48E9B3B60DDA`。
@@ -367,15 +385,15 @@ $env:ZS_KS_PASS  = Read-Host "Keystore 口令" -MaskInput
 $env:ZS_KEY_PASS = Read-Host "Key 口令（与上面相同可留空）" -MaskInput
 .\build.ps1 -Sdk "D:\Android\Sdk" `
             -JavaHome "D:\Java\jdk-17" `
-            -OutName "源勺-2.5.0.apk" `
-            -Abis "arm64-v8a,armeabi-v7a"
+            -OutName "源勺-2.6.0.apk" `
+            -Abis "arm64-v8a"
 Remove-Item Env:ZS_KS_PASS, Env:ZS_KEY_PASS -ErrorAction SilentlyContinue
 ```
 
-- 输出在 `android/` 的上一级目录；`-Abis` 默认 `arm64-v8a,armeabi-v7a`（真机）；只给模拟器测速可传 `x86_64`。
+- 输出在 `android/` 的上一级目录；`-Abis` 默认 `arm64-v8a`（真机主流架构，2.6.0 起不再默认打 armeabi-v7a）；只给 x86_64 模拟器测速可传 `x86_64`。
 - 脚本**不会**再自动生成新密钥：缺少 `android/keystore/zhuoshao.jks` 会直接报错停止，避免签名变化导致老用户无法覆盖安装。`android/keystore/` 已在 `.gitignore` 中。
 - 打包后核对签名证书 SHA-256 必须仍是 `c7858cc085be967a5addfde7c5033ece3830dfc3d4bf49d7be24e0a9b39d517e`。
-- 仓库不带 APK（成品约 160MB，超过 GitHub 单文件 100MB 限制），请按上面步骤自行构建，或从 Releases 下载。
+- 仓库不带 APK（2.6.0 成品约 71MB；更早版本约 160MB），请按上面步骤自行构建，或从 Releases 下载。
 - 改动 `index.html` / `assets/i18n/*` 后记得同步到 `android/assets/`：`index.html`、`sw.js` → `android/assets/`；`assets/i18n/*` → `android/assets/assets/i18n/`。
 
 ## 网页版

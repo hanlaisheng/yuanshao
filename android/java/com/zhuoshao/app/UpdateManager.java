@@ -60,6 +60,13 @@ public class UpdateManager {
     private static boolean sDownloading = false;
     private static ApkDownloader sDownloader = null;
 
+    /** 2.6.0：是否正在检查/下载更新；用于回到前台时判断能否安全清掉已用完的 update.apk */
+    public static boolean isBusy() {
+        synchronized (LOCK) {
+            return sChecking || sDownloading || sDownloader != null;
+        }
+    }
+
     private final Activity act;
     private final Handler ui = new Handler(Looper.getMainLooper());
 

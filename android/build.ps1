@@ -5,9 +5,9 @@
 #   pwsh -File build.ps1 -Sdk "D:\Android\Sdk" -JavaHome "D:\Java\jdk-17" -OutName "源勺-x.y.z.apk"
 param(
   [string]$Sdk      = "D:\Android\Sdk",
-  [string]$JavaHome = "C:\Users\27606\AppData\Local\Temp\zhuoshao-build\jdk17\jdk-17.0.21.1+2",
+  [string]$JavaHome = "D:\Java\jdk-17",
   [string]$OutName  = "源勺-1.0.apk",
-  [string]$Abis   = "arm64-v8a,armeabi-v7a"
+  [string]$Abis   = "arm64-v8a"
 )
 
 $ErrorActionPreference = "Stop"

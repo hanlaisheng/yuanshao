@@ -25,6 +25,10 @@ import java.util.concurrent.Executors;
  */
 public class OnlineTtsPlayer {
 
+    /** 2.6.0：在线语音缓存原来无上限，听多了会越滚越大；现在封顶 24MB，按最久未用清理。 */
+    private static final long CACHE_MAX_BYTES = 24L * 1024 * 1024;
+    private static final long CACHE_MAX_AGE_MS = 30L * 24 * 3600 * 1000;
+
     private final Context ctx;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService pool = Executors.newSingleThreadExecutor();
@@ -103,7 +107,45 @@ public class OnlineTtsPlayer {
             f.delete();
             tmp.renameTo(f);
         }
+        pruneCache(dir);
         return f;
+    }
+
+    /** 清理超过 30 天的旧缓存，并保证目录总大小不超过 24MB */
+    private void pruneCache(File dir) {
+        try {
+            File[] fs = dir.listFiles();
+            if (fs == null || fs.length == 0) return;
+            long now = System.currentTimeMillis();
+            long total = 0;
+            java.util.List<File> keep = new java.util.ArrayList<File>();
+            for (File x : fs) {
+                if (x == null || !x.isFile()) continue;
+                if (x.getName().endsWith(".tmp")) {
+                    if (now - x.lastModified() > 3600 * 1000L) x.delete();
+                    continue;
+                }
+                if (now - x.lastModified() > CACHE_MAX_AGE_MS) {
+                    x.delete();
+                    continue;
+                }
+                keep.add(x);
+                total += x.length();
+            }
+            if (total <= CACHE_MAX_BYTES) return;
+            java.util.Collections.sort(keep, new java.util.Comparator<File>() {
+                @Override
+                public int compare(File a, File b) {
+                    return Long.compare(a.lastModified(), b.lastModified());
+                }
+            });
+            for (File x : keep) {
+                if (total <= CACHE_MAX_BYTES) break;
+                long n = x.length();
+                if (x.delete()) total -= n;
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     @JavascriptInterface

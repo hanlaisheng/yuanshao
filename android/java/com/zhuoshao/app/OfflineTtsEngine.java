@@ -35,7 +35,8 @@ import java.util.concurrent.FutureTask;
 /**
  * 源勺 2.0 内置离线语音。
  *
- * 模型：Matcha-TTS（中文 baker，72MB）+ Vocos 22kHz 声码器（51MB），sherpa-onnx 在本机推理，全程不联网。
+ * 模型：Matcha-TTS（中文 baker，int8 量化后约 37MB）+ Vocos 22kHz 声码器（int8 量化后约 13MB），sherpa-onnx 在本机推理，全程不联网。
+ * 2.6.0：模型由 123MB 压到约 50MB（权重 int8 + DequantizeLinear，兼容内置 ONNX Runtime），并换用 .unpacked-3 标记，升级后自动用新版模型覆盖旧解包文件。
  *
  * 链路：文本 → 按标点断句 → 单线程合成队列（同一时刻只跑一个 generate，引擎本身不是线程安全的）
  *       → 转成 16 位 PCM 进 LRU 缓存 → 播放线程按顺序写 AudioTrack，边算边播。
@@ -53,7 +54,7 @@ public class OfflineTtsEngine {
     private static final String DIR = "tts2";
     private static final String ACOUSTIC = "model-steps-3.onnx";
     private static final String VOCODER = "vocos-22khz-univ.onnx";
-    private static final String MARK = ".unpacked-1";
+    private static final String MARK = ".unpacked-3";
     /** 单段最多 46 字：再长模型容易漏字，再短气口碎 */
     private static final int MAX_SEG = 46;
     /** 第一段的分段门槛：第一个逗号攒够 8 字就断，尽快出声 */

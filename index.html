@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <title>源勺 · 家常菜谱图解</title>
-<link rel="preload" as="image" href="assets/hongshaorou.jpg" />
+<link rel="preload" as="image" href="assets/hongshaorou.webp" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-512.png" />
@@ -783,46 +783,78 @@ html[data-theme="dark"] .guide-steps li b{background:var(--red-soft);color:#F095
 .mine-empty p{font-size:.8rem;line-height:1.65}
 .mine-empty .btn{margin-top:12px}
 
-/* 成果打卡独立页 */
-.jr-top{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 2px}
+/* 成果打卡独立页 · 2.6.0 重构 */
+.jr-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 10px;background:rgba(250,246,239,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(232,218,198,.55)}
 .jr-back{flex:none;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);box-shadow:var(--sh)}
 .jr-head{flex:1;min-width:0}
-.jr-head h1{font-size:1.42rem;line-height:1.25}
-.jr-head p{font-size:.76rem;color:var(--ink3);margin-top:2px}
-.jr-sync{flex:none;font-size:.7rem;color:var(--green);background:var(--green-soft);padding:4px 9px;border-radius:99px;white-space:nowrap}
-.jr-sync.off{color:var(--ink3);background:transparent;border:1px solid var(--line)}
-.jr-sum{margin:14px 18px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(135deg,#3C2A20,#5C3D2B);color:#FBF1E4;border-radius:22px;padding:18px 8px;box-shadow:0 16px 30px -22px rgba(44,26,16,.7)}
-.jr-sum>div{text-align:center;position:relative}
-.jr-sum>div+div::before{content:"";position:absolute;left:0;top:18%;height:64%;width:1px;background:rgba(251,241,228,.16)}
-.jr-sum b{display:block;font-size:1.38rem;line-height:1.2;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-variant-numeric:tabular-nums}
-.jr-sum span{display:block;font-size:.69rem;color:rgba(251,241,228,.64);margin-top:3px}
-.jr-form{margin:14px 18px 0;background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh);border:1px solid var(--line)}
-.jr-form-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.jr-form-h h2{font-size:1rem}
-.jr-now{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;color:var(--gold);background:#FBF3E7;border-radius:99px;padding:5px 9px;white-space:nowrap}
+.jr-kicker{display:block;font-size:.58rem;letter-spacing:.16em;color:var(--gold);font-weight:700;line-height:1.3;margin-bottom:1px}
+.jr-head h1{font-size:1.34rem;line-height:1.25}
+.jr-head p{font-size:.72rem;color:var(--ink3);margin-top:1px;line-height:1.4}
+.jr-sync{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:.66rem;color:var(--green);background:var(--green-soft);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.jr-wrap{max-width:760px;margin:0 auto;padding:14px 18px 0}
+.jr-hero{position:relative;overflow:hidden;border-radius:26px;padding:18px 16px 16px;color:#FBF1E4;background:linear-gradient(135deg,#2D2018 0%,#4B2F21 55%,#6B3C26 100%);box-shadow:0 22px 44px -30px rgba(44,26,16,.8)}
+.jr-hero::before{content:"";position:absolute;right:-46px;top:-64px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,112,.4),rgba(255,176,112,0) 70%);pointer-events:none}
+.jr-hero::after{content:"";position:absolute;left:-52px;bottom:-92px;width:210px;height:210px;border-radius:50%;border:1px solid rgba(255,211,160,.14);pointer-events:none}
+.jr-hero-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jr-hero-tag{display:inline-flex;align-items:center;gap:5px;font-size:.64rem;letter-spacing:.08em;color:#F5C98D;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:4px 9px;border-radius:99px}
+.jr-hero-date{font-size:.68rem;color:rgba(251,241,228,.62);white-space:nowrap}
+.jr-hero-title{position:relative;z-index:1;margin:14px 0 15px;font-size:1.5rem;line-height:1.3;font-weight:600;letter-spacing:.01em}
+.jr-hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jr-hero-stats>div{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.09);border-radius:15px;padding:10px 6px;text-align:center}
+.jr-hero-stats b{display:block;font-size:1.32rem;line-height:1.15;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-variant-numeric:tabular-nums}
+.jr-hero-stats span{display:block;font-size:.65rem;color:rgba(251,241,228,.64);margin-top:3px;line-height:1.35}
+.jr-form{margin-top:14px;background:var(--card);border-radius:24px;padding:18px 16px 16px;box-shadow:0 18px 40px -30px rgba(74,50,30,.4);border:1px solid var(--line)}
+.jr-form-h{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:6px 8px}
+.jr-form-h>div{min-width:0}
+.jr-step{display:block;font-size:.58rem;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:3px;line-height:1.3}
+.jr-form-h h2{font-size:1.08rem;line-height:1.3;white-space:nowrap}
+.jr-now{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;color:var(--gold);background:#FBF3E7;border-radius:99px;padding:5px 9px;white-space:nowrap;margin-top:0}
+.jr-photo{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;border:1px dashed rgba(201,123,54,.45);background:linear-gradient(145deg,#FDF8F0,#F7EDDF);min-height:156px;display:flex;align-items:center;justify-content:center}
+.jr-photo.has{border-style:solid;border-color:var(--line);background:#EFE5D6;min-height:0;aspect-ratio:4/3}
+.jr-photo-img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.jr-photo-empty{padding:16px 14px;text-align:center;width:100%}
+.jr-photo-ic{width:46px;height:46px;border-radius:15px;margin:0 auto 8px;display:grid;place-items:center;background:#fff;color:var(--red);box-shadow:0 10px 20px -14px rgba(188,63,38,.45)}
+.jr-photo-empty b{display:block;font-size:.92rem;color:var(--ink);line-height:1.4}
+.jr-photo-empty span{display:block;font-size:.69rem;color:var(--ink3);margin-top:3px;line-height:1.5}
+.jr-photo-btns{display:flex;gap:8px;margin-top:12px}
+.jr-photo-btn{flex:1;min-width:0;min-height:44px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.82rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px}
+.jr-photo-btn.primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 20px -13px rgba(188,63,38,.6)}
+.jr-photo-actions{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.jr-photo-actions button{pointer-events:auto;min-height:34px;padding:0 11px;border-radius:99px;background:rgba(24,16,11,.66);color:#fff;font-size:.72rem;display:inline-flex;align-items:center;gap:4px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .jr-field{margin-top:12px}
 .jr-field label{display:block;font-size:.78rem;color:var(--ink2);font-weight:600;margin-bottom:5px}
-.jr-field label small{font-weight:400;color:var(--ink3);font-size:.72rem;margin-left:4px}
-.jr-field select,.jr-field textarea,.jr-field input{display:block;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.92rem;line-height:1.6;outline:none;font-family:inherit}
+.jr-field label small{font-weight:400;color:var(--ink3);font-size:.7rem;margin-left:4px}
+.jr-field select,.jr-field textarea,.jr-field input{display:block;width:100%;padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.92rem;line-height:1.6;outline:none;font-family:inherit}
 .jr-field select{min-height:46px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink3) 50%),linear-gradient(135deg,var(--ink3) 50%,transparent 50%);background-position:calc(100% - 17px) 20px,calc(100% - 12px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
-.jr-field textarea{resize:vertical;min-height:74px}
-.jr-field select:focus,.jr-field textarea:focus{border-color:var(--gold)}
-.jr-save{width:100%;margin-top:14px;min-height:48px;border-radius:13px;background:var(--red);color:#fff;font-weight:600;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:6px}
-.jr-list{margin:18px 18px 0}
-.jr-list-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
-.jr-list-h h2{font-size:1.02rem}
-.jr-list-h span{font-size:.74rem;color:var(--ink3)}
-.jr-li{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh);border:1px solid var(--line);margin-bottom:12px}
+.jr-field textarea{resize:vertical;min-height:72px}
+.jr-field select:focus,.jr-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(180,134,59,.1)}
+.jr-save{width:100%;margin-top:15px;min-height:52px;border-radius:15px;background:linear-gradient(135deg,#C5482F,#A63520);color:#fff;font-weight:700;font-size:.96rem;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 14px 28px -16px rgba(188,63,38,.65)}
+.jr-save:active{transform:translateY(1px)}
+.jr-list{margin-top:22px}
+.jr-list-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:4px}
+.jr-list-h h2{font-size:1.08rem;line-height:1.3}
+.jr-count{flex:none;font-size:.7rem;color:var(--ink3);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.jr-day{display:flex;align-items:center;gap:10px;margin:15px 2px 10px;font-size:.72rem;color:var(--ink3);font-weight:500}
+.jr-day::after{content:"";flex:1;height:1px;background:var(--line)}
+.jr-li{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 16px 36px -30px rgba(74,50,30,.5);border:1px solid var(--line);margin-bottom:14px}
+.jr-li-photo{position:relative;background:#EFE5D6;aspect-ratio:16/10;overflow:hidden;cursor:zoom-in}
+.jr-li-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.jr-photo-tag{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:4px;font-size:.64rem;color:#fff;background:rgba(24,16,11,.54);padding:4px 9px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.jr-li-body{padding:14px}
 .jr-li-h{display:flex;align-items:center;gap:11px}
-.jr-thumb{flex:none;width:48px;height:48px;border-radius:13px;object-fit:cover;background:linear-gradient(135deg,#FBF2E6,#F5E5D2)}
+.jr-thumb{flex:none;width:50px;height:50px;border-radius:14px;object-fit:cover;background:linear-gradient(135deg,#FBF2E6,#F5E5D2)}
 .jr-thumb.ph{display:grid;place-items:center;color:var(--gold);font-size:1.1rem;background:linear-gradient(135deg,#FBF2E6,#F5E5D2)}
 .jr-li-t{flex:1;min-width:0}
-.jr-li-t b{display:block;font-size:.96rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jr-li-time{display:flex;align-items:center;gap:4px;font-size:.72rem;color:var(--ink3);margin-top:2px}
-.jr-del{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#C6B4A2}
-.jr-note{font-size:.88rem;color:var(--ink);line-height:1.7;margin-top:10px;white-space:pre-wrap;word-break:break-word}
-.jr-insight{font-size:.84rem;color:var(--ink2);line-height:1.7;margin-top:9px;background:#FBF5EC;border-left:3px solid var(--gold);padding:9px 11px;border-radius:0 11px 11px 0;white-space:pre-wrap;word-break:break-word}
-.jr-insight b{display:block;font-size:.7rem;color:var(--gold);letter-spacing:.08em;margin-bottom:2px;font-weight:700}
+.jr-li-t b{display:block;font-size:1rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.jr-li-time{display:flex;align-items:center;gap:4px;font-size:.7rem;color:var(--ink3);margin-top:2px;line-height:1.4}
+.jr-del{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#C6B4A2;background:transparent}
+.jr-note{font-size:.88rem;color:var(--ink);line-height:1.72;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.jr-insight{font-size:.84rem;color:var(--ink2);line-height:1.7;margin-top:9px;background:#FBF5EC;border-left:3px solid var(--gold);padding:9px 11px;border-radius:0 12px 12px 0;white-space:pre-wrap;word-break:break-word}
+.jr-insight b{display:block;font-size:.66rem;color:var(--gold);letter-spacing:.1em;margin-bottom:2px;font-weight:700}
+.jr-empty{background:var(--card);border:1px dashed var(--line);border-radius:22px;padding:28px 18px;text-align:center;color:var(--ink3)}
+.jr-empty .em{width:48px;height:48px;border-radius:16px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin:0 auto 10px}
+.jr-empty b{display:block;color:var(--ink);font-size:.95rem;font-weight:600;margin-bottom:4px}
+.jr-empty p{font-size:.78rem;line-height:1.65}
 
 /* 账号弹窗与表单校验 */
 .dlg.auth{align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 22px) 14px 18px;overflow-y:auto}
@@ -902,12 +934,19 @@ html[data-theme="dark"] .mine-journal .mj-ic{background:#3B2D22;color:#E7CDA6;bo
 html[data-theme="dark"] .mine-journal.locked{background:var(--card);border-color:var(--line)}
 html[data-theme="dark"] .mine-empty{background:var(--card);border-color:var(--line)}
 html[data-theme="dark"] .mine-empty .em{background:#3A2119;color:#F0957E}
+html[data-theme="dark"] .jr-top{background:rgba(27,22,18,.9);border-bottom-color:rgba(255,255,255,.07)}
 html[data-theme="dark"] .jr-back{background:var(--card);border-color:var(--line)}
-html[data-theme="dark"] .jr-form,html[data-theme="dark"] .jr-li{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .jr-form,html[data-theme="dark"] .jr-li,html[data-theme="dark"] .jr-empty{background:var(--card);border-color:var(--line)}
 html[data-theme="dark"] .jr-now{background:#33281F;color:#E7CDA6}
 html[data-theme="dark"] .jr-field select,html[data-theme="dark"] .jr-field textarea{background:#241C16;border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .jr-insight{background:#30251C;color:#D8C6B4}
 html[data-theme="dark"] .jr-sync{background:#20362A;color:#7FD196}
+html[data-theme="dark"] .jr-photo{background:linear-gradient(145deg,#2D231C,#34271D);border-color:rgba(216,168,96,.28)}
+html[data-theme="dark"] .jr-photo-ic{background:#3A2C21;color:#F0957E;box-shadow:none}
+html[data-theme="dark"] .jr-photo-btn{background:#2B211A;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .jr-photo-btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+html[data-theme="dark"] .jr-thumb.ph{background:#33281F}
+html[data-theme="dark"] .jr-empty .em{background:#3A2119;color:#F0957E}
 html[data-theme="dark"] .dlg-box.auth{background:#241C16}
 html[data-theme="dark"] .cf-tabs{background:#33281F}
 html[data-theme="dark"] .cf-tabs button.on{background:#3D2F25;color:var(--red2)}
@@ -974,17 +1013,24 @@ html[data-fs="3"] .jr-top{flex-wrap:wrap;align-items:flex-start;row-gap:8px}
 html[data-fs="3"] .jr-head{flex:1 1 calc(100% - 56px)}
 html[data-fs="3"] .jr-head h1{line-height:1.3}
 html[data-fs="3"] .jr-sync{white-space:normal;line-height:1.4;order:3}
+html[data-fs="3"] .jr-hero-top{flex-wrap:wrap;row-gap:6px}
+html[data-fs="3"] .jr-hero-title{font-size:1.3rem;line-height:1.4}
+html[data-fs="3"] .jr-hero-stats>div{padding:9px 4px}
+html[data-fs="3"] .jr-hero-stats b{font-size:1.18rem}
+html[data-fs="3"] .jr-hero-stats span{line-height:1.4;margin-top:4px}
 html[data-fs="3"] .jr-form-h{flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;row-gap:8px}
-html[data-fs="3"] .jr-form-h h2{flex:1 1 100%;line-height:1.35}
+html[data-fs="3"] .jr-form-h h2{flex:1 1 100%;line-height:1.35;white-space:normal}
 html[data-fs="3"] .jr-now{white-space:normal;line-height:1.4}
-html[data-fs="3"] .jr-sum>div{padding:0 4px}
-html[data-fs="3"] .jr-sum b{font-size:1.24rem}
-html[data-fs="3"] .jr-sum span{line-height:1.4;margin-top:4px}
+html[data-fs="3"] .jr-photo-btns{flex-direction:column}
+html[data-fs="3"] .jr-photo-btn{width:100%;white-space:normal;line-height:1.3;padding:8px 10px}
+html[data-fs="3"] .jr-photo-actions{flex-wrap:wrap}
 html[data-fs="3"] .jr-li-h{align-items:flex-start}
 html[data-fs="3"] .jr-li-t b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4;word-break:break-word}
 html[data-fs="3"] .jr-li-time{flex-wrap:wrap;line-height:1.45}
 html[data-fs="3"] .jr-field label{line-height:1.45}
 html[data-fs="3"] .jr-field label small{display:inline-block;line-height:1.45}
+html[data-fs="3"] .jr-list-h{flex-wrap:wrap;align-items:flex-start;row-gap:6px}
+html[data-fs="3"] .jr-day{line-height:1.4}
 /* 做菜模式 */
 html[data-fs="3"] .ck-top{padding:10px 14px 6px;gap:8px}
 html[data-fs="3"] .ck-top .who{max-width:36vw;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;overflow:hidden}
@@ -1045,32 +1091,32 @@ html[data-theme="dark"] .tts-model.on .tmi{background:var(--red);color:#fff}
   </div>
 </div>
 <div class="preload" aria-hidden="true">
-  <img src="assets/hongshaorou.jpg" alt="" />
-  <img src="assets/hsr-1.jpg" alt="" />
-  <img src="assets/hsr-2.jpg" alt="" />
-  <img src="assets/hsr-3.jpg" alt="" />
-  <img src="assets/hsr-4.jpg" alt="" />
-  <img src="assets/hsr-5.jpg" alt="" />
-  <img src="assets/hsr-6.jpg" alt="" />
-  <img src="assets/fanqie.jpg" alt="" />
-  <img src="assets/tudousi.jpg" alt="" />
-  <img src="assets/kelejichi.jpg" alt="" />
-  <img src="assets/luyu.jpg" alt="" />
-  <img src="assets/xilanhua.jpg" alt="" />
-  <img src="assets/pidanzhou.jpg" alt="" />
-  <img src="assets/huanggua.jpg" alt="" />
-  <img src="assets/paigutang.jpg" alt="" />
-  <img src="assets/mapodoufu.jpg" alt="" />
-  <img src="assets/fq-1.jpg" alt="" />
-  <img src="assets/fq-2.jpg" alt="" />
-  <img src="assets/fq-3.jpg" alt="" />
-  <img src="assets/fq-4.jpg" alt="" />
-  <img src="assets/fq-5.jpg" alt="" />
-  <img src="assets/kj-1.jpg" alt="" />
-  <img src="assets/kj-2.jpg" alt="" />
-  <img src="assets/kj-3.jpg" alt="" />
-  <img src="assets/kj-4.jpg" alt="" />
-  <img src="assets/kj-5.jpg" alt="" />
+  <img src="assets/hongshaorou.webp" alt="" />
+  <img src="assets/hsr-1.webp" alt="" />
+  <img src="assets/hsr-2.webp" alt="" />
+  <img src="assets/hsr-3.webp" alt="" />
+  <img src="assets/hsr-4.webp" alt="" />
+  <img src="assets/hsr-5.webp" alt="" />
+  <img src="assets/hsr-6.webp" alt="" />
+  <img src="assets/fanqie.webp" alt="" />
+  <img src="assets/tudousi.webp" alt="" />
+  <img src="assets/kelejichi.webp" alt="" />
+  <img src="assets/luyu.webp" alt="" />
+  <img src="assets/xilanhua.webp" alt="" />
+  <img src="assets/pidanzhou.webp" alt="" />
+  <img src="assets/huanggua.webp" alt="" />
+  <img src="assets/paigutang.webp" alt="" />
+  <img src="assets/mapodoufu.webp" alt="" />
+  <img src="assets/fq-1.webp" alt="" />
+  <img src="assets/fq-2.webp" alt="" />
+  <img src="assets/fq-3.webp" alt="" />
+  <img src="assets/fq-4.webp" alt="" />
+  <img src="assets/fq-5.webp" alt="" />
+  <img src="assets/kj-1.webp" alt="" />
+  <img src="assets/kj-2.webp" alt="" />
+  <img src="assets/kj-3.webp" alt="" />
+  <img src="assets/kj-4.webp" alt="" />
+  <img src="assets/kj-5.webp" alt="" />
 </div>
 
 <script src="assets/i18n/en-data.js"></script>
@@ -1092,7 +1138,7 @@ let BUILTIN = [
 {
   id:'hongshaorou', name:'红烧肉', sub:'肥而不腻、入口即化，最经典的那一口',
   cat:'下饭菜', level:2, minutes:90, baseServes:3, calories:1050,
-  cover:'assets/hongshaorou.jpg', tags:['宴客','老人小孩都爱','慢炖','下饭'],
+  cover:'assets/hongshaorou.webp', tags:['宴客','老人小孩都爱','慢炖','下饭'],
   ingredients:[
     {g:'主料', items:[{name:'带皮五花肉', qty:600, unit:'克', note:'挑三层分明的'}]},
     {g:'调料', items:[
@@ -1111,22 +1157,22 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切块浸泡', sec:1200, img:'assets/hsr-1.jpg',
+    {title:'切块浸泡', sec:1200, img:'assets/hsr-1.webp',
      text:'五花肉切成 3 厘米见方的块。切好放进冷水里泡 20 分钟，把血水泡出来，后面才不腥。',
      tip:'块别切太小，2 厘米以下炖完会缩成肉丁、口感发柴；买肉时可以让摊主帮忙烧皮、切块，回家省一半事。'},
-    {title:'冷水焯水', sec:300, img:'assets/hsr-2.jpg',
+    {title:'冷水焯水', sec:300, img:'assets/hsr-2.webp',
      text:'肉块冷水下锅，加 3 片姜、1 汤匙料酒。大火烧开，把浮起来的灰白沫撇干净，水开后煮 3 分钟捞出（从下锅到捞出一共约 5 分钟），用温水冲洗一遍。',
      tip:'一定要冷水下锅——热水下锅血水会锁在肉里，腥味出不来。冲洗也要用温水，冷水一激肉会紧缩变柴。'},
-    {title:'干锅煸出油', sec:480, img:'assets/hsr-3.jpg',
+    {title:'干锅煸出油', sec:480, img:'assets/hsr-3.webp',
      text:'锅烧热不放油，下肉块，中小火慢慢煸 6 到 8 分钟。看到四面微黄、锅底积出一层清亮的猪油，就把肉盛出来，多余的油倒掉。',
      tip:'这一步是"肥而不腻"的关键，别嫌麻烦跳过。倒出来的猪油别扔，炒青菜特别香。'},
-    {title:'炒糖色', sec:180, img:'assets/hsr-4.jpg',
+    {title:'炒糖色', sec:180, img:'assets/hsr-4.webp',
      text:'锅里留一点底油，小火放冰糖，慢慢搅到融化、变成枣红色、冒起细密小泡，立刻把肉倒回去翻炒，让每块肉都裹上糖色。',
      tip:'糖色从"枣红"到"发黑发苦"只有十几秒。看到小泡就下肉，宁可浅一点。第一次做怕失败，可以跳过这步，直接用老抽上色。'},
-    {title:'加水和香料炖', sec:2400, img:'assets/hsr-5.jpg',
+    {title:'加水和香料炖', sec:2400, img:'assets/hsr-5.webp',
      text:'下葱段、姜片、八角、桂皮、香叶，加 1 汤匙料酒、2 汤匙生抽、1 茶匙老抽，倒热水没过肉两指。大火烧开后转最小火，盖盖炖 40 分钟。',
      tip:'必须加热水，中途也别揭盖、别兑冷水。想更软烂就炖到 50 分钟；用砂锅比铁锅更入味。'},
-    {title:'大火收汁', sec:600, img:'assets/hsr-6.jpg',
+    {title:'大火收汁', sec:600, img:'assets/hsr-6.webp',
      text:'开盖转中大火，用铲子不停翻动 8 到 10 分钟，汤汁收到浓稠、能挂在肉上发亮就好了。尝一下咸淡，不够再补一点盐，撒葱花出锅。',
      tip:'收汁要全程盯着，糖分高很容易糊底。汤汁别收太干，留两勺浇米饭是精华。'}
   ],
@@ -1145,7 +1191,7 @@ let BUILTIN = [
 {
   id:'fanqiechaodan', name:'番茄炒蛋', sub:'蛋嫩、番茄出沙，拌饭能吃两碗',
   cat:'快手菜', level:1, minutes:15, baseServes:2, calories:180,
-  cover:'assets/fanqie.jpg', tags:['新手第一道','老人小孩都爱','下饭','10分钟'],
+  cover:'assets/fanqie.webp', tags:['新手第一道','老人小孩都爱','下饭','10分钟'],
   ingredients:[
     {g:'主料', items:[
       {name:'番茄', qty:2, unit:'个', note:'约 400 克，选软熟带沙的'},
@@ -1159,19 +1205,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'打蛋液', sec:0, img:'assets/fq-1.jpg',
+    {title:'打蛋液', sec:0, img:'assets/fq-1.webp',
      text:'鸡蛋打进碗里，加 1 汤匙清水和一小撮盐，用筷子打到看不见成块的蛋清，表面起一层小泡。',
      tip:'加一勺水，炒出来的蛋更嫩更蓬松。这一步比加淀粉管用。'},
-    {title:'番茄去皮切块', sec:0, img:'assets/fq-2.jpg',
+    {title:'番茄去皮切块', sec:0, img:'assets/fq-2.webp',
      text:'番茄顶部划个十字，浇开水烫 30 秒，皮一撕就掉。去皮后切成滚刀块，硬蒂去掉。',
      tip:'去皮口感差很多，值得花这半分钟。不想去皮的话，一定要把硬蒂和籽周围的硬芯去掉。'},
-    {title:'先炒蛋', sec:120, img:'assets/fq-3.jpg',
+    {title:'先炒蛋', sec:120, img:'assets/fq-3.webp',
      text:'热锅倒 2 汤匙油，油热后倒入蛋液，等边缘凝固再用铲子从外往里推成大块，七成熟就盛出来。',
      tip:'蛋一定不要炒老，盛出后余温还会继续加热。锅要够热，蛋才蓬松不粘。'},
-    {title:'再炒番茄', sec:240, img:'assets/fq-4.jpg',
+    {title:'再炒番茄', sec:240, img:'assets/fq-4.webp',
      text:'锅里补 1 汤匙油，下番茄中火炒 3 到 4 分钟，炒到番茄塌下去、渗出红色的汁，加 1 小勺糖和适量盐。',
      tip:'糖不是为了甜，是为了压住番茄的酸、把鲜味提出来。番茄不够熟就多炒 2 分钟。'},
-    {title:'合炒出锅', sec:60, img:'assets/fq-5.jpg',
+    {title:'合炒出锅', sec:60, img:'assets/fq-5.webp',
      text:'把鸡蛋倒回锅里，翻两下让蛋块吸饱汤汁，撒葱花，关火装盘。',
      tip:'想让汤汁多一点，这一步可以加 2 汤匙水略煮 30 秒，拌饭更香。'}
   ],
@@ -1189,7 +1235,7 @@ let BUILTIN = [
 {
   id:'tudousi', name:'青椒土豆丝', sub:'脆爽不粘锅，考验刀工的下饭菜',
   cat:'快手菜', level:2, minutes:15, baseServes:2, calories:220,
-  cover:'assets/tudousi.jpg', tags:['下饭','素菜','快手','爽脆'],
+  cover:'assets/tudousi.webp', tags:['下饭','素菜','快手','爽脆'],
   ingredients:[
     {g:'主料', items:[
       {name:'土豆', qty:2, unit:'个', note:'约 400 克'},
@@ -1204,19 +1250,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切丝', sec:300, img:'assets/td-1.jpg',
+    {title:'切丝', sec:300, img:'assets/td-1.webp',
      text:'土豆去皮，先切 3 毫米薄片，再改刀切成细丝。切得越均匀越好，粗细不匀会有的脆有的烂。',
      tip:'刀工不稳就直接用刨丝器，粗细一致比"手工感"重要得多。'},
-    {title:'泡水去淀粉', sec:300, img:'assets/td-2.jpg',
+    {title:'泡水去淀粉', sec:300, img:'assets/td-2.webp',
      text:'切好的土豆丝用清水抓洗两遍，再泡 5 分钟，水变清就可以了，捞出沥干。',
      tip:'这步不做，土豆丝一定粘锅、发黑、不脆。泡好的水别倒，沉淀出的淀粉可以留着勾芡。'},
-    {title:'爆香', sec:60, img:'assets/td-3.jpg',
+    {title:'爆香', sec:60, img:'assets/td-3.webp',
      text:'锅烧热倒油，冷油下花椒，小火炸出香味后把花椒捞出，再下蒜末和干辣椒段。',
      tip:'花椒炸糊了会苦，看到颜色变深就捞。'},
-    {title:'大火快炒', sec:120, img:'assets/td-4.jpg',
+    {title:'大火快炒', sec:120, img:'assets/td-4.webp',
      text:'转最大火，下土豆丝快速翻炒 1 分钟，再下青椒丝炒 30 秒。',
      tip:'全程大火，锅一定要烧到冒青烟再下菜，这样才"爆"得起来。'},
-    {title:'沿锅边淋醋', sec:30, img:'assets/td-5.jpg',
+    {title:'沿锅边淋醋', sec:30, img:'assets/td-5.webp',
      text:'沿着锅边淋 1 汤匙白醋，加盐翻匀，立刻出锅。',
      tip:'醋沿锅边淋，遇热汽化才香；直接倒进菜里只是酸。早放醋，土豆丝更脆。'}
   ],
@@ -1234,7 +1280,7 @@ let BUILTIN = [
 {
   id:'kelejichi', name:'可乐鸡翅', sub:'不用调酱汁，零失败甜咸口',
   cat:'下饭菜', level:1, minutes:50, baseServes:2, calories:580,
-  cover:'assets/kelejichi.jpg', tags:['新手友好','小孩最爱','一锅出','零失败'],
+  cover:'assets/kelejichi.webp', tags:['新手友好','小孩最爱','一锅出','零失败'],
   ingredients:[
     {g:'主料', items:[
       {name:'鸡翅中', qty:8, unit:'个', note:'约 500 克'},
@@ -1249,19 +1295,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'划刀腌制', sec:900, img:'assets/kj-1.jpg',
+    {title:'划刀腌制', sec:900, img:'assets/kj-1.webp',
      text:'鸡翅两面各斜划两刀，深到见骨。加 1 汤匙料酒、1 汤匙生抽、姜片抓匀，腌 15 分钟。',
      tip:'划刀是为了入味和熟得均匀，别省。腌的时间不够也能做，只是里面会淡一点。'},
-    {title:'焯水擦干', sec:300, img:'assets/kj-2.jpg',
+    {title:'焯水擦干', sec:300, img:'assets/kj-2.webp',
      text:'鸡翅冷水下锅，水开后撇沫煮 2 分钟捞出（从下锅到捞出一共约 5 分钟），用厨房纸把表面水分擦干。',
      tip:'一定要擦干，带水下锅会炸油，溅到手上很疼。'},
-    {title:'煎到金黄', sec:360, img:'assets/kj-3.jpg',
+    {title:'煎到金黄', sec:360, img:'assets/kj-3.webp',
      text:'锅里放一点点油，中小火把鸡翅两面煎到金黄微焦，大约 6 分钟。',
      tip:'煎过的鸡翅皮更香，也不容易煮烂。'},
-    {title:'倒可乐焖', sec:900, img:'assets/kj-4.jpg',
+    {title:'倒可乐焖', sec:900, img:'assets/kj-4.webp',
      text:'倒入可乐没过鸡翅，加 1 汤匙生抽、半茶匙老抽。大火烧开后转中小火，盖盖焖 15 分钟。',
      tip:'不用加水，可乐本身含水量足够。用普通可乐，别用无糖的——无糖可乐加热后会发苦。'},
-    {title:'大火收汁', sec:300, img:'assets/kj-5.jpg',
+    {title:'大火收汁', sec:300, img:'assets/kj-5.webp',
      text:'开盖转大火，翻动鸡翅收汁 4 到 5 分钟，汤汁变浓稠、能裹住鸡翅就好，撒白芝麻出锅。',
      tip:'可乐糖分高，收汁时容易糊，最后 2 分钟要不停翻。'}
   ],
@@ -1279,7 +1325,7 @@ let BUILTIN = [
 {
   id:'qingzhengluyu', name:'清蒸鲈鱼', sub:'大火蒸 8 分钟，鲜到不用放味精',
   cat:'下饭菜', level:2, minutes:25, baseServes:3, calories:170,
-  cover:'assets/luyu.jpg', tags:['宴客','少油','高蛋白','清淡'],
+  cover:'assets/luyu.webp', tags:['宴客','少油','高蛋白','清淡'],
   ingredients:[
     {g:'主料', items:[{name:'鲈鱼', qty:1, unit:'条', note:'500 克左右最好'}]},
     {g:'调料', items:[
@@ -1292,19 +1338,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'处理鱼', sec:300, img:'assets/ly-1.jpg',
+    {title:'处理鱼', sec:300, img:'assets/ly-1.webp',
      text:'鱼去鳞去内脏，把肚子里的黑膜刮干净，鱼身两面各斜划 3 刀，冲洗后擦干。',
      tip:'腹内那层黑膜是腥味的主要来源，一定要刮到发白。'},
-    {title:'垫筷子铺姜', sec:120, img:'assets/ly-2.jpg',
+    {title:'垫筷子铺姜', sec:120, img:'assets/ly-2.webp',
      text:'盘底横放两根筷子或几段葱白，把鱼架在上面，鱼身和鱼肚里各塞几片姜，淋 1 汤匙料酒。',
      tip:'垫起来蒸汽才能在鱼身下循环，受热均匀、底面不会泡在腥水里。'},
-    {title:'大火蒸 8 分钟', sec:600, img:'assets/ly-3.jpg',
+    {title:'大火蒸 8 分钟', sec:600, img:'assets/ly-3.webp',
      text:'锅里水烧到大开，再放鱼进去，盖严大火蒸 8 分钟，关火后再焖 2 分钟。',
      tip:'500 克的鱼蒸 8 分钟，每多 100 克加 1 分钟。蒸过头肉就散了。鱼眼凸出发白、筷子能轻松插透鱼背最厚处就是熟了。'},
-    {title:'倒掉腥水换新葱', sec:60, img:'assets/ly-4.jpg',
+    {title:'倒掉腥水换新葱', sec:60, img:'assets/ly-4.webp',
      text:'把盘子端出来，倒掉盘里的水，拣掉旧的姜片葱段，重新铺上葱丝、姜丝和红椒丝。',
      tip:'盘里那点水是很腥的，别舍不得倒。'},
-    {title:'淋豉油泼热油', sec:120, img:'assets/ly-5.jpg',
+    {title:'淋豉油泼热油', sec:120, img:'assets/ly-5.webp',
      text:'沿盘边淋 3 汤匙蒸鱼豉油，另起小锅把 2 汤匙油烧到冒烟，"刺啦"一声浇在葱丝上。',
      tip:'油一定要烧到冒烟才浇，温度不够激不出香味。豉油沿盘边淋，别直接浇在鱼身上。'}
   ],
@@ -1322,7 +1368,7 @@ let BUILTIN = [
 {
   id:'xilanhua', name:'蒜蓉西兰花', sub:'颜色翠绿、脆嫩不塌，少油也香',
   cat:'清淡少油', level:1, minutes:15, baseServes:2, calories:130,
-  cover:'assets/xilanhua.jpg', tags:['少油','高纤维','老少皆宜','快手'],
+  cover:'assets/xilanhua.webp', tags:['少油','高纤维','老少皆宜','快手'],
   ingredients:[
     {g:'主料', items:[{name:'西兰花', qty:1, unit:'颗', note:'约 400 克'}]},
     {g:'调料', items:[
@@ -1333,19 +1379,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'拆小朵盐水泡', sec:600, img:'assets/xl-1.jpg',
+    {title:'拆小朵盐水泡', sec:600, img:'assets/xl-1.webp',
      text:'西兰花顺着梗切成小朵，放进淡盐水里泡 10 分钟，再冲洗两遍。',
      tip:'盐水能泡出花球缝隙里的小虫和灰。泡的时候压个盘子让它全泡进去。'},
-    {title:'焯水 1 分钟', sec:120, img:'assets/xl-2.jpg',
+    {title:'焯水 1 分钟', sec:120, img:'assets/xl-2.webp',
      text:'水烧开，加半勺盐和几滴油，下西兰花焯 1 分钟，捞出立刻过凉水。',
      tip:'水里加油能锁住绿色，过凉水是保持脆感的关键。别超过 1 分半。'},
-    {title:'炒一半蒜蓉', sec:90, img:'assets/xl-3.jpg',
+    {title:'炒一半蒜蓉', sec:90, img:'assets/xl-3.webp',
      text:'小火，锅里放 1 汤匙油，下一半蒜末慢慢炒到微微发黄、香味出来。',
      tip:'蒜一定要小火炒，大火十秒就焦，焦了发苦。'},
-    {title:'大火合炒', sec:60, img:'assets/xl-4.jpg',
+    {title:'大火合炒', sec:60, img:'assets/xl-4.webp',
      text:'转大火下西兰花，加盐和 1 汤匙蚝油，快速翻炒 30 秒。',
      tip:'西兰花已经断生，回锅只是裹味，别炒久。'},
-    {title:'关火下生蒜', sec:20, img:'assets/xl-5.jpg',
+    {title:'关火下生蒜', sec:20, img:'assets/xl-5.webp',
      text:'关火，把剩下的一半生蒜末倒进去翻匀，出锅。',
      tip:'一半熟蒜一半生蒜，蒜香才有层次，这是饭店的做法。'}
   ],
@@ -1363,7 +1409,7 @@ let BUILTIN = [
 {
   id:'pidanzhou', name:'皮蛋瘦肉粥', sub:'米粒开花、绵滑挂勺，早餐或宵夜都合适',
   cat:'汤羹粥', level:2, minutes:100, baseServes:3, calories:240,
-  cover:'assets/pidanzhou.jpg', tags:['早餐','养胃','老人小孩都爱','一锅出'],
+  cover:'assets/pidanzhou.webp', tags:['早餐','养胃','老人小孩都爱','一锅出'],
   ingredients:[
     {g:'主料', items:[
       {name:'大米', qty:100, unit:'克'},
@@ -1380,22 +1426,22 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'油盐腌米', sec:1800, img:'assets/pd-1.jpg',
+    {title:'油盐腌米', sec:1800, img:'assets/pd-1.webp',
      text:'大米淘洗干净沥干，加 1 汤匙油和一小撮盐拌匀，腌 30 分钟。',
      tip:'油盐腌过的米更容易"开花"，粥才绵滑。这是广式粥铺的做法。'},
-    {title:'大火煮开转小火', sec:3000, img:'assets/pd-2.jpg',
+    {title:'大火煮开转小火', sec:3000, img:'assets/pd-2.webp',
      text:'锅里烧开约 1.5 升水，下米，大火煮 10 分钟，转小火再煮 40 分钟。中途搅两次防粘底。',
      tip:'水一定要一次加够，中途加水粥会澥。用厚底锅或砂锅最不容易糊。'},
-    {title:'腌肉丝', sec:300, img:'assets/pd-3.jpg',
+    {title:'腌肉丝', sec:300, img:'assets/pd-3.webp',
      text:'里脊切细丝，加一小撮盐、少许白胡椒粉和 1 小勺淀粉抓匀，腌 5 分钟。这步趁煮粥的空档做，不额外占时间。',
      tip:'加淀粉是为了让肉丝滑嫩，煮久了也不柴。'},
-    {title:'先下一半皮蛋', sec:600, img:'assets/pd-4.jpg',
+    {title:'先下一半皮蛋', sec:600, img:'assets/pd-4.webp',
      text:'把一半皮蛋切丁下锅，煮 10 分钟，让它化进粥里，粥会变得更稠更香。',
      tip:'皮蛋分两次下，一半增稠、一半保留口感，这是关键。'},
-    {title:'下肉丝和剩下的皮蛋', sec:180, img:'assets/pd-5.jpg',
+    {title:'下肉丝和剩下的皮蛋', sec:180, img:'assets/pd-5.webp',
      text:'转中火，把肉丝抖散下锅，用筷子划开煮 2 分钟，再下剩下的皮蛋丁和姜丝。',
      tip:'肉丝下锅后别猛搅，轻轻划开就散。'},
-    {title:'调味收尾', sec:60, img:'assets/pd-6.jpg',
+    {title:'调味收尾', sec:60, img:'assets/pd-6.webp',
      text:'加盐调味，撒葱花、白胡椒粉，滴几滴香油，关火。',
      tip:'咸淡要尝，皮蛋本身有咸味。粥放凉会变稠，盛出来要趁热。'}
   ],
@@ -1413,7 +1459,7 @@ let BUILTIN = [
 {
   id:'liangbanhuanggua', name:'凉拌黄瓜', sub:'拍开更入味，腌 10 分钟就好',
   cat:'清淡少油', level:1, minutes:25, baseServes:2, calories:60,
-  cover:'assets/huanggua.jpg', tags:['少油','解腻','快手','夏天'],
+  cover:'assets/huanggua.webp', tags:['少油','解腻','快手','夏天'],
   ingredients:[
     {g:'主料', items:[{name:'黄瓜', qty:2, unit:'根'}]},
     {g:'调料', items:[
@@ -1427,16 +1473,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'拍裂切段', sec:120, img:'assets/hg-1.jpg',
+    {title:'拍裂切段', sec:120, img:'assets/hg-1.webp',
      text:'黄瓜洗净，用刀面拍裂，再切成 3 厘米左右的段。',
      tip:'拍裂的断面粗糙，比刀切的更容易吸味，这是凉拌黄瓜好吃的第一个秘密。'},
-    {title:'盐腌杀水', sec:600, img:'assets/hg-2.jpg',
+    {title:'盐腌杀水', sec:600, img:'assets/hg-2.webp',
      text:'加半小勺盐拌匀，静置 10 分钟，把渗出来的水倒掉。',
      tip:'不杀水的话，拌好放一会儿就一盘子汤，味道还越来越淡。'},
-    {title:'调汁', sec:120, img:'assets/hg-3.jpg',
+    {title:'调汁', sec:120, img:'assets/hg-3.webp',
      text:'蒜末、1 汤匙生抽、1 汤匙香醋、半小勺糖、1 茶匙香油、辣椒油，搅匀到糖化开。',
      tip:'糖是提鲜的，不放会觉得"死咸"。'},
-    {title:'拌匀冰镇', sec:300, img:'assets/hg-4.jpg',
+    {title:'拌匀冰镇', sec:300, img:'assets/hg-4.webp',
      text:'把汁倒进黄瓜里抓匀，撒白芝麻，放冰箱冰 5 分钟再吃（想更凉就多冰一会儿）。',
      tip:'现拌现吃，放超过 2 小时就会出水变软。'}
   ],
@@ -1453,7 +1499,7 @@ let BUILTIN = [
 {
   id:'dongguapaigutang', name:'冬瓜排骨汤', sub:'清甜不油，一锅炖好全家喝',
   cat:'汤羹粥', level:1, minutes:65, baseServes:3, calories:450,
-  cover:'assets/paigutang.jpg', tags:['清淡','老人小孩都爱','一锅出','补钙'],
+  cover:'assets/paigutang.webp', tags:['清淡','老人小孩都爱','一锅出','补钙'],
   ingredients:[
     {g:'主料', items:[
       {name:'排骨', qty:500, unit:'克'},
@@ -1467,16 +1513,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'排骨焯水', sec:300, img:'assets/pg-1.jpg',
+    {title:'排骨焯水', sec:300, img:'assets/pg-1.webp',
      text:'排骨冷水下锅，加 2 片姜和 1 汤匙料酒，水开撇净浮沫，煮 3 分钟捞出（含烧开约 5 分钟），用温水冲干净。',
      tip:'冷水下锅才能把血水逼出来，汤才清。'},
-    {title:'炖 40 分钟', sec:2400, img:'assets/pg-2.jpg',
+    {title:'炖 40 分钟', sec:2400, img:'assets/pg-2.webp',
      text:'排骨和剩下的姜片放进锅里，加约 2 升清水，大火烧开后转小火，盖盖炖 40 分钟。',
      tip:'水一次加够，中途加冷水汤会变浑、肉会变柴。'},
-    {title:'下冬瓜再炖 15 分钟', sec:900, img:'assets/pg-3.jpg',
+    {title:'下冬瓜再炖 15 分钟', sec:900, img:'assets/pg-3.webp',
      text:'冬瓜去皮去瓤，切成 1 厘米厚的大片，下锅再炖 15 分钟，到冬瓜变透明、筷子能插透。',
      tip:'冬瓜别切太薄，不然炖到最后就化没了。'},
-    {title:'关火前调味', sec:120, img:'assets/pg-4.jpg',
+    {title:'关火前调味', sec:120, img:'assets/pg-4.webp',
      text:'关火前加盐和枸杞，搅一下焖 2 分钟就好。',
      tip:'盐最后放，排骨更容易炖软，汤也更鲜。'}
   ],
@@ -1494,7 +1540,7 @@ let BUILTIN = [
 {
   id:'mapodoufu', name:'麻婆豆腐', sub:'麻辣鲜香烫，一勺能下半碗饭',
   cat:'下饭菜', level:2, minutes:15, baseServes:2, calories:370,
-  cover:'assets/mapodoufu.jpg', tags:['下饭','川味','快手','重口味'],
+  cover:'assets/mapodoufu.webp', tags:['下饭','川味','快手','重口味'],
   ingredients:[
     {g:'主料', items:[
       {name:'嫩豆腐', qty:400, unit:'克', note:'一盒'},
@@ -1512,19 +1558,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'盐水焯豆腐', sec:180, img:'assets/md-1.jpg',
+    {title:'盐水焯豆腐', sec:180, img:'assets/md-1.webp',
      text:'豆腐切成 2 厘米方块，放进淡盐水里煮 1 分钟（含烧水约 3 分钟），轻轻捞出沥水。',
      tip:'盐水焯过豆腐不易碎，还能去掉豆腥味。'}  ,
-    {title:'炒肉末和豆瓣', sec:180, img:'assets/md-2.jpg',
+    {title:'炒肉末和豆瓣', sec:180, img:'assets/md-2.webp',
      text:'热锅下肉末炒散出油，转小火加豆瓣酱、豆豉、姜蒜末，慢慢炒出红油。',
      tip:'豆瓣酱一定要小火炒，大火会苦。看到油变红才算炒到位。'},
-    {title:'加水煮豆腐', sec:240, img:'assets/md-3.jpg',
+    {title:'加水煮豆腐', sec:240, img:'assets/md-3.webp',
      text:'加一碗水或高汤烧开，下豆腐和 1 汤匙生抽，中火煮 3 分钟。用铲子背轻推，别翻炒。',
      tip:'推的方向要顺着锅边往前推，豆腐才不散。'},
-    {title:'分三次勾芡', sec:120, img:'assets/md-4.jpg',
+    {title:'分三次勾芡', sec:120, img:'assets/md-4.webp',
      text:'淀粉水分 3 次淋进去，每次淋完都轻推匀，等汁变稠再淋下一次。',
      tip:'一次勾芡汁会稀、会澥；分三次才能让汁牢牢挂在豆腐上。'},
-    {title:'撒花椒粉出锅', sec:30, img:'assets/md-5.jpg',
+    {title:'撒花椒粉出锅', sec:30, img:'assets/md-5.webp',
      text:'盛进碗里，撒花椒粉和蒜苗末，趁热吃。',
      tip:'花椒粉最后撒才麻香，下锅炒就没味了。'}
   ],
@@ -1543,7 +1589,7 @@ let BUILTIN = [
 
   id:'liangpi', name:'凉皮', sub:'不用洗面，从调浆到拌好 50 分钟，夏天一碗酸辣开胃',
   cat:'主食', level:2, minutes:50, baseServes:2, calories:620,
-  cover:'assets/liangpi.jpg', tags:['夏天','解暑','免洗面','一次成功'],
+  cover:'assets/liangpi.webp', tags:['夏天','解暑','免洗面','一次成功'],
   ingredients:[
     {g:'面浆', items:[
       {name:'高筋面粉', qty:250, unit:'克', note:'普通中筋也行'},
@@ -1567,19 +1613,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'调面浆', sec:300, img:'assets/lp-0.jpg',
+    {title:'调面浆', sec:300, img:'assets/lp-0.webp',
      text:'面粉、玉米淀粉、盐放进大碗，先加一半水，用筷子朝一个方向搅到没有干粉疙瘩，再把剩下的水倒进去搅匀。搅好的面浆像稀酸奶，筷子提起来能连成一条线往下流。',
      tip:'先少水后补水，疙瘩才少。面浆宁稀不稠：稠了蒸出来发硬、容易裂，稀一点只是皮薄些。'},
-    {title:'静置 20 分钟', sec:1200, img:'assets/lp-3.jpg',
+    {title:'静置 20 分钟', sec:1200, img:'assets/lp-3.webp',
      text:'面浆盖上盖子静置 20 分钟，让面粉把水吃透、气泡消掉。静置完再用勺子搅一遍，把沉在底下的淀粉重新搅起来。',
      tip:'这 20 分钟别省：不静置的面浆蒸出来发黏、不筋道。趁这段时间把黄瓜切丝、豆芽焯好。'},
-    {title:'上锅蒸皮', sec:720, img:'assets/lp-4.jpg',
+    {title:'上锅蒸皮', sec:720, img:'assets/lp-4.webp',
      text:'平底蒸盘刷一层薄油，舀一勺面浆晃匀铺满盘底（约 1.5 毫米厚）。水大开后放进锅里，盖盖大火蒸 2 分钟，看到表面鼓起大泡、整体变半透明就熟了。一张接一张蒸，6 张大约 12 分钟。',
      tip:'每张都要重新刷油。蒸盘别太厚，薄盘传热快。第一张可以试厚薄，太厚就少舀一点浆。'},
-    {title:'揭皮刷油晾凉', sec:300, img:'assets/lp-6.jpg',
+    {title:'揭皮刷油晾凉', sec:300, img:'assets/lp-6.webp',
      text:'取出蒸盘，连盘放在凉水盆里降一下温（约 20 秒），从边上掀起来整张揭下，表面刷一层熟油，平铺在盘子里。后面每张之间都要刷油，才不会粘成一坨。',
      tip:'不刷油叠放，凉了必粘。揭的时候从边上一路掀，别从中间抠。'},
-    {title:'切条调汁', sec:480, img:'assets/lp-5.jpg',
+    {title:'切条调汁', sec:480, img:'assets/lp-5.webp',
      text:'凉皮叠起来切成 1 厘米宽的条。蒜泥加两勺凉水做成蒜水，芝麻酱用温水一点点澥开。碗里放凉皮、黄瓜丝、焯好的豆芽，淋生抽、香醋、盐、糖、蒜水、芝麻酱、辣椒油，拌匀就吃。',
      tip:'醋和辣椒油最后放，早放凉皮会出水变坨。想更筋道可以把面浆里的水减 30 毫升。'}
   ],
@@ -1597,7 +1643,7 @@ let BUILTIN = [
 {
   id:'liancai', name:'凉调莲菜', sub:'脆生生、酸辣爽口，河南人过年必备的一盘',
   cat:'凉菜', level:1, minutes:25, baseServes:3, calories:160,
-  cover:'assets/liancai.jpg', tags:['凉菜','解腻','爽脆','快手'],
+  cover:'assets/liancai.webp', tags:['凉菜','解腻','爽脆','快手'],
   ingredients:[
     {g:'主料', items:[{name:'莲藕', qty:500, unit:'克', note:'选九孔脆藕'}]},
     {g:'小料', items:[
@@ -1615,16 +1661,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切藕泡水', sec:600, img:'assets/lc-1.jpg',
+    {title:'切藕泡水', sec:600, img:'assets/lc-1.webp',
      text:'莲藕削皮，切成 2 毫米厚的薄片，切一片就扔进加了白醋的清水里泡着，全部切完再冲洗一遍。',
      tip:'藕一接触空气就发黑，泡醋水是关键。刀要快、片要薄，厚了不入味也不脆。'},
-    {title:'焯水过凉', sec:120, img:'assets/lc-2.jpg',
+    {title:'焯水过凉', sec:120, img:'assets/lc-2.webp',
      text:'水烧开，加几滴白醋，下藕片焯 1 分钟。看到藕片由白转半透明立刻捞出，放进凉白开（有冰块更好）里过凉，捞出沥干。',
      tip:'焯水时间宁短不长，1 分钟足够；捞出来必须马上过凉水，余温会让藕片变软。'},
-    {title:'炝辣油', sec:180, img:'assets/lc-3.jpg',
+    {title:'炝辣油', sec:180, img:'assets/lc-3.webp',
      text:'蒜末放碗底。锅里放 2 汤匙油，冷油下花椒和干辣椒段，小火炸到辣椒变暗红、香味出来，捞出花椒，把热油"刺啦"泼在蒜末上。',
      tip:'油温别太高，辣椒一黑就发苦。怕辣可以把辣椒剪开去籽。'},
-    {title:'拌匀入味', sec:600, img:'assets/lc-4.jpg',
+    {title:'拌匀入味', sec:600, img:'assets/lc-4.webp',
      text:'藕片里加盐、糖、白醋、香油和做好的蒜辣油，拌匀后尝一下，酸了加糖、淡了加盐。撒香菜段，冷藏 10 分钟更入味。',
      tip:'拌好别马上吃，放 10 分钟味道才进去。现拌现吃也行，就是酸辣味偏表面。'}
   ],
@@ -1642,7 +1688,7 @@ let BUILTIN = [
 {
   id:'doujiao', name:'炸豆角', sub:'外皮起皱、咸香酥脆，当零食当下酒菜都行',
   cat:'下饭菜', level:1, minutes:25, baseServes:3, calories:260,
-  cover:'assets/doujiao.jpg', tags:['下酒','小孩爱','酥脆','素菜'],
+  cover:'assets/doujiao.webp', tags:['下酒','小孩爱','酥脆','素菜'],
   ingredients:[
     {g:'主料', items:[{name:'豆角', qty:400, unit:'克', note:'选细长的四季豆'}]},
     {g:'挂糊', items:[
@@ -1658,16 +1704,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'处理豆角', sec:600, img:'assets/dj-1.jpg',
+    {title:'处理豆角', sec:600, img:'assets/dj-1.webp',
      text:'豆角掐掉两头、撕掉边上的筋，掰成 5 厘米长的段，洗净后摊开彻底晾干，表面一点水都不能有。',
      tip:'带水下油锅会炸得满灶台都是油，也会让糊挂不住。赶时间就用厨房纸一根根擦干。'},
-    {title:'调糊挂糊', sec:300, img:'assets/dj-2.jpg',
+    {title:'调糊挂糊', sec:300, img:'assets/dj-2.webp',
      text:'面粉、玉米淀粉、鸡蛋、盐、五香粉放碗里，加少量水调成能挂住豆角的糊（像浓酸奶）。把豆角倒进去拌匀，每条都裹上薄薄一层。',
      tip:'糊别调太稀，挂不住会脱浆；也别太稠，炸出来皮厚发硬。'},
-    {title:'初炸定型', sec:300, img:'assets/dj-3.jpg',
+    {title:'初炸定型', sec:300, img:'assets/dj-3.webp',
      text:'油烧到六成热（筷子插进去冒小泡），把豆角一条条下锅，中火炸 2 分钟，表面定型、颜色微黄就捞出。豆角多就分两批炸，两批加起来约 5 分钟。',
      tip:'一次别下太多，油温掉了就炸不脆。下锅后先别翻，等定型再动。'},
-    {title:'复炸出锅', sec:120, img:'assets/dj-4.jpg',
+    {title:'复炸出锅', sec:120, img:'assets/dj-4.webp',
      text:'把油温升到八成热（微微冒烟），豆角回锅复炸 40 秒，看到外皮起皱、颜色金黄立刻捞出控油，趁热撒椒盐。',
      tip:'复炸是酥脆的关键，也是把豆角彻底炸熟的一步——豆角没熟会中毒，一定要炸透。'}
   ],
@@ -1685,7 +1731,7 @@ let BUILTIN = [
 {
   id:'suanlabaicai', name:'酸辣白菜', sub:'酸辣脆爽，下锅 5 分钟就出锅',
   cat:'快手菜', level:1, minutes:15, baseServes:3, calories:90,
-  cover:'assets/baicai.jpg', tags:['快手','解腻','素菜','下饭'],
+  cover:'assets/baicai.webp', tags:['快手','解腻','素菜','下饭'],
   ingredients:[
     {g:'主料', items:[{name:'白菜', qty:400, unit:'克', note:'用白菜帮多的部分'}]},
     {g:'小料', items:[
@@ -1704,16 +1750,16 @@ let BUILTIN = [
     {g:'炒用', items:[{name:'食用油', qty:2, unit:'汤匙'}]}
   ],
   steps:[
-    {title:'片白菜', sec:300, img:'assets/bc-1.jpg',
+    {title:'片白菜', sec:300, img:'assets/bc-1.webp',
      text:'白菜帮斜刀片成薄片（斜着切断面大、更容易入味），菜叶用手撕成块，帮和叶分开放。',
      tip:'帮和叶要分开下锅，一起炒的话帮还没熟、叶已经烂了。'},
-    {title:'调碗汁', sec:120, img:'assets/bc-2.jpg',
+    {title:'调碗汁', sec:120, img:'assets/bc-2.webp',
      text:'香醋、生抽、糖、盐、淀粉加 2 汤匙水搅匀备用。',
      tip:'一定要先调好——白菜下锅就是几十秒的事，现调根本来不及，还容易糊锅。'},
-    {title:'爆香', sec:60, img:'assets/bc-3.jpg',
+    {title:'爆香', sec:60, img:'assets/bc-3.webp',
      text:'锅烧热放油，下干辣椒段、蒜片、葱段，小火炒到香味出来、辣椒变红，别炒黑。',
      tip:'油温不要太高，辣椒一黑整锅都苦。'},
-    {title:'大火快炒', sec:150, img:'assets/bc-4.jpg',
+    {title:'大火快炒', sec:150, img:'assets/bc-4.webp',
      text:'转最大火，先下白菜帮翻炒 1 分钟，再下菜叶炒 30 秒，沿锅边倒入碗汁，快速翻匀，汁一浓立刻关火出锅。从下锅到出锅一共约 2 分半。',
      tip:'全程大火、动作要快，炒久了就出水变软。起锅前再补半勺醋，酸味更冲。'}
   ],
@@ -1731,7 +1777,7 @@ let BUILTIN = [
 {
   id:'surou', name:'炸小酥肉', sub:'外酥里嫩，直接吃、下火锅、煮汤都香',
   cat:'下饭菜', level:2, minutes:40, baseServes:4, calories:620,
-  cover:'assets/surou.jpg', tags:['宴客','小孩爱','酥脆','可冷冻'],
+  cover:'assets/surou.webp', tags:['宴客','小孩爱','酥脆','可冷冻'],
   ingredients:[
     {g:'主料', items:[{name:'猪梅花肉', qty:500, unit:'克', note:'带点肥更嫩，五花也行'}]},
     {g:'腌料', items:[
@@ -1752,19 +1798,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切肉腌味', sec:1200, img:'assets/sr-1.jpg',
+    {title:'切肉腌味', sec:1200, img:'assets/sr-1.webp',
      text:'肉切 1 厘米粗、5 厘米长的条，加盐、料酒、姜末、花椒粉抓匀，腌 20 分钟。',
      tip:'顺着纹路切条，别切太细，炸完会缩。腌够时间才不腥。'},
-    {title:'调糊', sec:300, img:'assets/sr-2.jpg',
+    {title:'调糊', sec:300, img:'assets/sr-2.webp',
      text:'红薯淀粉、面粉、鸡蛋、盐放一起，加少量水调成能用筷子挑起、缓慢滴落的糊。',
      tip:'红薯淀粉是酥脆的关键，换成玉米淀粉会硬。糊里加一勺油，炸出来更酥。'},
-    {title:'裹糊', sec:180, img:'assets/sr-3.jpg',
+    {title:'裹糊', sec:180, img:'assets/sr-3.webp',
      text:'把腌好的肉条倒进糊里拌匀，每条都裹上均匀的一层。',
      tip:'肉条下锅前先在糊里滚一下，糊挂得薄才酥。'},
-    {title:'初炸', sec:300, img:'assets/sr-4.jpg',
+    {title:'初炸', sec:300, img:'assets/sr-4.webp',
      text:'油烧到六成热，肉条一条条下锅，中火炸 3 分钟，颜色浅黄、定型就捞出。分两批炸，两批加起来约 5 分钟。',
      tip:'一条条下，别粘连。一次别下太多，油温掉了就吸油。'},
-    {title:'复炸', sec:120, img:'assets/sr-5.jpg',
+    {title:'复炸', sec:120, img:'assets/sr-5.webp',
      text:'油温升到八成热，酥肉回锅炸 40 秒，金黄酥脆立刻捞出控油，趁热撒花椒盐。',
      tip:'复炸时间很短，颜色一深就捞，多 10 秒就老了。'}
   ],
@@ -1782,7 +1828,7 @@ let BUILTIN = [
 {
   id:'furou', name:'腐乳肉', sub:'红亮软糯、腐乳香浓，拌米饭能吃两碗',
   cat:'下饭菜', level:2, minutes:90, baseServes:4, calories:820,
-  cover:'assets/furou.jpg', tags:['宴客','下饭','慢炖','老人小孩都爱'],
+  cover:'assets/furou.webp', tags:['宴客','下饭','慢炖','老人小孩都爱'],
   ingredients:[
     {g:'主料', items:[{name:'带皮五花肉', qty:600, unit:'克'}]},
     {g:'调料', items:[
@@ -1800,19 +1846,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切块焯水', sec:600, img:'assets/fr-1.jpg',
+    {title:'切块焯水', sec:600, img:'assets/fr-1.webp',
      text:'五花肉切 2.5 厘米见方的块，冷水下锅，加料酒和姜片，水开后撇净浮沫，煮 3 分钟捞出（从下锅到捞出一共约 10 分钟），用温水冲洗干净。',
      tip:'冷水下锅才能把血水逼出来。冲洗用温水，冷水一激肉会紧。'},
-    {title:'煸炒出油', sec:480, img:'assets/fr-2.jpg',
+    {title:'煸炒出油', sec:480, img:'assets/fr-2.webp',
      text:'锅里放少量油，下肉块中小火煸 6 分钟，煸到表面微黄、锅底有一层油，把多余的油倒出来。',
      tip:'这一步决定肥而不腻。倒出的猪油留着炒青菜，很香。'},
-    {title:'炒糖色', sec:180, img:'assets/fr-3.jpg',
+    {title:'炒糖色', sec:180, img:'assets/fr-3.webp',
      text:'锅里留底油，放冰糖小火炒化，变成枣红色冒小泡时立刻倒回肉块，快速翻炒让每块都上色。',
      tip:'糖色从枣红到发黑只有十几秒，看到小泡就下肉。怕失败可以跳过，直接用腐乳汁上色。'},
-    {title:'加腐乳焖煮', sec:3000, img:'assets/fr-4.jpg',
+    {title:'加腐乳焖煮', sec:3000, img:'assets/fr-4.webp',
      text:'腐乳连汁压碎，倒进锅里，加生抽、八角、葱姜，倒热水没过肉。大火烧开后转最小火，盖盖焖 50 分钟。',
      tip:'腐乳本身很咸，这一步别加盐。水要一次加够，中途别兑冷水。'},
-    {title:'大火收汁', sec:480, img:'assets/fr-5.jpg',
+    {title:'大火收汁', sec:480, img:'assets/fr-5.webp',
      text:'开盖转中火收汁，不停翻动，汤汁浓稠、能挂在肉上发亮就好了。尝一下咸淡，撒葱花出锅。',
      tip:'收汁要盯着，腐乳含糖容易糊底。汤汁留两勺拌饭是精华。'}
   ],
@@ -1830,7 +1876,7 @@ let BUILTIN = [
 {
   id:'babao', name:'蒸八宝饭', sub:'甜糯油润、果香十足，过年过节的压轴甜品',
   cat:'甜品', level:2, minutes:120, baseServes:6, calories:410,
-  cover:'assets/babao.jpg', tags:['宴客','甜品','节日','小孩最爱'],
+  cover:'assets/babao.webp', tags:['宴客','甜品','节日','小孩最爱'],
   ingredients:[
     {g:'主料', items:[
       {name:'糯米', qty:400, unit:'克'},
@@ -1850,19 +1896,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'泡糯米 40 分钟', sec:2400, img:'assets/bb-1.jpg',
+    {title:'泡糯米 40 分钟', sec:2400, img:'assets/bb-1.webp',
      text:'糯米淘洗干净，用 60 度以上的热水泡 40 分钟（冷水要泡 4 小时以上，天热时放冰箱）。泡到用手指一捻就碎的程度。',
      tip:'热水泡米是给家常做法省时间的：40 分钟就能泡透，不用提前一夜。水温不够就得延长时间。'},
-    {title:'蒸米拌油', sec:1500, img:'assets/bb-2.jpg',
+    {title:'蒸米拌油', sec:1500, img:'assets/bb-2.webp',
      text:'糯米沥干，铺在垫了笼布的蒸屉上，用筷子戳几个孔透气，大火蒸 25 分钟至米粒透明。趁热倒进盆里，加猪油和白糖拌匀。',
      tip:'一定要趁热拌，凉了油和糖裹不匀。猪油是香和亮的关键，介意可以换黄油。'},
-    {title:'摆碗底', sec:480, img:'assets/bb-3.jpg',
+    {title:'摆碗底', sec:480, img:'assets/bb-3.webp',
      text:'碗内壁抹一层油。红枣、蜜枣、桂圆肉、葡萄干、枸杞在碗底摆成喜欢的图案，花纹朝下。',
      tip:'碗底抹油才好脱模。果料摆紧一点，蒸的时候不容易移位。'},
-    {title:'填米和豆沙', sec:420, img:'assets/bb-4.jpg',
+    {title:'填米和豆沙', sec:420, img:'assets/bb-4.webp',
      text:'先铺一层糯米压实，中间挖个坑放红豆沙，再用糯米把豆沙盖住、压平，跟碗口齐平。',
      tip:'一定要压实，中间不留空隙，扣出来才不散。豆沙别放太多，会太甜。'},
-    {title:'复蒸扣盘', sec:2400, img:'assets/bb-5.jpg',
+    {title:'复蒸扣盘', sec:2400, img:'assets/bb-5.webp',
      text:'上锅大火蒸 40 分钟，让果料的甜味渗进米里。取出稍晾 5 分钟，盘子扣在碗上，快速翻转，轻轻取走碗，淋糖桂花。',
      tip:'晾 5 分钟再扣，太烫会散、太凉会粘。扣的时候一手压碗一手托盘，动作要快。'}
   ],
@@ -1880,7 +1926,7 @@ let BUILTIN = [
 ,{
   id:'hulatang', name:'胡辣汤', sub:'河南人的早饭，胡椒的辣从嗓子暖到胃里',
   cat:'汤羹粥', level:3, minutes:120, baseServes:4, calories:230,
-  cover:'assets/hulatang.jpg', tags:['河南','早餐','暖胃','招牌'],
+  cover:'assets/hulatang.webp', tags:['河南','早餐','暖胃','招牌'],
   ingredients:[
     {g:'主料', items:[
       {name:'牛腩或牛腱', qty:300, unit:'克', note:'切小丁，用羊肉也行'},
@@ -1908,19 +1954,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'泡发干货', sec:1800, img:'assets/hlt-1.jpg',
+    {title:'泡发干货', sec:1800, img:'assets/hlt-1.webp',
      text:'木耳、黄花菜、海带丝分别用冷水泡 30 分钟，木耳撕小朵、黄花菜切段、海带切丝，粉条单独用温水泡软。',
      tip:'千万别用开水泡木耳，泡出来发黏不脆。赶时间可以用温水加一点糖，20 分钟也能泡开。'},
-    {title:'和面洗面筋', sec:1800, img:'assets/hlt-2.jpg',
+    {title:'和面洗面筋', sec:1800, img:'assets/hlt-2.webp',
      text:'面粉加 130 毫升水和成偏硬的面团，盖布醒 20 分钟。然后放进清水盆里反复揉洗，水浑了就换，洗到面团变成一小团有弹性的面筋，洗面的水别倒，留着勾芡。',
      tip:'洗出来的面水静置后倒掉上层清水，底下那层淀粉浆就是最传统的勾芡料，比用淀粉更香。面筋揪成小块备用。'},
-    {title:'熬牛肉汤底', sec:2400, img:'assets/hulatang-s3.jpg',
+    {title:'熬牛肉汤底', sec:2400, img:'assets/hulatang-s3.webp',
      text:'牛肉丁冷水下锅焯 3 分钟捞出洗净。锅里加 2 升水，放牛肉、八角、桂皮、姜片、葱段，大火烧开转小火炖 40 分钟，汤色微白。',
      tip:'有牛骨一起炖更香。全程小火，汤才不会浑得发苦。'},
-    {title:'下料煮汤', sec:600, img:'assets/hulatang-s4.jpg',
+    {title:'下料煮汤', sec:600, img:'assets/hulatang-s4.webp',
      text:'汤里下木耳、黄花菜、海带丝、粉条和面筋块，煮 8 到 10 分钟，加 2 汤匙生抽、1 茶匙老抽上色。',
      tip:'粉条最后放也行，煮久了会断。面筋下锅后会吸汤膨胀，汤要留够。'},
-    {title:'勾芡调味', sec:480, img:'assets/hlt-3.jpg',
+    {title:'勾芡调味', sec:480, img:'assets/hlt-3.webp',
      text:'把洗面的淀粉浆搅匀，一手慢慢淋一手快速搅，汤变浓稠能挂勺就停。关小火，下 8 克白胡椒、3 克黑胡椒、2 克花椒粉和盐，搅匀尝味，淋香油出锅。',
      tip:'胡椒一定最后放，早放会失香。勾芡后再撒一把牛肉丁，卖相和口感都更足。喝时按口味加香醋，酸辣才是河南味。'}
   ],
@@ -1938,7 +1984,7 @@ let BUILTIN = [
 {
   id:'yuxiangrousi', name:'鱼香肉丝', sub:'酸甜微辣，没有鱼却有鱼香',
   cat:'下饭菜', level:2, minutes:25, baseServes:2, calories:420,
-  cover:'assets/yuxiangrousi.jpg', tags:['川菜','下饭','酸甜','快手'],
+  cover:'assets/yuxiangrousi.webp', tags:['川菜','下饭','酸甜','快手'],
   ingredients:[
     {g:'主料', items:[
       {name:'猪里脊', qty:300, unit:'克', note:'顺纹切细丝'},
@@ -1967,19 +2013,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切丝上浆', sec:600, img:'assets/yuxiangrousi-s1.jpg',
+    {title:'切丝上浆', sec:600, img:'assets/yuxiangrousi-s1.webp',
      text:'里脊先片成 3 毫米的片，再顺着纹路切细丝。加 1 汤匙生抽、1 汤匙料酒、半个蛋清、1 汤匙淀粉抓匀，最后封一层油，腌 10 分钟。',
      tip:'肉丝别切太细，2 到 3 毫米刚好，太细一下锅就老。腌的时候用手抓到发黏，上浆才牢。'},
-    {title:'调鱼香汁', sec:120, img:'assets/yuxiangrousi-s2.jpg',
+    {title:'调鱼香汁', sec:120, img:'assets/yuxiangrousi-s2.webp',
      text:'小碗里放 1.5 汤匙糖、2 汤匙醋、1 汤匙生抽、1 茶匙淀粉、3 汤匙清水，搅匀备用。木耳、胡萝卜、青椒都切丝。',
      tip:'糖和醋是 1 比 1.3 左右，先尝一口，应该是"甜中带酸、酸里回甜"。这个汁也能做鱼香茄子、鱼香豆腐。'},
-    {title:'滑炒肉丝', sec:120, img:'assets/yuxiangrousi-s3.jpg',
+    {title:'滑炒肉丝', sec:120, img:'assets/yuxiangrousi-s3.webp',
      text:'锅烧到微微冒烟，倒 3 汤匙油滑锅，油温四成热（筷子插进去冒小泡）下肉丝，用铲子快速推散，变白就盛出来。',
      tip:'肉丝下锅别急着翻，等 3 秒定型再推，不然会粘成一团、浆也掉。'},
-    {title:'炒香底料', sec:120, img:'assets/yuxiangrousi-s4.jpg',
+    {title:'炒香底料', sec:120, img:'assets/yuxiangrousi-s4.webp',
      text:'锅里留底油，小火下豆瓣酱和泡椒炒 1 分钟，炒出红油，再下姜蒜末炒香。',
      tip:'豆瓣酱一定要小火炒，大火一糊就发苦。看到油变红亮就对了。'},
-    {title:'合炒收汁', sec:180, img:'assets/yuxiangrousi-s5.jpg',
+    {title:'合炒收汁', sec:180, img:'assets/yuxiangrousi-s5.webp',
      text:'转大火下木耳、胡萝卜、青椒丝炒 1 分钟，倒回肉丝，把鱼香汁再搅一下淋进去，翻匀收稠，撒葱花出锅。',
      tip:'汁下锅后别停手，20 秒就稠了。喜欢汤汁多拌饭的，水可以加到 4 汤匙。'}
   ],
@@ -1996,7 +2042,7 @@ let BUILTIN = [
 {
   id:'gongbaojiding', name:'宫保鸡丁', sub:'荔枝口的酸甜，配一粒脆花生',
   cat:'下饭菜', level:2, minutes:25, baseServes:2, calories:480,
-  cover:'assets/gongbaojiding.jpg', tags:['川菜','下饭','酸甜','宴客'],
+  cover:'assets/gongbaojiding.webp', tags:['川菜','下饭','酸甜','宴客'],
   ingredients:[
     {g:'主料', items:[
       {name:'鸡腿肉', qty:350, unit:'克', note:'去骨，比鸡胸嫩'},
@@ -2023,19 +2069,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切丁腌制', sec:600, img:'assets/gongbaojiding-s1.jpg',
+    {title:'切丁腌制', sec:600, img:'assets/gongbaojiding-s1.webp',
      text:'鸡腿肉切成 1.5 厘米的丁，加生抽、料酒、淀粉、白胡椒粉抓匀，腌 10 分钟。葱白切段，干辣椒剪段抖掉籽。',
      tip:'用鸡腿肉比鸡胸嫩得多，实在买不到鸡腿就用鸡胸，腌的时候多加半勺油。'},
-    {title:'调宫保汁', sec:120, img:'assets/gongbaojiding-s2.jpg',
+    {title:'调宫保汁', sec:120, img:'assets/gongbaojiding-s2.webp',
      text:'糖、醋、生抽、淀粉、清水搅匀。尝一口，应该是明显的甜酸、后味带咸。',
      tip:'这就是川菜里的"荔枝口"。糖醋比例可以按自己口味微调，但别减糖，糖是挂汁的关键。'},
-    {title:'炒鸡丁', sec:180, img:'assets/gongbaojiding-s3.jpg',
+    {title:'炒鸡丁', sec:180, img:'assets/gongbaojiding-s3.webp',
      text:'热锅凉油，油温五成下鸡丁，中大火摊开煎 1 分钟再翻，炒到表面金黄、丁丁分开，盛出。',
      tip:'鸡丁下锅先别动，等底面定型再炒，这样不粘锅也不出水。'},
-    {title:'爆香料', sec:120, img:'assets/gongbaojiding-s4.jpg',
+    {title:'爆香料', sec:120, img:'assets/gongbaojiding-s4.webp',
      text:'锅留底油，小火下花椒和干辣椒，炒到辣椒变暗红、闻到香味（约 40 秒），下姜蒜片和葱白炒香。',
      tip:'辣椒一黑就苦了，颜色变深立刻下一样。怕辣可以把辣椒剪开去籽。'},
-    {title:'合炒挂汁', sec:120, img:'assets/gongbaojiding-s5.jpg',
+    {title:'合炒挂汁', sec:120, img:'assets/gongbaojiding-s5.webp',
      text:'倒回鸡丁转大火，宫保汁搅匀淋入，快速翻炒到汁裹住鸡丁，关火撒花生米，翻两下出锅。',
      tip:'花生米最后放，早放就软了。想更脆可以先用空气炸锅 160 度烤 5 分钟。'}
   ],
@@ -2052,7 +2098,7 @@ let BUILTIN = [
 {
   id:'huiguorou', name:'回锅肉', sub:'肉片卷成灯盏窝，一片能下半碗饭',
   cat:'下饭菜', level:2, minutes:30, baseServes:3, calories:620,
-  cover:'assets/huiguorou.jpg', tags:['川菜','下饭','宴客','肥而不腻'],
+  cover:'assets/huiguorou.webp', tags:['川菜','下饭','宴客','肥而不腻'],
   ingredients:[
     {g:'主料', items:[
       {name:'带皮五花肉', qty:400, unit:'克', note:'肥瘦三层'},
@@ -2073,19 +2119,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'煮肉断生', sec:900, img:'assets/huiguorou-s1.jpg',
+    {title:'煮肉断生', sec:900, img:'assets/huiguorou-s1.webp',
      text:'五花肉整块冷水下锅，加姜片、葱段、料酒、花椒，大火烧开转中火煮 15 分钟，筷子能戳透皮就捞出，晾到不烫手。',
      tip:'煮到七成熟就好，切开中间略带粉色最佳，煮太烂切片会散。捞出来别过冷水，自然放凉肉更紧实。'},
-    {title:'切薄片', sec:180, img:'assets/huiguorou-s2.jpg',
+    {title:'切薄片', sec:180, img:'assets/huiguorou-s2.webp',
      text:'肉块切成 2 毫米左右的薄片，肥瘦连着不要切散。青蒜苗斜刀切段，蒜白和蒜叶分开放。',
      tip:'肉凉一点更好切，太软切不薄。刀要快，一刀到底别来回拉。'},
-    {title:'煸出灯盏窝', sec:300, img:'assets/huiguorou-s3.jpg',
+    {title:'煸出灯盏窝', sec:300, img:'assets/huiguorou-s3.webp',
      text:'锅烧热放一点油，中火下肉片，摊开慢煸 4 到 5 分钟，看到肉片卷起来像小碗、锅底有一层油就好了。',
      tip:'"灯盏窝"是回锅肉的灵魂，卷起来才不腻。煸出的油太多就舀掉一些。'},
-    {title:'炒酱上色', sec:180, img:'assets/huiguorou-s4.jpg',
+    {title:'炒酱上色', sec:180, img:'assets/huiguorou-s4.webp',
      text:'把肉推到锅边，转小火下豆瓣酱、豆豉炒出红油，加甜面酱、白糖、生抽，和肉片一起翻炒均匀。',
      tip:'豆瓣酱一定小火炒，出红油再和肉拌。甜面酱只为增香回甜，一小勺就够。'},
-    {title:'下蒜苗出锅', sec:120, img:'assets/huiguorou-s5.jpg',
+    {title:'下蒜苗出锅', sec:120, img:'assets/huiguorou-s5.webp',
      text:'转大火下蒜白炒 30 秒，再下蒜叶炒 30 秒，叶子刚塌就关火装盘。',
      tip:'蒜苗别炒久，断生带脆才香。没有青蒜可以用青椒或包菜代替。'}
   ],
@@ -2102,7 +2148,7 @@ let BUILTIN = [
 {
   id:'tangculiji', name:'糖醋里脊', sub:'外壳咔嚓脆，酸甜汁挂得亮',
   cat:'下饭菜', level:2, minutes:35, baseServes:3, calories:560,
-  cover:'assets/tangculiji.jpg', tags:['酸甜','小孩爱吃','宴客','炸物'],
+  cover:'assets/tangculiji.webp', tags:['酸甜','小孩爱吃','宴客','炸物'],
   ingredients:[
     {g:'主料', items:[
       {name:'猪里脊', qty:400, unit:'克', note:'切手指粗的条'},
@@ -2127,19 +2173,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切条腌制', sec:600, img:'assets/tangculiji-s1.jpg',
+    {title:'切条腌制', sec:600, img:'assets/tangculiji-s1.webp',
      text:'里脊切成 1.5 厘米粗、8 厘米长的条，加盐、料酒、白胡椒粉抓匀，腌 10 分钟。',
      tip:'顺纹切条，炸完才不散。条别太细，否则一炸就干。'},
-    {title:'调糊挂浆', sec:300, img:'assets/tangculiji-s2.jpg',
+    {title:'调糊挂浆', sec:300, img:'assets/tangculiji-s2.webp',
      text:'玉米淀粉、面粉、1 个鸡蛋加清水调成酸奶状的糊，把肉条放进去抓匀，每条都裹上一层。',
      tip:'糊里加 1 汤匙油，炸出来更酥更亮。糊太稀挂不住，太稠外壳厚。'},
-    {title:'两次复炸', sec:480, img:'assets/tangculiji-s3.jpg',
+    {title:'两次复炸', sec:480, img:'assets/tangculiji-s3.webp',
      text:'油温五成热（筷子插入冒小泡）下肉条，炸 3 分钟定型捞出。油温升到七成，倒回去复炸 1 分钟，金黄酥脆捞出控油。',
      tip:'复炸是脆的关键，别省。两次之间让肉条歇 2 分钟，外壳更挺。'},
-    {title:'熬糖醋汁', sec:180, img:'assets/tangculiji-s4.jpg',
+    {title:'熬糖醋汁', sec:180, img:'assets/tangculiji-s4.webp',
      text:'另起锅，放番茄酱、糖、醋、清水、淀粉，小火边搅边熬，熬到冒大泡、勺背能挂一层就关火。',
      tip:'汁要熬到"起泡变稠"再下肉，稀了会把外壳泡软。'},
-    {title:'快速裹汁', sec:120, img:'assets/tangculiji-s5.jpg',
+    {title:'快速裹汁', sec:120, img:'assets/tangculiji-s5.webp',
      text:'把炸好的肉条倒进锅里，快速翻两下让每条都裹上汁，立刻装盘，撒白芝麻。',
      tip:'裹汁不超过 20 秒，久了就不脆。盘底垫张厨房纸能吸掉多余汁水。'}
   ],
@@ -2156,7 +2202,7 @@ let BUILTIN = [
 {
   id:'hongshaopaigu', name:'红烧排骨', sub:'酱红油亮，一咬脱骨',
   cat:'下饭菜', level:2, minutes:60, baseServes:3, calories:720,
-  cover:'assets/hongshaopaigu.jpg', tags:['宴客','下饭','慢炖','老人小孩都爱'],
+  cover:'assets/hongshaopaigu.webp', tags:['宴客','下饭','慢炖','老人小孩都爱'],
   ingredients:[
     {g:'主料', items:[
       {name:'猪肋排', qty:700, unit:'克', note:'让摊主剁成 5 厘米段'}
@@ -2178,19 +2224,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'泡血水', sec:900, img:'assets/hsp-1.jpg',
+    {title:'泡血水', sec:900, img:'assets/hsp-1.webp',
      text:'排骨用冷水泡 15 分钟，中途换一次水，把血水泡出来。',
      tip:'泡过的排骨焯水浮沫少一半，腥味也轻。'},
-    {title:'冷水焯水', sec:300, img:'assets/hsp-2.jpg',
+    {title:'冷水焯水', sec:300, img:'assets/hsp-2.webp',
      text:'排骨冷水下锅，加 2 片姜、1 汤匙料酒，大火烧开撇净浮沫，煮 3 分钟捞出，用温水冲干净。',
      tip:'一定要冷水下锅，热水会让血水锁在肉里。冲洗用温水，冷水一激肉会紧。'},
-    {title:'炒糖色', sec:300, img:'assets/hsp-3.jpg',
+    {title:'炒糖色', sec:300, img:'assets/hsp-3.webp',
      text:'锅里放少许油，小火下冰糖炒到融化、变成枣红色冒小泡，倒入排骨快速翻炒，让每块都裹上糖色。',
      tip:'糖色从枣红到发黑只有十几秒，看到小泡立刻下排骨。怕失败可以直接用老抽上色。'},
-    {title:'加水炖', sec:1500, img:'assets/hsp-4.jpg',
+    {title:'加水炖', sec:1500, img:'assets/hsp-4.webp',
      text:'下葱姜、八角、桂皮、干辣椒，加生抽、老抽、料酒和 1 茶匙醋，倒热水没过排骨，大火烧开转小火盖盖炖 25 分钟。',
      tip:'中途别揭盖、别加冷水。想更软烂就炖 35 分钟，筷子能轻松插进肉里为准。'},
-    {title:'大火收汁', sec:480, img:'assets/hsp-5.jpg',
+    {title:'大火收汁', sec:480, img:'assets/hsp-5.webp',
      text:'开盖转中大火，翻动收汁 8 分钟左右，汤汁变浓、能挂在排骨上发亮就关火，尝咸淡补盐，撒白芝麻。',
      tip:'收汁要盯着，糖分高容易糊。留两勺汤汁拌饭是一绝。'}
   ],
@@ -2207,7 +2253,7 @@ let BUILTIN = [
 {
   id:'tudouniunan', name:'土豆炖牛腩', sub:'牛肉酥烂、土豆吸饱汤汁',
   cat:'下饭菜', level:2, minutes:100, baseServes:4, calories:680,
-  cover:'assets/tudouniunan.jpg', tags:['慢炖','下饭','冬天','一锅出'],
+  cover:'assets/tudouniunan.webp', tags:['慢炖','下饭','冬天','一锅出'],
   ingredients:[
     {g:'主料', items:[
       {name:'牛腩', qty:800, unit:'克', note:'带点筋的部位最香'},
@@ -2231,22 +2277,22 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'泡血水切块', sec:1200, img:'assets/tudouniunan-s1.jpg',
+    {title:'泡血水切块', sec:1200, img:'assets/tudouniunan-s1.webp',
      text:'牛腩切 4 厘米见方的块，冷水泡 20 分钟，中途换一次水。土豆、胡萝卜去皮切滚刀块。',
      tip:'牛腩别切太小，炖完会缩。土豆块泡在清水里防氧化发黑。'},
-    {title:'焯水', sec:300, img:'assets/tudouniunan-s2.jpg',
+    {title:'焯水', sec:300, img:'assets/tudouniunan-s2.webp',
      text:'牛腩冷水下锅，加姜片和 1 汤匙料酒，大火烧开撇净浮沫，煮 3 分钟捞出，温水冲净。',
      tip:'浮沫一定要撇干净，这是腥味的来源。'},
-    {title:'炒香上色', sec:300, img:'assets/tudouniunan-s3.jpg',
+    {title:'炒香上色', sec:300, img:'assets/tudouniunan-s3.webp',
      text:'锅里少油，下冰糖小火炒化，倒牛腩翻炒上色，加葱姜、八角、香叶、干辣椒炒香，再加生抽、老抽、料酒和番茄酱炒匀。',
      tip:'牛腩先炒再炖，表面焦香，汤也更浓。'},
-    {title:'加水慢炖', sec:3000, img:'assets/tudouniunan-s4.jpg',
+    {title:'加水慢炖', sec:3000, img:'assets/tudouniunan-s4.webp',
      text:'倒热水没过牛腩两指，大火烧开转小火，盖盖炖 50 分钟。',
      tip:'用砂锅或铸铁锅更均匀。水一次加够，中途要加只能加热水。'},
-    {title:'下土豆', sec:900, img:'assets/tudouniunan-s5.jpg',
+    {title:'下土豆', sec:900, img:'assets/tudouniunan-s5.webp',
      text:'下土豆和胡萝卜，继续炖 15 分钟，炖到土豆边缘发糊、筷子能轻松插透。',
      tip:'土豆别太早放，否则会炖成泥。想让汤更稠，可以留几块土豆压碎搅进去。'},
-    {title:'调味收汁', sec:300, img:'assets/tudouniunan-s6.jpg',
+    {title:'调味收汁', sec:300, img:'assets/tudouniunan-s6.webp',
      text:'尝咸淡加盐，转中大火收 5 分钟，汤汁变浓稠就关火，撒香菜或葱花。',
      tip:'盐一定最后放，早放牛肉不容易烂。'}
   ],
@@ -2263,7 +2309,7 @@ let BUILTIN = [
 {
   id:'jingjiangrousi', name:'京酱肉丝', sub:'甜面酱裹肉丝，卷豆皮一口一个',
   cat:'下饭菜', level:2, minutes:25, baseServes:2, calories:450,
-  cover:'assets/jingjiangrousi.jpg', tags:['北京','宴客','甜咸','卷着吃'],
+  cover:'assets/jingjiangrousi.webp', tags:['北京','宴客','甜咸','卷着吃'],
   ingredients:[
     {g:'主料', items:[
       {name:'猪里脊', qty:300, unit:'克'},
@@ -2285,19 +2331,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切丝腌制', sec:600, img:'assets/jingjiangrousi-s1.jpg',
+    {title:'切丝腌制', sec:600, img:'assets/jingjiangrousi-s1.webp',
      text:'里脊切细丝，加料酒、生抽、蛋清、淀粉抓匀，腌 10 分钟。大葱只取葱白，切 5 厘米长的细丝，泡冷水里去辣味。',
      tip:'葱丝泡水 5 分钟，辣味淡、口感更脆。'},
-    {title:'调酱汁', sec:120, img:'assets/jingjiangrousi-s2.jpg',
+    {title:'调酱汁', sec:120, img:'assets/jingjiangrousi-s2.webp',
      text:'甜面酱、白糖、料酒、清水、香油搅匀备用。豆腐皮上锅蒸 2 分钟，切成 8 厘米见方。',
      tip:'甜面酱先用水澥开，炒的时候不容易糊。'},
-    {title:'滑炒肉丝', sec:180, img:'assets/jingjiangrousi-s3.jpg',
+    {title:'滑炒肉丝', sec:180, img:'assets/jingjiangrousi-s3.webp',
      text:'热锅凉油，油温四成下肉丝，快速推散，变白立刻盛出。',
      tip:'肉丝一变色就出锅，后面还要回锅。'},
-    {title:'炒酱', sec:180, img:'assets/jingjiangrousi-s4.jpg',
+    {title:'炒酱', sec:180, img:'assets/jingjiangrousi-s4.webp',
      text:'锅留底油，小火倒入酱汁，慢慢搅炒 1 到 2 分钟，炒到酱色发亮、冒小泡、闻到酱香。',
      tip:'炒酱要耐心，小火把生酱味炒掉，颜色变深红才香。'},
-    {title:'合炒装盘', sec:120, img:'assets/jingjiangrousi-s5.jpg',
+    {title:'合炒装盘', sec:120, img:'assets/jingjiangrousi-s5.webp',
      text:'倒回肉丝，中火翻匀让每根肉丝都裹上酱，盛在盘中，旁边摆葱丝和豆腐皮。',
      tip:'吃的时候把肉丝和葱丝放在豆皮上卷起来，比直接拌饭香。'}
   ],
@@ -2314,7 +2360,7 @@ let BUILTIN = [
 {
   id:'muxurou', name:'木须肉', sub:'鸡蛋、肉片、木耳一锅炒，家常又下饭',
   cat:'快手菜', level:1, minutes:20, baseServes:2, calories:380,
-  cover:'assets/muxurou.jpg', tags:['快手','家常','营养','下饭'],
+  cover:'assets/muxurou.webp', tags:['快手','家常','营养','下饭'],
   ingredients:[
     {g:'主料', items:[
       {name:'猪里脊', qty:200, unit:'克'},
@@ -2335,16 +2381,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'备料', sec:300, img:'assets/muxurou-s1.jpg',
+    {title:'备料', sec:300, img:'assets/muxurou-s1.webp',
      text:'里脊切薄片，加生抽、料酒、淀粉抓匀。木耳泡发撕小朵，黄瓜切菱形片，鸡蛋打散加一小撮盐。',
      tip:'黄瓜最后放，早放会出水变软。'},
-    {title:'炒鸡蛋', sec:120, img:'assets/muxurou-s2.jpg',
+    {title:'炒鸡蛋', sec:120, img:'assets/muxurou-s2.webp',
      text:'热锅多放点油，倒入蛋液，等边缘凝固用铲子推成大块，七成熟盛出。',
      tip:'蛋要嫩，盛出后余温还会继续加热。'},
-    {title:'滑炒肉片', sec:180, img:'assets/muxurou-s3.jpg',
+    {title:'滑炒肉片', sec:180, img:'assets/muxurou-s3.webp',
      text:'锅里补一点油，下肉片快速滑散，变白后下蒜末和木耳翻炒 1 分钟。',
      tip:'木耳下锅会爆油，提前沥干水。'},
-    {title:'合炒出锅', sec:240, img:'assets/muxurou-s4.jpg',
+    {title:'合炒出锅', sec:240, img:'assets/muxurou-s4.webp',
      text:'下黄瓜片炒 30 秒，倒回鸡蛋，加生抽和盐翻匀，出锅。',
      tip:'全程大火快炒，黄瓜保持脆口最好吃。'}
   ],
@@ -2361,7 +2407,7 @@ let BUILTIN = [
 {
   id:'shuizhuroupian', name:'水煮肉片', sub:'麻辣鲜香，肉片滑得能抿化',
   cat:'下饭菜', level:2, minutes:35, baseServes:3, calories:620,
-  cover:'assets/shuizhuroupian.jpg', tags:['川菜','麻辣','下饭','宴客'],
+  cover:'assets/shuizhuroupian.webp', tags:['川菜','麻辣','下饭','宴客'],
   ingredients:[
     {g:'主料', items:[
       {name:'猪里脊', qty:350, unit:'克', note:'切大薄片'},
@@ -2391,19 +2437,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'浆肉片', sec:900, img:'assets/shuizhuroupian-s1.jpg',
+    {title:'浆肉片', sec:900, img:'assets/shuizhuroupian-s1.webp',
      text:'里脊切 2 毫米大薄片，加盐、料酒、蛋清、淀粉和 2 汤匙清水，抓到发黏，腌 15 分钟。',
      tip:'加水抓是"上浆"的关键，肉片吸饱水才嫩。抓完封一层油防粘。'},
-    {title:'垫底菜', sec:180, img:'assets/shuizhuroupian-s2.jpg',
+    {title:'垫底菜', sec:180, img:'assets/shuizhuroupian-s2.webp',
      text:'黄豆芽焯水 1 分钟、芹菜切段焯 30 秒，捞出铺在大碗底部。',
      tip:'底菜别煮软，要留脆口。也可以加莴笋片、金针菇。'},
-    {title:'炒底料煮汤', sec:300, img:'assets/shuizhuroupian-s3.jpg',
+    {title:'炒底料煮汤', sec:300, img:'assets/shuizhuroupian-s3.webp',
      text:'锅里下油，小火炒豆瓣酱、姜蒜末和一半干辣椒花椒，出红油后加高汤和生抽，烧开煮 3 分钟，捞出料渣。',
      tip:'捞渣是为了口感干净，嫌麻烦可以省。'},
-    {title:'汆肉片', sec:180, img:'assets/shuizhuroupian-s4.jpg',
+    {title:'汆肉片', sec:180, img:'assets/shuizhuroupian-s4.webp',
      text:'汤保持微沸，把肉片一片片抖散下锅，别搅，等 40 秒变白再轻推，煮 1 分钟连汤倒入碗中。',
      tip:'一定一片片下，整团下去会粘成块。汤别大滚，滚了肉片会老。'},
-    {title:'泼油', sec:120, img:'assets/shuizhuroupian-s5.jpg',
+    {title:'泼油', sec:120, img:'assets/shuizhuroupian-s5.webp',
      text:'肉片上撒蒜末、干辣椒段和花椒，另起锅烧 4 汤匙油到冒青烟，直接浇在辣椒蒜末上，"刺啦"一声就好了。',
      tip:'油要够热才泼得香，但别烧到发黑。泼完立刻上桌，趁热吃。'}
   ],
@@ -2420,7 +2466,7 @@ let BUILTIN = [
 {
   id:'suancaiyu', name:'酸菜鱼', sub:'汤酸鲜、鱼片滑，一盆能喝见底',
   cat:'下饭菜', level:3, minutes:45, baseServes:3, calories:520,
-  cover:'assets/suancaiyu.jpg', tags:['川菜','酸辣','宴客','汤菜'],
+  cover:'assets/suancaiyu.webp', tags:['川菜','酸辣','宴客','汤菜'],
   ingredients:[
     {g:'主料', items:[
       {name:'草鱼或黑鱼', qty:1, unit:'条', note:'约 1 公斤，让摊主片好'},
@@ -2443,19 +2489,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'片鱼腌制', sec:900, img:'assets/suancaiyu-s1.jpg',
+    {title:'片鱼腌制', sec:900, img:'assets/suancaiyu-s1.webp',
      text:'鱼片用清水冲两遍去血水，挤干。加盐、料酒、白胡椒粉、蛋清抓黏，再加淀粉抓匀，腌 15 分钟。鱼骨鱼头另放。',
      tip:'鱼片一定要挤干水再腌，不然挂不住浆。腌好放冰箱冷藏更紧实。'},
-    {title:'炒酸菜', sec:300, img:'assets/suancaiyu-s2.jpg',
+    {title:'炒酸菜', sec:300, img:'assets/suancaiyu-s2.webp',
      text:'锅里放油，下姜蒜和泡椒炒香，倒入切段的酸菜，中火炒 3 分钟，把酸菜的酸香炒出来。',
      tip:'酸菜先干锅煸 1 分钟再放油，酸味更纯。'},
-    {title:'煮汤', sec:480, img:'assets/suancaiyu-s3.jpg',
+    {title:'煮汤', sec:480, img:'assets/suancaiyu-s3.webp',
      text:'加 1.2 升水和鱼骨鱼头，大火烧开转中火煮 8 分钟，汤色变白，加盐和白胡椒粉调味，把鱼骨和酸菜捞到大盆里。',
      tip:'有高汤更好。汤要尝起来"酸鲜微咸"，后面下鱼片才够味。'},
-    {title:'下鱼片', sec:180, img:'assets/suancaiyu-s4.jpg',
+    {title:'下鱼片', sec:180, img:'assets/suancaiyu-s4.webp',
      text:'汤保持微沸，鱼片一片片下锅，别搅，变白后煮 40 秒，连汤一起倒进盆里。',
      tip:'鱼片下锅 1 分钟内必须出锅，久了就散。'},
-    {title:'泼油', sec:180, img:'assets/suancaiyu-s5.jpg',
+    {title:'泼油', sec:180, img:'assets/suancaiyu-s5.webp',
      text:'鱼片上撒干辣椒段、花椒和蒜末，烧 3 汤匙热油浇上去，撒香菜。',
      tip:'不吃辣可以只泼蒜末热油，香味一样足。'}
   ],
@@ -2472,7 +2518,7 @@ let BUILTIN = [
 {
   id:'disanxian', name:'地三鲜', sub:'土豆茄子青椒，最东北的下饭三样',
   cat:'下饭菜', level:1, minutes:25, baseServes:2, calories:420,
-  cover:'assets/disanxian.jpg', tags:['东北','下饭','素菜','家常'],
+  cover:'assets/disanxian.webp', tags:['东北','下饭','素菜','家常'],
   ingredients:[
     {g:'主料', items:[
       {name:'土豆', qty:2, unit:'个', note:'约 400 克'},
@@ -2493,16 +2539,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切配', sec:480, img:'assets/disanxian-s1.jpg',
+    {title:'切配', sec:480, img:'assets/disanxian-s1.webp',
      text:'土豆去皮切滚刀块，泡水去淀粉；茄子切滚刀块，撒少许盐抓匀腌 5 分钟，挤掉水分；青椒切块。',
      tip:'茄子腌一下能少吸一半油，这步别省。'},
-    {title:'煎土豆', sec:300, img:'assets/disanxian-s2.jpg',
+    {title:'煎土豆', sec:300, img:'assets/disanxian-s2.webp',
      text:'锅里放 4 汤匙油，中火把土豆块煎到四面金黄、筷子能插透，盛出。',
      tip:'土豆难熟，先煎软；油少就多翻几次。'},
-    {title:'煎茄子', sec:300, img:'assets/disanxian-s3.jpg',
+    {title:'煎茄子', sec:300, img:'assets/disanxian-s3.webp',
      text:'同一锅补一点油，把茄子块煎到软塌、表面微焦，盛出。',
      tip:'茄子一软就熟，别煎过头变成泥。'},
-    {title:'合炒挂汁', sec:240, img:'assets/disanxian-s4.jpg',
+    {title:'合炒挂汁', sec:240, img:'assets/disanxian-s4.webp',
      text:'锅留底油下蒜末炒香，倒回土豆和茄子，下青椒，倒入碗汁，大火翻匀收稠，尝咸淡出锅。',
      tip:'碗汁下锅前再搅一下，淀粉会沉底。'}
   ],
@@ -2519,7 +2565,7 @@ let BUILTIN = [
 {
   id:'ganbiandoujiao', name:'干煸豆角', sub:'表皮起皱，越嚼越香',
   cat:'下饭菜', level:1, minutes:20, baseServes:2, calories:260,
-  cover:'assets/ganbiandoujiao.jpg', tags:['川菜','下饭','快手','素菜'],
+  cover:'assets/ganbiandoujiao.webp', tags:['川菜','下饭','快手','素菜'],
   ingredients:[
     {g:'主料', items:[
       {name:'长豆角', qty:400, unit:'克', note:'四季豆也行'},
@@ -2538,16 +2584,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'择洗晾干', sec:300, img:'assets/ganbiandoujiao-s1.jpg',
+    {title:'择洗晾干', sec:300, img:'assets/ganbiandoujiao-s1.webp',
      text:'豆角掐掉两头和老筋，掰成 5 厘米段，洗净后用厨房纸吸干水分。',
      tip:'豆角必须完全擦干，带水下锅会炸油，也煸不出皱纹。'},
-    {title:'干煸', sec:480, img:'assets/ganbiandoujiao-s2.jpg',
+    {title:'干煸', sec:480, img:'assets/ganbiandoujiao-s2.webp',
      text:'锅里放 3 汤匙油，中火下豆角，摊开慢慢煸 8 分钟，不停翻动，煸到表皮起皱、颜色变深绿、豆角变软。',
      tip:'这一步要有耐心，火大外面糊里面还生。豆角没熟透有毒，必须煸到完全变软。'},
-    {title:'炒肉末', sec:180, img:'assets/ganbiandoujiao-s3.jpg',
+    {title:'炒肉末', sec:180, img:'assets/ganbiandoujiao-s3.webp',
      text:'把豆角拨到一边，下肉末炒散出油，加干辣椒、花椒、蒜末和芽菜炒香。',
      tip:'肉末炒到微焦才香，别一变色就停。'},
-    {title:'合炒调味', sec:180, img:'assets/ganbiandoujiao-s4.jpg',
+    {title:'合炒调味', sec:180, img:'assets/ganbiandoujiao-s4.webp',
      text:'和豆角一起翻炒，加生抽、盐、半勺糖，大火炒 1 分钟出锅。',
      tip:'芽菜和生抽都有咸味，盐要少放。'}
   ],
@@ -2564,7 +2610,7 @@ let BUILTIN = [
 {
   id:'sishoubaocai', name:'手撕包菜', sub:'大火爆炒，脆得响',
   cat:'快手菜', level:1, minutes:15, baseServes:2, calories:180,
-  cover:'assets/sishoubaocai.jpg', tags:['快手','素菜','下饭','10分钟'],
+  cover:'assets/sishoubaocai.webp', tags:['快手','素菜','下饭','10分钟'],
   ingredients:[
     {g:'主料', items:[
       {name:'包菜', qty:0.5, unit:'个', note:'约 500 克，用外层叶片'}
@@ -2582,13 +2628,13 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'手撕包菜', sec:240, img:'assets/sishoubaocai-s1.jpg',
+    {title:'手撕包菜', sec:240, img:'assets/sishoubaocai-s1.webp',
      text:'包菜一片片掰下来，用手撕成巴掌大的块，洗净后彻底沥干水。',
      tip:'手撕的断面不规则，比刀切更挂汁。一定要沥干，带水下锅就成水煮了。'},
-    {title:'爆香料', sec:60, img:'assets/sishoubaocai-s2.jpg',
+    {title:'爆香料', sec:60, img:'assets/sishoubaocai-s2.webp',
      text:'锅烧到冒烟，倒 2 汤匙油，下花椒、干辣椒和蒜，小火炒 20 秒出香。',
      tip:'锅一定要烧够热，这道菜靠锅气。'},
-    {title:'大火爆炒', sec:300, img:'assets/sishoubaocai-s3.jpg',
+    {title:'大火爆炒', sec:300, img:'assets/sishoubaocai-s3.webp',
      text:'转最大火下包菜，快速翻炒 2 到 3 分钟，看到边缘变透明、略微焦边，沿锅边淋生抽和醋，加盐和糖翻匀出锅。',
      tip:'全程别盖盖、别加水。醋沿锅边淋才香，直接倒中间会发酸。'}
   ],
@@ -2605,7 +2651,7 @@ let BUILTIN = [
 {
   id:'haoyoushengcai', name:'蚝油生菜', sub:'十秒钟出锅，脆绿不发黄',
   cat:'快手菜', level:1, minutes:10, baseServes:2, calories:120,
-  cover:'assets/haoyoushengcai.jpg', tags:['快手','素菜','清淡','10分钟'],
+  cover:'assets/haoyoushengcai.webp', tags:['快手','素菜','清淡','10分钟'],
   ingredients:[
     {g:'主料', items:[
       {name:'生菜', qty:1, unit:'颗', note:'约 400 克，选球生菜更脆'}
@@ -2623,16 +2669,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'洗菜', sec:180, img:'assets/haoyoushengcai-s1.jpg',
+    {title:'洗菜', sec:180, img:'assets/haoyoushengcai-s1.webp',
      text:'生菜掰成大片，用清水泡 5 分钟洗净，沥干。',
      tip:'生菜容易藏泥，一片片掰开洗。'},
-    {title:'焯水', sec:60, img:'assets/haoyoushengcai-s2.jpg',
+    {title:'焯水', sec:60, img:'assets/haoyoushengcai-s2.webp',
      text:'锅里水烧开，加半勺盐和几滴油，下生菜烫 10 到 15 秒，立刻捞出装盘。',
      tip:'水里加油和盐，生菜才翠绿。时间一长就软塌发黄。'},
-    {title:'熬料汁', sec:120, img:'assets/haoyoushengcai-s3.jpg',
+    {title:'熬料汁', sec:120, img:'assets/haoyoushengcai-s3.webp',
      text:'锅里放 1 汤匙油，下蒜末小火炒香，倒入调好的料汁，煮到冒泡变稠，关火。',
      tip:'料汁里淀粉别多，薄薄一层芡就够。'},
-    {title:'淋汁', sec:60, img:'assets/haoyoushengcai-s4.jpg',
+    {title:'淋汁', sec:60, img:'assets/haoyoushengcai-s4.webp',
      text:'把热汁均匀淋在生菜上，立刻上桌。',
      tip:'淋完别久放，生菜会出水。'}
   ],
@@ -2649,7 +2695,7 @@ let BUILTIN = [
 {
   id:'suanrongwawacai', name:'蒜蓉粉丝蒸娃娃菜', sub:'一滴油都不用多，鲜得很干净',
   cat:'清淡少油', level:1, minutes:28, baseServes:2, calories:210,
-  cover:'assets/suanrongwawacai.jpg', tags:['蒸菜','清淡','少油','新手'],
+  cover:'assets/suanrongwawacai.webp', tags:['蒸菜','清淡','少油','新手'],
   ingredients:[
     {g:'主料', items:[
       {name:'娃娃菜', qty:2, unit:'颗'},
@@ -2665,16 +2711,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'泡粉丝', sec:600, img:'assets/suanrongwawacai-s1.jpg',
+    {title:'泡粉丝', sec:600, img:'assets/suanrongwawacai-s1.webp',
      text:'粉丝用温水泡 10 分钟，泡到能弯折但还有韧劲，剪成两段。',
      tip:'别用开水泡，会烂成一团。'},
-    {title:'备菜摆盘', sec:300, img:'assets/suanrongwawacai-s2.jpg',
+    {title:'备菜摆盘', sec:300, img:'assets/suanrongwawacai-s2.webp',
      text:'娃娃菜纵向剖成四瓣，铺在盘底，粉丝铺在上面。',
      tip:'娃娃菜根部朝外摆，受热均匀、卖相好。'},
-    {title:'炒蒜蓉', sec:180, img:'assets/suanrongwawacai-s3.jpg',
+    {title:'炒蒜蓉', sec:180, img:'assets/suanrongwawacai-s3.webp',
      text:'蒜切末，一半用 2 汤匙温油小火炒到微黄，关火和另一半生蒜末混合，加盐、蚝油拌匀。',
      tip:'一半熟蒜一半生蒜，香味有层次，这是蒜蓉菜的关键。'},
-    {title:'上锅蒸', sec:480, img:'assets/suanrongwawacai-s4.jpg',
+    {title:'上锅蒸', sec:480, img:'assets/suanrongwawacai-s4.webp',
      text:'蒜蓉铺在粉丝上，水开后上锅大火蒸 8 分钟，取出淋蒸鱼豉油，撒小米椒圈，浇一勺热油。',
      tip:'蒸的时间看娃娃菜大小，8 分钟刚好脆嫩；蒸久了会塌。'}
   ],
@@ -2691,7 +2737,7 @@ let BUILTIN = [
 {
   id:'jiachangdoufu', name:'家常豆腐', sub:'两面金黄，汤汁拌饭一绝',
   cat:'下饭菜', level:1, minutes:20, baseServes:2, calories:320,
-  cover:'assets/jiachangdoufu.jpg', tags:['素菜','下饭','家常','便宜'],
+  cover:'assets/jiachangdoufu.webp', tags:['素菜','下饭','家常','便宜'],
   ingredients:[
     {g:'主料', items:[
       {name:'北豆腐', qty:400, unit:'克', note:'老豆腐，别用嫩豆腐'},
@@ -2709,16 +2755,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切块', sec:180, img:'assets/jiachangdoufu-s1.jpg',
+    {title:'切块', sec:180, img:'assets/jiachangdoufu-s1.webp',
      text:'豆腐切成 1 厘米厚、4 厘米见方的三角块，用厨房纸吸干表面水分。',
      tip:'吸干水才煎得金黄不粘锅。'},
-    {title:'煎豆腐', sec:360, img:'assets/jiachangdoufu-s2.jpg',
+    {title:'煎豆腐', sec:360, img:'assets/jiachangdoufu-s2.webp',
      text:'平底锅放 3 汤匙油，中火下豆腐，一面煎 3 分钟到金黄再翻面，两面都煎好盛出。',
      tip:'别急着翻，等底面结壳自然就脱锅了。'},
-    {title:'炒配菜', sec:180, img:'assets/jiachangdoufu-s3.jpg',
+    {title:'炒配菜', sec:180, img:'assets/jiachangdoufu-s3.webp',
      text:'锅里留底油，下蒜末炒香，放木耳、青红椒片炒 1 分钟。',
      tip:'木耳提前焯 30 秒更安全，也不爆油。'},
-    {title:'烧入味', sec:300, img:'assets/jiachangdoufu-s4.jpg',
+    {title:'烧入味', sec:300, img:'assets/jiachangdoufu-s4.webp',
      text:'倒回豆腐，加生抽、蚝油、糖和清水，小火焖 3 分钟，淋水淀粉收汁，翻匀出锅。',
      tip:'焖的时候别大力翻，用铲子推，豆腐才不碎。'}
   ],
@@ -2735,7 +2781,7 @@ let BUILTIN = [
 {
   id:'pidandoufu', name:'皮蛋豆腐', sub:'五分钟一盘，夏天最省事',
   cat:'凉菜', level:1, minutes:10, baseServes:2, calories:190,
-  cover:'assets/pidandoufu.jpg', tags:['凉菜','快手','下酒','10分钟'],
+  cover:'assets/pidandoufu.webp', tags:['凉菜','快手','下酒','10分钟'],
   ingredients:[
     {g:'主料', items:[
       {name:'内酯豆腐', qty:1, unit:'盒', note:'约 350 克'},
@@ -2751,16 +2797,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'倒豆腐', sec:180, img:'assets/pidandoufu-s1.jpg',
+    {title:'倒豆腐', sec:180, img:'assets/pidandoufu-s1.webp',
      text:'内酯豆腐连盒底朝上剪开一角，倒扣在盘子里，轻轻拍盒底脱模，切成小块。',
      tip:'盒底剪角进空气，豆腐就能完整脱模不碎。'},
-    {title:'切皮蛋', sec:120, img:'assets/pidandoufu-s2.jpg',
+    {title:'切皮蛋', sec:120, img:'assets/pidandoufu-s2.webp',
      text:'皮蛋剥壳，用穿了线的刀或者湿刀切瓣，摆在豆腐上。',
      tip:'刀蘸水切，蛋黄不粘刀。'},
-    {title:'调汁', sec:120, img:'assets/pidandoufu-s3.jpg',
+    {title:'调汁', sec:120, img:'assets/pidandoufu-s3.webp',
      text:'生抽、醋、香油、蒜末、榨菜末搅匀，淋在豆腐上，撒葱花。',
      tip:'喜欢辣可以加一勺红油，味道更足。'},
-    {title:'冷藏', sec:120, img:'assets/pidandoufu-s4.jpg',
+    {title:'冷藏', sec:120, img:'assets/pidandoufu-s4.webp',
      text:'放冰箱冷藏 10 分钟再吃，口感最好。',
      tip:'不冷藏也能吃，但凉一点更爽口。'}
   ],
@@ -2777,7 +2823,7 @@ let BUILTIN = [
 {
   id:'zhengdangeng', name:'蒸蛋羹', sub:'镜面一样滑，勺子一挖直颤',
   cat:'快手菜', level:1, minutes:18, baseServes:1, calories:150,
-  cover:'assets/zhengdangeng.jpg', tags:['蒸菜','老人小孩都爱','清淡','新手'],
+  cover:'assets/zhengdangeng.webp', tags:['蒸菜','老人小孩都爱','清淡','新手'],
   ingredients:[
     {g:'主料', items:[
       {name:'鸡蛋', qty:2, unit:'个'},
@@ -2791,16 +2837,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'打蛋加水', sec:180, img:'assets/zhengdangeng-s1.jpg',
+    {title:'打蛋加水', sec:180, img:'assets/zhengdangeng-s1.webp',
      text:'鸡蛋加盐打散，倒入 40 度左右的温水，边倒边搅，搅到完全均匀。',
      tip:'水必须是温的，冷水蒸出来有蜂窝，开水会把蛋烫成蛋花。比例 1 比 1.5 最嫩。'},
-    {title:'过筛', sec:120, img:'assets/zhengdangeng-s2.jpg',
+    {title:'过筛', sec:120, img:'assets/zhengdangeng-s2.webp',
      text:'蛋液过一遍细筛，滤掉泡沫和没打散的蛋筋，倒进碗里，表面有泡用勺子撇掉。',
      tip:'过筛是"镜面"的关键，别省这 1 分钟。'},
-    {title:'蒸', sec:600, img:'assets/zhengdangeng-s3.jpg',
+    {title:'蒸', sec:600, img:'assets/zhengdangeng-s3.webp',
      text:'碗上盖一层保鲜膜（扎几个孔）或扣个盘子，水开后中小火蒸 10 分钟，关火焖 2 分钟。',
      tip:'一定要盖住，水蒸气滴下来就是坑。火别大，中小火才滑。'},
-    {title:'调味', sec:60, img:'assets/zhengdangeng-s4.jpg',
+    {title:'调味', sec:60, img:'assets/zhengdangeng-s4.webp',
      text:'取出淋生抽和香油，撒葱花。',
      tip:'蒸好的蛋羹应该是平整如镜、轻晃会颤。'}
   ],
@@ -2817,7 +2863,7 @@ let BUILTIN = [
 {
   id:'xihongshitang', name:'西红柿鸡蛋汤', sub:'十分钟一锅，酸甜开胃',
   cat:'汤羹粥', level:1, minutes:15, baseServes:2, calories:120,
-  cover:'assets/xihongshitang.jpg', tags:['快手','汤','开胃','10分钟'],
+  cover:'assets/xihongshitang.webp', tags:['快手','汤','开胃','10分钟'],
   ingredients:[
     {g:'主料', items:[
       {name:'西红柿', qty:2, unit:'个'},
@@ -2832,16 +2878,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'备料', sec:180, img:'assets/xihongshitang-s1.jpg',
+    {title:'备料', sec:180, img:'assets/xihongshitang-s1.webp',
      text:'西红柿切小块，鸡蛋打散。淀粉加 2 汤匙水调成水淀粉。',
      tip:'西红柿选软熟带沙的，汤才浓。'},
-    {title:'炒番茄', sec:180, img:'assets/xihongshitang-s2.jpg',
+    {title:'炒番茄', sec:180, img:'assets/xihongshitang-s2.webp',
      text:'锅里放 1 汤匙油，下西红柿中火炒 3 分钟，炒到出红汁、塌软。',
      tip:'炒出沙再加水，汤才红亮有味。'},
-    {title:'煮汤', sec:300, img:'assets/xihongshitang-s3.jpg',
+    {title:'煮汤', sec:300, img:'assets/xihongshitang-s3.webp',
      text:'加 700 毫升热水烧开，煮 3 分钟，加盐和半勺糖，淋入水淀粉搅匀。',
      tip:'先勾薄芡再淋蛋液，蛋花才能飘起来不沉底。'},
-    {title:'淋蛋液', sec:60, img:'assets/xihongshitang-s4.jpg',
+    {title:'淋蛋液', sec:60, img:'assets/xihongshitang-s4.webp',
      text:'转小火，一手慢慢淋蛋液一手画圈搅，蛋花成型就关火，淋香油撒葱花。',
      tip:'淋完别久煮，蛋花会老。'}
   ],
@@ -2858,7 +2904,7 @@ let BUILTIN = [
 {
   id:'zicaidanhuatang', name:'紫菜蛋花汤', sub:'三分钟一锅，鲜得不用味精',
   cat:'汤羹粥', level:1, minutes:10, baseServes:2, calories:90,
-  cover:'assets/zicaidanhuatang.jpg', tags:['快手','汤','清淡','10分钟'],
+  cover:'assets/zicaidanhuatang.webp', tags:['快手','汤','清淡','10分钟'],
   ingredients:[
     {g:'主料', items:[
       {name:'紫菜', qty:1, unit:'小把', note:'约 5 克'},
@@ -2873,16 +2919,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'烧水', sec:180, img:'assets/zicaidanhuatang-s1.jpg',
+    {title:'烧水', sec:180, img:'assets/zicaidanhuatang-s1.webp',
      text:'锅里加 700 毫升水烧开，放虾皮煮 1 分钟。',
      tip:'虾皮先煮出鲜味，汤就不用放味精。'},
-    {title:'调味', sec:120, img:'assets/zicaidanhuatang-s2.jpg',
+    {title:'调味', sec:120, img:'assets/zicaidanhuatang-s2.webp',
      text:'加盐和白胡椒粉，转小火。',
      tip:'紫菜本身带咸味，盐少放。'},
-    {title:'淋蛋花', sec:60, img:'assets/zicaidanhuatang-s3.jpg',
+    {title:'淋蛋花', sec:60, img:'assets/zicaidanhuatang-s3.webp',
      text:'蛋液画圈淋入，静等 10 秒再轻轻推散，蛋花成型。',
      tip:'别一淋就搅，蛋花会碎成渣。'},
-    {title:'下紫菜', sec:60, img:'assets/zicaidanhuatang-s4.jpg',
+    {title:'下紫菜', sec:60, img:'assets/zicaidanhuatang-s4.webp',
      text:'关火后放紫菜，搅两下就散开，淋香油撒葱花。',
      tip:'紫菜关火后放，煮久了发黏。'}
   ],
@@ -2899,7 +2945,7 @@ let BUILTIN = [
 {
   id:'dongguawanzitang', name:'冬瓜丸子汤', sub:'清汤不油，丸子嫩得能用勺子舀',
   cat:'汤羹粥', level:2, minutes:30, baseServes:3, calories:260,
-  cover:'assets/dongguawanzitang.jpg', tags:['汤','清淡','老人小孩都爱','夏天'],
+  cover:'assets/dongguawanzitang.webp', tags:['汤','清淡','老人小孩都爱','夏天'],
   ingredients:[
     {g:'丸子', items:[
       {name:'猪肉馅', qty:300, unit:'克', note:'三分肥七分瘦'},
@@ -2918,16 +2964,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'调馅', sec:600, img:'assets/dongguawanzitang-s1.jpg',
+    {title:'调馅', sec:600, img:'assets/dongguawanzitang-s1.webp',
      text:'肉馅加盐、白胡椒粉、鸡蛋、淀粉，分三次加葱姜水，顺一个方向搅到发黏上劲，腌 10 分钟。',
      tip:'顺一个方向搅是上劲的关键，搅到能挂住筷子。葱姜水去腥比料酒好。'},
-    {title:'挤丸子', sec:300, img:'assets/dongguawanzitang-s2.jpg',
+    {title:'挤丸子', sec:300, img:'assets/dongguawanzitang-s2.webp',
      text:'冬瓜去皮切薄片。锅里水烧到微开（锅底冒小泡），用虎口挤丸子、勺子舀入锅中。',
      tip:'水不能大滚，滚了丸子会散。挤一个下一个，别堆在一起。'},
-    {title:'煮汤', sec:480, img:'assets/dongguawanzitang-s3.jpg',
+    {title:'煮汤', sec:480, img:'assets/dongguawanzitang-s3.webp',
      text:'丸子全部浮起后煮 3 分钟，撇去浮沫，下冬瓜片煮 5 分钟到透明。',
      tip:'冬瓜切薄一点，5 分钟就透明，久了会烂。'},
-    {title:'调味', sec:120, img:'assets/dongguawanzitang-s4.jpg',
+    {title:'调味', sec:120, img:'assets/dongguawanzitang-s4.webp',
      text:'加盐和白胡椒粉，关火淋香油，撒香菜。',
      tip:'汤要清，别放酱油。'}
   ],
@@ -2944,7 +2990,7 @@ let BUILTIN = [
 {
   id:'danchaofan', name:'蛋炒饭', sub:'粒粒分明，锅气十足',
   cat:'主食', level:1, minutes:15, baseServes:1, calories:520,
-  cover:'assets/danchaofan.jpg', tags:['快手','主食','一人食','10分钟'],
+  cover:'assets/danchaofan.webp', tags:['快手','主食','一人食','10分钟'],
   ingredients:[
     {g:'主料', items:[
       {name:'隔夜米饭', qty:1, unit:'碗', note:'约 250 克'},
@@ -2959,16 +3005,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'备料', sec:240, img:'assets/danchaofan-s1.jpg',
+    {title:'备料', sec:240, img:'assets/danchaofan-s1.webp',
      text:'米饭提前打散，不留结块。鸡蛋打散加一小撮盐，火腿切小丁，葱切花。',
      tip:'隔夜饭最好，新煮的饭要摊开晾凉、吹干水分。'},
-    {title:'炒蛋', sec:120, img:'assets/danchaofan-s2.jpg',
+    {title:'炒蛋', sec:120, img:'assets/danchaofan-s2.webp',
      text:'热锅倒 2 汤匙油，倒蛋液，等底部凝固后炒成大块，盛出。',
      tip:'蛋炒到七成熟就盛出，后面还要回锅。'},
-    {title:'炒饭', sec:300, img:'assets/danchaofan-s3.jpg',
+    {title:'炒饭', sec:300, img:'assets/danchaofan-s3.webp',
      text:'锅里补 1 汤匙油，下米饭，用铲子压散、翻炒 3 分钟，炒到米粒跳动、颗颗分开。',
      tip:'大火炒，锅要够热。米饭下锅先压后翻，别一开始就猛翻。'},
-    {title:'合炒调味', sec:120, img:'assets/danchaofan-s4.jpg',
+    {title:'合炒调味', sec:120, img:'assets/danchaofan-s4.webp',
      text:'下火腿丁和鸡蛋，加盐和 1 茶匙生抽，快速翻炒均匀，撒葱花出锅。',
      tip:'生抽沿锅边淋，香而不湿。'}
   ],
@@ -2985,7 +3031,7 @@ let BUILTIN = [
 {
   id:'congyoubanmian', name:'葱油拌面', sub:'一勺葱油，香到邻居敲门',
   cat:'主食', level:1, minutes:25, baseServes:2, calories:480,
-  cover:'assets/congyoubanmian.jpg', tags:['主食','上海','香','一人食'],
+  cover:'assets/congyoubanmian.webp', tags:['主食','上海','香','一人食'],
   ingredients:[
     {g:'主料', items:[
       {name:'细面条', qty:200, unit:'克'},
@@ -3000,16 +3046,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切葱', sec:180, img:'assets/congyoubanmian-s1.jpg',
+    {title:'切葱', sec:180, img:'assets/congyoubanmian-s1.webp',
      text:'小葱洗净彻底晾干，葱白切段、葱绿切长段，分开放。',
      tip:'葱必须完全干，带水下油锅会炸。'},
-    {title:'熬葱油', sec:600, img:'assets/congyoubanmian-s2.jpg',
+    {title:'熬葱油', sec:600, img:'assets/congyoubanmian-s2.webp',
      text:'冷油下葱白，最小火慢慢熬 8 分钟，葱白变金黄后下葱绿，继续熬到葱段焦黄发脆，捞出葱段。',
      tip:'全程小火，火大葱一黑油就苦。熬到葱段轻飘飘的就对了。'},
-    {title:'调汁', sec:120, img:'assets/congyoubanmian-s3.jpg',
+    {title:'调汁', sec:120, img:'assets/congyoubanmian-s3.webp',
      text:'关火稍凉，倒入生抽、老抽、糖、蚝油，小火煮 1 分钟到糖化开，盛出。',
      tip:'油温太高倒酱油会溅，先离火。'},
-    {title:'煮面拌面', sec:360, img:'assets/congyoubanmian-s4.jpg',
+    {title:'煮面拌面', sec:360, img:'assets/congyoubanmian-s4.webp',
      text:'水开下面煮 3 分钟（按包装时间），捞出沥干，趁热加 2 汤匙葱油汁拌匀，撒上炸葱段。',
      tip:'面别过冷水，热面才吃得住油。'}
   ],
@@ -3026,7 +3072,7 @@ let BUILTIN = [
 {
   id:'baicaijiaozi', name:'猪肉白菜饺子', sub:'皮薄馅大，咬开一包汤',
   cat:'主食', level:2, minutes:75, baseServes:4, calories:560,
-  cover:'assets/baicaijiaozi.jpg', tags:['主食','过年','全家一起','北方'],
+  cover:'assets/baicaijiaozi.webp', tags:['主食','过年','全家一起','北方'],
   ingredients:[
     {g:'面团', items:[
       {name:'中筋面粉', qty:500, unit:'克'},
@@ -3045,16 +3091,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'和面醒面', sec:1800, img:'assets/baicaijiaozi-s1.jpg',
+    {title:'和面醒面', sec:1800, img:'assets/baicaijiaozi-s1.webp',
      text:'面粉加盐，分次加 260 毫升清水，揉成光滑面团，盖湿布醒 30 分钟。',
      tip:'面要揉到"三光"：盆光、手光、面光。醒过的面才擀得薄而不破。'},
-    {title:'调馅', sec:900, img:'assets/baicaijiaozi-s2.jpg',
+    {title:'调馅', sec:900, img:'assets/baicaijiaozi-s2.webp',
      text:'肉馅加生抽、蚝油、盐、白胡椒粉，分三次加葱姜水，顺一个方向搅上劲，最后加香油拌匀。白菜剁碎，加盐腌 10 分钟挤干水，拌进肉馅。',
      tip:'白菜一定要挤干水，不然包的时候出水、煮的时候破皮。先拌油再拌菜，能锁住水分。'},
-    {title:'包饺子', sec:1200, img:'assets/baicaijiaozi-s3.jpg',
+    {title:'包饺子', sec:1200, img:'assets/baicaijiaozi-s3.webp',
      text:'面团搓条、切剂子、擀成中间厚边缘薄的圆皮，包入馅料，捏紧封口。',
      tip:'皮中间厚才托得住馅，边缘薄才不硬。包好撒点干粉防粘。'},
-    {title:'煮饺子', sec:480, img:'assets/baicaijiaozi-s4.jpg',
+    {title:'煮饺子', sec:480, img:'assets/baicaijiaozi-s4.webp',
      text:'水大开下饺子，用勺背推一圈防粘。水再开加半碗冷水，重复三次，饺子全部浮起、肚子鼓鼓的就熟了。',
      tip:'"三开三点水"是煮饺子的老规矩，皮不破、馅熟透。'}
   ],
@@ -3071,7 +3117,7 @@ let BUILTIN = [
 {
   id:'bansansi', name:'拌三丝', sub:'脆生生的下酒凉菜',
   cat:'凉菜', level:1, minutes:15, baseServes:2, calories:130,
-  cover:'assets/bansansi.jpg', tags:['凉菜','快手','清爽','下酒'],
+  cover:'assets/bansansi.webp', tags:['凉菜','快手','清爽','下酒'],
   ingredients:[
     {g:'主料', items:[
       {name:'土豆', qty:1, unit:'个'},
@@ -3089,16 +3135,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切丝', sec:300, img:'assets/bansansi-s1.jpg',
+    {title:'切丝', sec:300, img:'assets/bansansi-s1.webp',
      text:'土豆、胡萝卜去皮切细丝，青椒去籽切丝。土豆丝用清水冲两遍，洗掉表面淀粉。',
      tip:'土豆丝冲洗到水清，拌出来才脆不粘。'},
-    {title:'焯水', sec:120, img:'assets/bansansi-s2.jpg',
+    {title:'焯水', sec:120, img:'assets/bansansi-s2.webp',
      text:'水开下土豆丝焯 40 秒，再下胡萝卜丝和青椒丝焯 20 秒，一起捞出。',
      tip:'土豆丝透明就捞，久了就面了。'},
-    {title:'过凉', sec:120, img:'assets/bansansi-s3.jpg',
+    {title:'过凉', sec:120, img:'assets/bansansi-s3.webp',
      text:'立刻放进冰水或冷水里过凉，捞出彻底沥干。',
      tip:'过凉是脆的关键，别省。'},
-    {title:'调味', sec:180, img:'assets/bansansi-s4.jpg',
+    {title:'调味', sec:180, img:'assets/bansansi-s4.webp',
      text:'三丝放盆里，加蒜末、生抽、醋、盐、糖、香油和辣椒油，拌匀装盘。',
      tip:'拌好静置 5 分钟更入味。'}
   ],
@@ -3115,7 +3161,7 @@ let BUILTIN = [
 {
   id:'koushuiji', name:'口水鸡', sub:'红油泡着鸡，麻香带点甜',
   cat:'凉菜', level:2, minutes:40, baseServes:3, calories:420,
-  cover:'assets/koushuiji.jpg', tags:['川菜','凉菜','宴客','麻辣'],
+  cover:'assets/koushuiji.webp', tags:['川菜','凉菜','宴客','麻辣'],
   ingredients:[
     {g:'主料', items:[
       {name:'鸡腿', qty:3, unit:'只', note:'约 700 克'},
@@ -3140,16 +3186,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'煮鸡腿', sec:1080, img:'assets/koushuiji-s1.jpg',
+    {title:'煮鸡腿', sec:1080, img:'assets/koushuiji-s1.webp',
      text:'鸡腿冷水下锅，加姜葱、料酒、花椒，大火烧开转小火煮 15 分钟，关火焖 5 分钟。',
      tip:'小火煮、关火焖，鸡肉才嫩不生。筷子插鸡腿最厚处没有血水就熟。'},
-    {title:'冰镇', sec:300, img:'assets/koushuiji-s2.jpg',
+    {title:'冰镇', sec:300, img:'assets/koushuiji-s2.webp',
      text:'捞出立刻放进冰水里泡 5 分钟，捞出沥干，斩成块。',
      tip:'冰水一激，鸡皮紧实弹牙，这是口水鸡的灵魂。'},
-    {title:'调红油汁', sec:300, img:'assets/koushuiji-s3.jpg',
+    {title:'调红油汁', sec:300, img:'assets/koushuiji-s3.webp',
      text:'辣椒油、生抽、醋、糖、花椒粉、蒜末搅匀，尝一下，应该是麻辣中带回甜。',
      tip:'糖别省，回甜能压住辣。'},
-    {title:'装盘淋汁', sec:300, img:'assets/koushuiji-s4.jpg',
+    {title:'装盘淋汁', sec:300, img:'assets/koushuiji-s4.webp',
      text:'黄瓜切片垫底，鸡块码在上面，淋红油汁，撒花生碎、白芝麻和葱花。',
      tip:'淋完静置 5 分钟更入味。'}
   ],
@@ -3166,7 +3212,7 @@ let BUILTIN = [
 {
   id:'yinerlianzigeng', name:'银耳莲子羹', sub:'胶质浓稠，甜而不腻',
   cat:'甜品', level:1, minutes:65, baseServes:4, calories:180,
-  cover:'assets/yinerlianzigeng.jpg', tags:['甜品','润','老人小孩都爱','糖水'],
+  cover:'assets/yinerlianzigeng.webp', tags:['甜品','润','老人小孩都爱','糖水'],
   ingredients:[
     {g:'主料', items:[
       {name:'干银耳', qty:1, unit:'朵', note:'约 20 克'},
@@ -3179,16 +3225,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'泡发', sec:1200, img:'assets/yinerlianzigeng-s1.jpg',
+    {title:'泡发', sec:1200, img:'assets/yinerlianzigeng-s1.webp',
      text:'银耳冷水泡 20 分钟，泡开后剪掉黄色根部，撕成小朵。莲子泡 20 分钟，去掉莲心（不然会苦）。',
      tip:'银耳根部不上胶，一定要剪干净。撕得越碎越容易出胶。'},
-    {title:'煮银耳', sec:1800, img:'assets/yinerlianzigeng-s2.jpg',
+    {title:'煮银耳', sec:1800, img:'assets/yinerlianzigeng-s2.webp',
      text:'银耳加 1.5 升水，大火烧开转小火煮 30 分钟，煮到汤汁变稠、能挂勺。',
      tip:'水一次加够，中途加水会影响出胶。'},
-    {title:'加莲子红枣', sec:600, img:'assets/yinerlianzigeng-s3.jpg',
+    {title:'加莲子红枣', sec:600, img:'assets/yinerlianzigeng-s3.webp',
      text:'下莲子和红枣，继续小火煮 10 分钟。',
      tip:'莲子久煮会烂，10 分钟刚好粉糯。'},
-    {title:'调味', sec:180, img:'assets/yinerlianzigeng-s4.jpg',
+    {title:'调味', sec:180, img:'assets/yinerlianzigeng-s4.webp',
      text:'加冰糖煮到化开，关火前放枸杞，焖 5 分钟。',
      tip:'枸杞最后放，煮久了发酸。'}
   ],
@@ -3205,7 +3251,7 @@ let BUILTIN = [
 {
   id:'basihongshu', name:'拔丝红薯', sub:'拉得出丝，外脆里糯',
   cat:'甜品', level:2, minutes:25, baseServes:3, calories:380,
-  cover:'assets/basihongshu.jpg', tags:['甜品','小孩爱吃','宴客','怀旧'],
+  cover:'assets/basihongshu.webp', tags:['甜品','小孩爱吃','宴客','怀旧'],
   ingredients:[
     {g:'主料', items:[
       {name:'红薯', qty:500, unit:'克', note:'黄心、粉糯的'},
@@ -3218,16 +3264,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切块', sec:300, img:'assets/basihongshu-s1.jpg',
+    {title:'切块', sec:300, img:'assets/basihongshu-s1.webp',
      text:'红薯去皮切滚刀块，用清水冲一下、擦干水分。',
      tip:'擦干再炸，不然油会溅。块别太大，2 厘米见方好熟。'},
-    {title:'炸红薯', sec:480, img:'assets/basihongshu-s2.jpg',
+    {title:'炸红薯', sec:480, img:'assets/basihongshu-s2.webp',
      text:'油温五成热下红薯，中火炸 6 到 8 分钟，炸到表面金黄、筷子能轻松插透，捞出控油。',
      tip:'火别大，外面焦了里面还硬。'},
-    {title:'熬糖', sec:240, img:'assets/basihongshu-s3.jpg',
+    {title:'熬糖', sec:240, img:'assets/basihongshu-s3.webp',
      text:'另起锅，放糖和 2 汤匙水，小火慢熬，熬到糖化、颜色变浅黄、能拉出细丝，立刻关火。',
      tip:'熬糖是关键：浅黄拉丝就对了，颜色变深就苦了。全程别搅太猛，容易返砂。'},
-    {title:'拔丝', sec:120, img:'assets/basihongshu-s4.jpg',
+    {title:'拔丝', sec:120, img:'assets/basihongshu-s4.webp',
      text:'倒入红薯快速翻匀，让每块都裹上糖浆，撒白芝麻，装盘（盘底抹油防粘），趁热吃。',
      tip:'一定要趁热吃，凉了就粘成一块。旁边配一碗凉水，蘸一下更脆。'}
   ],
@@ -3244,7 +3290,7 @@ let BUILTIN = [
 {
   id:'jiucaichaodan', name:'韭菜炒鸡蛋', sub:'三分钟上桌，香得直接配馒头',
   cat:'快手菜', level:1, minutes:10, baseServes:2, calories:220,
-  cover:'assets/jiucaichaodan.jpg', tags:['快手','家常','10分钟','下饭'],
+  cover:'assets/jiucaichaodan.webp', tags:['快手','家常','10分钟','下饭'],
   ingredients:[
     {g:'主料', items:[
       {name:'韭菜', qty:250, unit:'克'},
@@ -3257,16 +3303,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切韭菜', sec:180, img:'assets/jiucaichaodan-s1.jpg',
+    {title:'切韭菜', sec:180, img:'assets/jiucaichaodan-s1.webp',
      text:'韭菜洗净沥干，切成 4 厘米段，根部和叶子分开放。鸡蛋打散加一小撮盐。',
      tip:'韭菜一定要沥干，带水下锅会出汤。'},
-    {title:'炒蛋', sec:120, img:'assets/jiucaichaodan-s2.jpg',
+    {title:'炒蛋', sec:120, img:'assets/jiucaichaodan-s2.webp',
      text:'热锅倒 2 汤匙油，倒蛋液，边缘凝固后推成大块，七成熟盛出。',
      tip:'蛋要嫩，别炒老。'},
-    {title:'炒韭菜', sec:120, img:'assets/jiucaichaodan-s3.jpg',
+    {title:'炒韭菜', sec:120, img:'assets/jiucaichaodan-s3.webp',
      text:'锅里补 1 汤匙油，先下韭菜根部炒 20 秒，再下叶子，大火炒 30 秒。',
      tip:'韭菜遇热就熟，全程不超过 1 分钟。'},
-    {title:'合炒', sec:60, img:'assets/jiucaichaodan-s4.jpg',
+    {title:'合炒', sec:60, img:'assets/jiucaichaodan-s4.webp',
      text:'倒回鸡蛋，加盐和白胡椒粉，翻两下立刻出锅。',
      tip:'盐最后放，早放韭菜会出水。'}
   ],
@@ -3283,7 +3329,7 @@ let BUILTIN = [
 {
   id:'xiangguyoucai', name:'香菇油菜', sub:'清清爽爽一盘绿',
   cat:'清淡少油', level:1, minutes:15, baseServes:2, calories:130,
-  cover:'assets/xiangguyoucai.jpg', tags:['素菜','清淡','快手','宴客'],
+  cover:'assets/xiangguyoucai.webp', tags:['素菜','清淡','快手','宴客'],
   ingredients:[
     {g:'主料', items:[
       {name:'油菜', qty:400, unit:'克', note:'小棵的上海青'},
@@ -3299,16 +3345,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'洗切', sec:300, img:'assets/xiangguyoucai-s1.jpg',
+    {title:'洗切', sec:300, img:'assets/xiangguyoucai-s1.webp',
      text:'油菜掰开洗净，香菇去蒂切厚片。',
      tip:'香菇蒂别扔，撕碎一起炒更香。'},
-    {title:'焯油菜', sec:120, img:'assets/xiangguyoucai-s2.jpg',
+    {title:'焯油菜', sec:120, img:'assets/xiangguyoucai-s2.webp',
      text:'水开加半勺盐和几滴油，下油菜烫 30 秒，捞出摆盘。',
      tip:'加油盐焯水，油菜才翠绿。'},
-    {title:'炒香菇', sec:240, img:'assets/xiangguyoucai-s3.jpg',
+    {title:'炒香菇', sec:240, img:'assets/xiangguyoucai-s3.webp',
      text:'锅里放油，下蒜末炒香，放香菇中火炒 3 分钟，炒到变软出水。',
      tip:'香菇要炒透才香，别一软就停。'},
-    {title:'勾芡淋汁', sec:120, img:'assets/xiangguyoucai-s4.jpg',
+    {title:'勾芡淋汁', sec:120, img:'assets/xiangguyoucai-s4.webp',
      text:'加蚝油、生抽和清水，煮开后淋水淀粉收稠，浇在油菜上。',
      tip:'芡汁薄一点，能挂住就好。'}
   ],
@@ -3326,7 +3372,7 @@ let BUILTIN = [
 {
   id:'hongshaoqiezi', name:'红烧茄子', sub:'软糯挂汁，拌饭一绝',
   cat:'下饭菜', level:1, minutes:25, baseServes:3, calories:320,
-  cover:'assets/hsqz.jpg', tags:['素菜','下饭','家常','软糯'],
+  cover:'assets/hsqz.webp', tags:['素菜','下饭','家常','软糯'],
   ingredients:[
     {g:'主料', items:[
       {name:'长茄子', qty:500, unit:'克', note:'紫皮细长的更嫩'},
@@ -3344,19 +3390,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切块泡水', sec:300, img:'assets/hsqz-1.jpg',
+    {title:'切块泡水', sec:300, img:'assets/hsqz-1.webp',
      text:'茄子切滚刀块，泡淡盐水 5 分钟，捞出攥干水。',
      tip:'泡过水的茄子不吸油，也不发黑。'},
-    {title:'拍粉', sec:180, img:'assets/hsqz-2.jpg',
+    {title:'拍粉', sec:180, img:'assets/hsqz-2.webp',
      text:'茄块拌上干淀粉，抖掉多余的粉，表面薄薄一层就够。',
      tip:'裹太厚会糊，煎出来发硬。'},
-    {title:'煎茄子', sec:300, img:'assets/hsqz-3.jpg',
+    {title:'煎茄子', sec:300, img:'assets/hsqz-3.webp',
      text:'平底锅放 4 汤匙油，中火把茄块煎到两面金黄，盛出。',
      tip:'煎比炸省油，一样软糯。'},
-    {title:'调汁', sec:120, img:'assets/hongshaoqiezi-s4.jpg',
+    {title:'调汁', sec:120, img:'assets/hongshaoqiezi-s4.webp',
      text:'碗里放生抽、老抽、白糖、香醋、淀粉和半碗清水，搅匀备用。',
      tip:'淀粉先用水化开，倒进锅里才不结块。'},
-    {title:'烧入味', sec:180, img:'assets/hongshaoqiezi-s5.jpg',
+    {title:'烧入味', sec:180, img:'assets/hongshaoqiezi-s5.webp',
      text:'锅里留底油炒香蒜末，倒茄子和调好的汁，中火烧 2 分钟，放青椒翻匀，汁浓就出锅。',
      tip:'汁收浓再出锅，才能挂在茄子上。'}
   ],
@@ -3374,7 +3420,7 @@ let BUILTIN = [
 {
   id:'suantaichaorou', name:'蒜苔炒肉', sub:'翠绿脆嫩，十分钟上桌',
   cat:'快手菜', level:1, minutes:18, baseServes:2, calories:380,
-  cover:'assets/stcr.jpg', tags:['下饭','快手','家常','肉菜'],
+  cover:'assets/stcr.webp', tags:['下饭','快手','家常','肉菜'],
   ingredients:[
     {g:'主料', items:[
       {name:'蒜苔', qty:300, unit:'克', note:'掐得动的才嫩'},
@@ -3394,19 +3440,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'腌肉丝', sec:480, img:'assets/stcr-1.jpg',
+    {title:'腌肉丝', sec:480, img:'assets/stcr-1.webp',
      text:'里脊切细丝，加生抽、料酒、淀粉、白胡椒粉抓匀，腌 8 分钟。',
      tip:'抓到手上发黏，炒出来才嫩。'},
-    {title:'处理蒜苔', sec:120, img:'assets/suantaichaorou-s2.jpg',
+    {title:'处理蒜苔', sec:120, img:'assets/suantaichaorou-s2.webp',
      text:'蒜苔掐掉老根，切成 4 厘米的段；水开下锅焯 30 秒捞出。',
      tip:'焯一下去辛辣味，炒出来更翠绿。'},
-    {title:'滑炒肉丝', sec:150, img:'assets/stcr-2.jpg',
+    {title:'滑炒肉丝', sec:150, img:'assets/stcr-2.webp',
      text:'热锅凉油，下肉丝快速划散，一变白就盛出来。',
      tip:'肉丝在锅里待久了就柴。'},
-    {title:'大火合炒', sec:120, img:'assets/stcr-3.jpg',
+    {title:'大火合炒', sec:120, img:'assets/stcr-3.webp',
      text:'锅里下蒜片和蒜苔，大火翻炒 1 分钟，倒回肉丝。',
      tip:'全程大火，蒜苔才脆。'},
-    {title:'调味出锅', sec:60, img:'assets/suantaichaorou-s5.jpg',
+    {title:'调味出锅', sec:60, img:'assets/suantaichaorou-s5.webp',
      text:'加盐和 1 茶匙生抽，翻匀立刻出锅。',
      tip:'盐最后放，蒜苔不出水。'}
   ],
@@ -3424,7 +3470,7 @@ let BUILTIN = [
 {
   id:'laziji', name:'辣子鸡', sub:'在一堆辣椒里找鸡丁的快乐',
   cat:'下饭菜', level:2, minutes:40, baseServes:3, calories:650,
-  cover:'assets/lzj.jpg', tags:['川菜','下饭','宴客','重口'],
+  cover:'assets/lzj.webp', tags:['川菜','下饭','宴客','重口'],
   ingredients:[
     {g:'主料', items:[
       {name:'去骨鸡腿肉', qty:500, unit:'克', note:'带皮更香'},
@@ -3447,19 +3493,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'切丁腌制', sec:900, img:'assets/lzj-1.jpg',
+    {title:'切丁腌制', sec:900, img:'assets/lzj-1.webp',
      text:'鸡腿肉切成 2 厘米见方的丁，加料酒、生抽、盐、白胡椒粉、淀粉和姜片抓匀，腌 15 分钟。',
      tip:'带皮鸡腿肉炸出来才香，鸡胸肉会柴。'},
-    {title:'第一次炸', sec:420, img:'assets/lzj-2.jpg',
+    {title:'第一次炸', sec:420, img:'assets/lzj-2.webp',
      text:'油烧到六成热，筷子插进去周围冒小泡，下鸡丁中火炸 4 分钟，捞出。',
      tip:'这一遍是把肉里的水汽炸出去。'},
-    {title:'复炸上色', sec:240, img:'assets/laziji-s3.jpg',
+    {title:'复炸上色', sec:240, img:'assets/laziji-s3.webp',
      text:'油温升到八成热，鸡丁回锅炸 1 分钟，表面金黄酥脆立刻捞出。',
      tip:'复炸才脆，别省这一步。'},
-    {title:'炒香料', sec:180, img:'assets/lzj-3.jpg',
+    {title:'炒香料', sec:180, img:'assets/lzj-3.webp',
      text:'锅里留 2 汤匙油，小火下干辣椒、花椒和蒜片，炒 40 秒出香味。',
      tip:'全程小火，辣椒一黑就发苦。'},
-    {title:'合炒出锅', sec:120, img:'assets/laziji-s5.jpg',
+    {title:'合炒出锅', sec:120, img:'assets/laziji-s5.webp',
      text:'倒回鸡丁，加白糖，大火翻炒 1 分钟，撒白芝麻出锅。',
      tip:'糖只提鲜，吃不出甜味。'}
   ],
@@ -3477,7 +3523,7 @@ let BUILTIN = [
 {
   id:'zhengmifan', name:'蒸大米饭', sub:'米粒分明不夹生，第一次蒸饭就成功',
   cat:'新手入门', level:1, minutes:45, baseServes:2, calories:230,
-  cover:'assets/zhengmifan.jpg', tags:['新手','主食','电饭煲','一学就会'],
+  cover:'assets/zhengmifan.webp', tags:['新手','主食','电饭煲','一学就会'],
   ingredients:[
     {g:'主料', items:[{name:'大米', qty:200, unit:'克', note:'约 1 量杯半'}]},
     {g:'辅料', items:[
@@ -3486,16 +3532,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'轻淘两遍', sec:60, img:'assets/zhengmifan-s1.jpg',
+    {title:'轻淘两遍', sec:60, img:'assets/zhengmifan-s1.webp',
      text:'大米放进碗里，加清水轻轻搅两下倒掉，再重复一遍，洗掉表面浮尘即可，不用使劲搓。',
      tip:'别反复淘到水完全清澈，米香和表层营养会一起被洗掉。'},
-    {title:'浸泡后定水', sec:1200, img:'assets/zhengmifan-s2.jpg',
+    {title:'浸泡后定水', sec:1200, img:'assets/zhengmifan-s2.webp',
      text:'淘好的米浸泡 15 分钟，沥干后放进电饭煲内胆，按米水 1:1.2 加水：200 克米约加 240 毫升水，滴两滴食用油。',
      tip:'没有量杯就用手指量：米铺平后加水到食指第一个指节。新米少一点水，陈米多一点水。'},
-    {title:'按煮饭键焖透', sec:1800, img:'assets/zhengmifan-s3.jpg',
+    {title:'按煮饭键焖透', sec:1800, img:'assets/zhengmifan-s3.webp',
      text:'用纸巾擦干内胆外壁，放回电饭煲，盖盖按「煮饭」或「精煮」。跳保温后再焖 10 分钟再开盖。',
      tip:'中途别频繁开盖，蒸汽跑了容易夹生。煮好先别拔电源，利用保温焖透。'},
-    {title:'翻松再盛碗', sec:60, img:'assets/zhengmifan-s4.jpg',
+    {title:'翻松再盛碗', sec:60, img:'assets/zhengmifan-s4.webp',
      text:'开盖用饭勺从锅边往中间轻轻翻松米饭，再盖上焖 2 分钟，然后盛碗。',
      tip:'翻松能让多余水汽散掉，米粒更分明；不翻松锅底容易压成一块。'}
   ],
@@ -3513,7 +3559,7 @@ let BUILTIN = [
 {
   id:'zhushuimian', name:'煮面条', sub:'不粘不坨不夹生，清汤拌面都好吃',
   cat:'新手入门', level:1, minutes:15, baseServes:1, calories:350,
-  cover:'assets/zhushuimian.jpg', tags:['新手','主食','一人食','10分钟'],
+  cover:'assets/zhushuimian.webp', tags:['新手','主食','一人食','10分钟'],
   ingredients:[
     {g:'主料', items:[{name:'细挂面', qty:100, unit:'克', note:'约一小把'}]},
     {g:'辅料', items:[
@@ -3528,16 +3574,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'烧够一锅水', sec:300, img:'assets/zhushuimian-s1.jpg',
+    {title:'烧够一锅水', sec:300, img:'assets/zhushuimian-s1.webp',
      text:'锅里加 1.5 升清水，大火烧到水面大滚、锅底不断冒大泡，再准备下面条。',
      tip:'水一定要宽，水少下面容易粘成一团。水没大开别下面。'},
-    {title:'下锅立刻搅散', sec:30, img:'assets/zhushuimian-s2.jpg',
+    {title:'下锅立刻搅散', sec:30, img:'assets/zhushuimian-s2.webp',
      text:'把关火保持中大火，把挂面下入沸水，用筷子顺着锅边轻轻推动，让面条全散开。',
      tip:'面条刚下锅最容易粘底，前 30 秒要搅两三次；一次别下太多。'},
-    {title:'点水尝熟度', sec:180, img:'assets/zhushuimian-s3.jpg',
+    {title:'点水尝熟度', sec:180, img:'assets/zhushuimian-s3.webp',
      text:'第一次沸腾后加半碗凉水，再次煮开后夹一根面条咬开，里面没有硬白芯就是熟了，一般 3 到 5 分钟。',
      tip:'不同面条耐煮程度不同，尝一口最稳；给老人吃可以多煮 1 分钟。'},
-    {title:'烫青菜捞面调味', sec:60, img:'assets/zhushuimian-s4.jpg',
+    {title:'烫青菜捞面调味', sec:60, img:'assets/zhushuimian-s4.webp',
      text:'关火前放入青菜烫 30 秒；漏勺捞出面条沥干，放进加了少许盐、香油、葱花的汤碗，或加生抽、香油拌匀。',
      tip:'做清汤面先用开水冲好汤底再放面；做拌面可把面过一下凉白开更清爽。'}
   ],
@@ -3555,7 +3601,7 @@ let BUILTIN = [
 {
   id:'baizhou', name:'白米粥', sub:'米粒开花、绵滑挂勺，养胃又省钱',
   cat:'新手入门', level:1, minutes:60, baseServes:2, calories:160,
-  cover:'assets/baizhou.jpg', tags:['新手','稀饭','养胃','早餐'],
+  cover:'assets/baizhou.webp', tags:['新手','稀饭','养胃','早餐'],
   ingredients:[
     {g:'主料', items:[{name:'大米', qty:80, unit:'克', note:'约半量杯'}]},
     {g:'辅料', items:[
@@ -3564,16 +3610,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'淘米后浸泡', sec:1200, img:'assets/baizhou-s1.jpg',
+    {title:'淘米后浸泡', sec:1200, img:'assets/baizhou-s1.webp',
      text:'大米轻轻淘洗两遍，加清水没过米面浸泡 20 分钟，让米粒吸饱水。',
      tip:'泡过的米更容易煮开花，能省不少时间；赶时间不泡也行，多熬 10 分钟。'},
-    {title:'水开下米搅匀', sec:120, img:'assets/baizhou-s2.jpg',
+    {title:'水开下米搅匀', sec:120, img:'assets/baizhou-s2.webp',
      text:'锅里加约 1.2 升清水大火烧开，倒入泡好的大米，用木勺搅几下防止米粒沉底粘锅。',
      tip:'水开再下米，米粒在锅里翻滚，不容易糊底。'},
-    {title:'小火慢熬出稠', sec:2400, img:'assets/baizhou-s3.jpg',
+    {title:'小火慢熬出稠', sec:2400, img:'assets/baizhou-s3.webp',
      text:'再次煮开后转最小火，锅盖斜着留一条缝，每 10 分钟用木勺搅一次，熬 35 到 40 分钟到米粒开花、粥面浓稠。',
      tip:'锅盖留缝防溢锅；砂锅更香，但一定要勤搅防粘底。'},
-    {title:'关火焖出米油', sec:300, img:'assets/baizhou-s4.jpg',
+    {title:'关火焖出米油', sec:300, img:'assets/baizhou-s4.webp',
      text:'关火盖盖焖 5 分钟，用木勺盛出。喜欢咸口可加一小撮盐，或配榨菜、腐乳、鸡蛋。',
      tip:'粥放凉会更稠；喜欢稀一点就趁热喝，或加热水调开。'}
   ],
@@ -3591,7 +3637,7 @@ let BUILTIN = [
 {
   id:'xiaomizhou', name:'小米粥', sub:'金黄出米油，暖胃不糊底',
   cat:'新手入门', level:1, minutes:40, baseServes:2, calories:180,
-  cover:'assets/xiaomizhou.jpg', tags:['新手','稀饭','养胃','早餐'],
+  cover:'assets/xiaomizhou.webp', tags:['新手','稀饭','养胃','早餐'],
   ingredients:[
     {g:'主料', items:[{name:'小米', qty:100, unit:'克', note:'约半量杯'}]},
     {g:'辅料', items:[
@@ -3600,16 +3646,16 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'轻淘小米泡一会', sec:600, img:'assets/xiaomizhou-s1.jpg',
+    {title:'轻淘小米泡一会', sec:600, img:'assets/xiaomizhou-s1.webp',
      text:'小米用清水轻轻冲两遍，不要用力揉搓，再加清水泡 10 分钟。',
      tip:'小米很细，用力搓会让米油流失，煮出来就不香了。'},
-    {title:'大滚水开下米', sec:90, img:'assets/xiaomizhou-s2.jpg',
+    {title:'大滚水开下米', sec:90, img:'assets/xiaomizhou-s2.webp',
      text:'锅里加 1.2 升水大火烧到滚开，倒入小米，用木勺搅散防止沉底。',
      tip:'一定要水开再下小米，这是小米粥出米油的关键。'},
-    {title:'小火熬出米油', sec:1800, img:'assets/xiaomizhou-s3.jpg',
+    {title:'小火熬出米油', sec:1800, img:'assets/xiaomizhou-s3.webp',
      text:'再次煮开后转最小火，盖盖留缝，隔一会儿搅一下，熬 25 到 30 分钟到粥面金黄粘稠。放红枣就在最后 10 分钟加。',
      tip:'锅盖留缝防溢锅；保持小火微沸，别让粥大滚。'},
-    {title:'关火焖 5 分钟', sec:300, img:'assets/xiaomizhou-s4.jpg',
+    {title:'关火焖 5 分钟', sec:300, img:'assets/xiaomizhou-s4.webp',
      text:'关火盖盖焖 5 分钟，表面会结出一层细腻米油，用勺子盛出即可。',
      tip:'不加糖也有自然米香；喜甜可放两颗去核红枣一起熬。'}
   ],
@@ -3627,7 +3673,7 @@ let BUILTIN = [
 {
   id:'nanguazhou', name:'南瓜粥', sub:'南瓜自然甜，软糯细腻老少都爱',
   cat:'新手入门', level:1, minutes:45, baseServes:3, calories:190,
-  cover:'assets/nanguazhou.jpg', tags:['新手','稀饭','早餐','小孩爱吃'],
+  cover:'assets/nanguazhou.webp', tags:['新手','稀饭','早餐','小孩爱吃'],
   ingredients:[
     {g:'主料', items:[
       {name:'大米', qty:100, unit:'克'},
@@ -3636,16 +3682,16 @@ let BUILTIN = [
     {g:'辅料', items:[{name:'清水', qty:1300, unit:'毫升'}]}
   ],
   steps:[
-    {title:'南瓜去皮切小块', sec:300, img:'assets/nanguazhou-s1.jpg',
+    {title:'南瓜去皮切小块', sec:300, img:'assets/nanguazhou-s1.webp',
      text:'南瓜去皮去瓤，切成约 2 厘米的小块；大米轻轻淘洗两遍，泡 10 分钟。',
      tip:'南瓜切小一点熟得快；老南瓜颜色深、甜度高，煮出来更香。'},
-    {title:'大米先煮开花', sec:1200, img:'assets/nanguazhou-s2.jpg',
+    {title:'大米先煮开花', sec:1200, img:'assets/nanguazhou-s2.webp',
      text:'锅中加 1.3 升水大火烧开，下大米煮开后转小火熬 20 分钟，煮到米粒开花。',
      tip:'先煮米再放南瓜，米粒才能充分开花，粥底更绵滑。'},
-    {title:'加南瓜压成泥', sec:900, img:'assets/nanguazhou-s3.jpg',
+    {title:'加南瓜压成泥', sec:900, img:'assets/nanguazhou-s3.webp',
      text:'放入南瓜块继续小火煮 15 分钟，用木勺把软烂的南瓜压成泥，和米粥搅匀。',
      tip:'喜欢有颗粒感就少压几下；给老人小孩喝就压得细一点。'},
-    {title:'熬稠焖好出锅', sec:180, img:'assets/nanguazhou-s4.jpg',
+    {title:'熬稠焖好出锅', sec:180, img:'assets/nanguazhou-s4.webp',
      text:'熬到粥呈金黄色、浓稠挂勺，尝一下甜度，一般不额外加糖；关火焖 3 分钟盛碗。',
      tip:'太稀就开盖小火再收 5 分钟，期间不停搅动防糊底。'}
   ],
@@ -3663,7 +3709,7 @@ let BUILTIN = [
 {
   id:'foxiaotiao', name:'佛跳墙', sub:'山海干货慢火封坛，一开盖满屋香',
   cat:'厨神进阶', level:3, minutes:600, baseServes:6, calories:520,
-  cover:'assets/foxiaotiao.jpg', tags:['厨神','宴客','硬菜','需要耐心'],
+  cover:'assets/foxiaotiao.webp', tags:['厨神','宴客','硬菜','需要耐心'],
   ingredients:[
     {g:'海味主料', items:[
       {name:'干海参', qty:2, unit:'条', note:'提前 2 天泡发'},
@@ -3685,19 +3731,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'提前泡发干货', sec:7200, img:'assets/foxiaotiao-s1.jpg',
+    {title:'提前泡发干货', sec:7200, img:'assets/foxiaotiao-s1.webp',
      text:'海参、鲍鱼、花菇、干贝分别用清水冷藏泡发：干贝花菇泡 4 小时，鲍鱼泡 24 小时，海参按包装说明煮泡 1 到 2 天，中途换水 2 到 3 次。',
      tip:'泡发容器全程不能沾油，海参遇油容易化；放冰箱冷藏泡发更安全。'},
-    {title:'吊一锅清高汤', sec:7200, img:'assets/foxiaotiao-s2.jpg',
+    {title:'吊一锅清高汤', sec:7200, img:'assets/foxiaotiao-s2.webp',
      text:'老母鸡半只和筒骨冷水下锅焯水，煮出血沫后捞出冲净；加 3 升清水、姜片、葱结、火腿块，大火烧开转小火吊 2 小时，过滤出约 1.5 升高汤，加盐调味。',
      tip:'全程保持小火微沸，汤才清；中途撇去浮油和浮沫，最后用细筛过滤。'},
-    {title:'海味分别预处理', sec:600, img:'assets/foxiaotiao-s3.jpg',
+    {title:'海味分别预处理', sec:600, img:'assets/foxiaotiao-s3.webp',
      text:'海参切段，鲍鱼刷净划十字花刀，花菇去蒂，鹌鹑蛋煮熟剥壳，火腿切薄片；海参、鲍鱼、花菇分别用高汤加姜片和少许黄酒煮 2 分钟去腥。',
      tip:'每样先焯煮去腥，最后一起炖才不会浑汤；鲍鱼划花刀更入味。'},
-    {title:'分层码入陶坛', sec:300, img:'assets/foxiaotiao-s4.jpg',
+    {title:'分层码入陶坛', sec:300, img:'assets/foxiaotiao-s4.webp',
      text:'深陶坛底部铺姜片葱段，依次码入花菇、干贝、火腿、鹌鹑蛋、海参、鲍鱼，轻轻压实；沿坛边缓缓注入高汤到八分满，淋 100 毫升黄酒。',
      tip:'耐炖的放下面，海参鲍鱼放上面保持形状完整；汤别灌满，炖时会溢出。'},
-    {title:'封坛隔水慢炖', sec:9000, img:'assets/foxiaotiao-s5.jpg',
+    {title:'封坛隔水慢炖', sec:9000, img:'assets/foxiaotiao-s5.webp',
      text:'坛口盖一张荷叶或耐高温保鲜膜，再压上坛盖；放入大蒸锅隔水炖 2.5 到 3 小时，中途补开水保持水位，关火再焖 20 分钟。开坛撇油，尝味补盐。',
      tip:'蒸锅水要一直有，别烧干；时间紧可用高压锅，上汽后转小火压 40 分钟，再焖 20 分钟。'}
   ],
@@ -3715,7 +3761,7 @@ let BUILTIN = [
 {
   id:'songshuguiyu', name:'松鼠鳜鱼', sub:'刀工、油温、糖醋汁一次到位，宴客硬菜',
   cat:'厨神进阶', level:3, minutes:70, baseServes:4, calories:480,
-  cover:'assets/songshuguiyu.jpg', tags:['厨神','宴客','硬菜','酸甜'],
+  cover:'assets/songshuguiyu.webp', tags:['厨神','宴客','硬菜','酸甜'],
   ingredients:[
     {g:'主料', items:[{name:'鳜鱼', qty:1, unit:'条', note:'约 750 克'}]},
     {g:'腌鱼料', items:[
@@ -3738,19 +3784,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'去骨改十字花刀', sec:1200, img:'assets/songshuguiyu-s1.jpg',
+    {title:'去骨改十字花刀', sec:1200, img:'assets/songshuguiyu-s1.webp',
      text:'鳜鱼去鳞去内脏，冲洗到没有血水，剁下鱼头；刀贴脊骨片下两侧鱼肉，剔净小刺；鱼肉皮朝下，先斜切再直切十字花刀，深至鱼皮但不切破。',
      tip:'刀距约 0.8 厘米，新手可请鱼摊帮忙去骨；鱼皮一定不能切断，炸的时候才不散。'},
-    {title:'腌制后拍满干粉', sec:600, img:'assets/songshuguiyu-s2.jpg',
+    {title:'腌制后拍满干粉', sec:600, img:'assets/songshuguiyu-s2.webp',
      text:'鱼头鱼身用姜片、葱段、料酒和少许盐抓匀腌 10 分钟；挑出葱姜，用厨房纸吸干水分，花刀缝里也均匀拍满干淀粉，再抖掉多余粉。',
      tip:'粉要拍匀且抖掉余粉，炸出来花纹才粒粒分明，油也不容易糊。'},
-    {title:'六成油温炸定型', sec:240, img:'assets/songshuguiyu-s3.jpg',
+    {title:'六成油温炸定型', sec:240, img:'assets/songshuguiyu-s3.webp',
      text:'锅中倒油烧至六成热，筷子插进去周围冒小泡；手提鱼尾把鱼身慢慢浸入油中，先炸 10 秒定型，再整个放下，中火炸 3 到 4 分钟至金黄酥脆后捞出。',
      tip:'下锅时鱼皮朝上、花刀朝外，用勺舀热油淋鱼身帮助花纹张开；油温不够会吸油。'},
-    {title:'复炸摆盘', sec:180, img:'assets/songshuguiyu-s4.jpg',
+    {title:'复炸摆盘', sec:180, img:'assets/songshuguiyu-s4.webp',
      text:'油温升到七成热，下鱼头炸熟，鱼身复炸 30 秒到外壳硬挺金黄，捞出沥油；鱼头朝上、鱼身花纹朝外摆入长盘。',
      tip:'复炸逼出水分更酥脆，颜色变深马上捞出，别炸焦。'},
-    {title:'熬糖醋汁浇鱼', sec:240, img:'assets/songshuguiyu-s5.jpg',
+    {title:'熬糖醋汁浇鱼', sec:240, img:'assets/songshuguiyu-s5.webp',
      text:'锅留少许底油，下番茄酱小火炒出红油，加白糖、白醋、清水和一小撮盐煮开，淋水淀粉勾薄芡，熬到冒大泡、勺背能挂住汁；撒松子仁，趁热均匀浇在鱼身上。',
      tip:'汁要最后熬、趁热浇，芡别太稠；酸甜度尝一下，按自己口味微调糖醋。'}
   ],
@@ -3768,7 +3814,7 @@ let BUILTIN = [
 {
   id:'dongporou', name:'东坡肉', sub:'慢火焖到酥而不碎，肥而不腻入口即化',
   cat:'厨神进阶', level:3, minutes:180, baseServes:4, calories:620,
-  cover:'assets/dongporou.jpg', tags:['厨神','宴客','硬菜','需要耐心'],
+  cover:'assets/dongporou.webp', tags:['厨神','宴客','硬菜','需要耐心'],
   ingredients:[
     {g:'主料', items:[{name:'带皮五花肉', qty:1000, unit:'克', note:'选肥瘦相间五层肉'}]},
     {g:'调料', items:[
@@ -3781,19 +3827,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'焯水切成方块', sec:900, img:'assets/dongporou-s1.jpg',
+    {title:'焯水切成方块', sec:900, img:'assets/dongporou-s1.webp',
      text:'整块带皮五花肉皮朝上，冷水下锅加姜片和料酒焯 10 分钟，捞出用温水冲洗干净；切成约 5 厘米见方的大块。',
      tip:'焯水后再切，肉块不易变形；切大块久炖才不散，别切太小。'},
-    {title:'棉绳十字捆扎', sec:300, img:'assets/dongporou-s2.jpg',
+    {title:'棉绳十字捆扎', sec:300, img:'assets/dongporou-s2.webp',
      text:'每块肉皮朝下，用泡软的棉绳呈十字捆扎紧实，系成活结，炖好后一拉就能解开。',
      tip:'棉绳捆紧能保持方块完整；没有棉绳可用粽叶条代替。'},
-    {title:'砂锅垫底码肉', sec:420, img:'assets/dongporou-s3.jpg',
+    {title:'砂锅垫底码肉', sec:420, img:'assets/dongporou-s3.webp',
      text:'砂锅底部铺满葱段和姜片，肉块皮朝下整齐码放，撒入冰糖，淋生抽和老抽，倒入黄酒至没过肉块一半以上，不够就补少量热水。',
      tip:'尽量用黄酒不加水，酒香更浓；汤至少没过肉块 2/3，中途别让肉露出来。'},
-    {title:'小火慢焖九十分钟', sec:5400, img:'assets/dongporou-s4.jpg',
+    {title:'小火慢焖九十分钟', sec:5400, img:'assets/dongporou-s4.webp',
      text:'大火烧开后撇去浮沫，盖盖转最小火焖 90 分钟；把肉翻面让皮朝上，再焖 30 分钟，筷子能轻松插透即可。',
      tip:'砂锅保温强，火一定要小；中途汤少了补少量开水，别加冷水。'},
-    {title:'收汁再蒸更酥糯', sec:1200, img:'assets/dongporou-s5.jpg',
+    {title:'收汁再蒸更酥糯', sec:1200, img:'assets/dongporou-s5.webp',
      text:'取出肉块解开棉绳，皮朝上放进小盅；原汤撇去浮油后大火收浓，浇在肉上，再上锅大火蒸 15 分钟。',
      tip:'最后蒸一遍，肉皮更透亮、肥肉入口即化；收汁时勤搅防糊。'}
   ],
@@ -3811,7 +3857,7 @@ let BUILTIN = [
 {
   id:'wensidoufu', name:'文思豆腐', sub:'刀工挑战，豆腐细如发丝，清汤鲜掉眉毛',
   cat:'厨神进阶', level:3, minutes:50, baseServes:4, calories:160,
-  cover:'assets/wensidoufu.jpg', tags:['厨神','宴客','刀工','清淡'],
+  cover:'assets/wensidoufu.webp', tags:['厨神','宴客','刀工','清淡'],
   ingredients:[
     {g:'主料', items:[{name:'嫩豆腐', qty:300, unit:'克', note:'选最嫩的内酯豆腐'}]},
     {g:'配料', items:[
@@ -3827,19 +3873,19 @@ let BUILTIN = [
     ]}
   ],
   steps:[
-    {title:'所有配料切细丝', sec:600, img:'assets/wensidoufu-s1.jpg',
+    {title:'所有配料切细丝', sec:600, img:'assets/wensidoufu-s1.webp',
      text:'熟火腿、泡发香菇、青菜叶分别切成极细的丝；嫩豆腐取中间最平整的一块，切去四边老皮备用。',
      tip:'配料切得越细越好，最好和豆腐丝粗细差不多；刀和砧板先冲湿防粘。'},
-    {title:'豆腐片薄再切丝', sec:900, img:'assets/wensidoufu-s2.jpg',
+    {title:'豆腐片薄再切丝', sec:900, img:'assets/wensidoufu-s2.webp',
      text:'刀刃沾水，先把豆腐轻轻片成薄片，再叠起来切成细丝；切好的豆腐丝连刀背一起放进清水中，轻轻拨散。',
      tip:'片刀要稳，刀刃常沾水防粘；切得慢没关系，千万别用力按碎豆腐。'},
-    {title:'高汤烧开下配料', sec:240, img:'assets/wensidoufu-s3.jpg',
+    {title:'高汤烧开下配料', sec:240, img:'assets/wensidoufu-s3.webp',
      text:'锅中倒入清鸡汤大火烧开，加少许盐和白胡椒粉，下火腿丝、香菇丝和青菜丝煮 1 分钟。',
      tip:'汤保持微沸就好，不要大滚，否则后面下豆腐丝容易冲散。'},
-    {title:'滑入豆腐丝轻推', sec:120, img:'assets/wensidoufu-s4.jpg',
+    {title:'滑入豆腐丝轻推', sec:120, img:'assets/wensidoufu-s4.webp',
      text:'把泡散的豆腐丝用漏勺轻轻滑入汤中，用勺背沿着锅边慢慢推两下，让豆腐丝自然散开，小火煮 1 分钟。',
      tip:'千万别用勺搅拌，豆腐丝一搅就断成一团；用勺背轻推。'},
-    {title:'薄芡托起出锅', sec:120, img:'assets/wensidoufu-s5.jpg',
+    {title:'薄芡托起出锅', sec:120, img:'assets/wensidoufu-s5.webp',
      text:'淋入水淀粉，边淋边用勺背轻推，汤呈薄芡、豆腐丝悬浮在汤中即可关火，盛入汤碗。',
      tip:'芡要薄，能托住豆腐丝就行；芡太稠会糊成一团，失去清汤口感。'}
   ],
@@ -3863,7 +3909,7 @@ const BUILTIN_CN = BUILTIN;
 let GUIDES_CN = [
   {
     id:'zaocan', name:'早饭怎么吃', sub:'10 到 20 分钟，热乎、顶饱、不费脑', badge:'早餐指南',
-    cover:'assets/xiaomizhou.jpg', minutes:15,
+    cover:'assets/xiaomizhou.webp', minutes:15,
     intro:'早饭不用做得很复杂，记住一个搭配公式：一份主食 + 一份蛋白质 + 一点蔬菜或水果。主食给脑子供能，鸡蛋、牛奶或豆制品顶饱，蔬菜水果补维生素。',
     combos:[
       {title:'小米粥 + 蒸蛋羹 + 凉拌黄瓜', time:'15 分钟', desc:'暖胃清淡，一口粥一口蛋，老人小孩都适合。', ids:['xiaomizhou','zhengdangeng','liangbanhuanggua']},
@@ -3884,7 +3930,7 @@ let GUIDES_CN = [
   },
   {
     id:'wucan', name:'午饭怎么吃', sub:'一荤一素一主食，吃饱不犯困', badge:'午餐指南',
-    cover:'assets/fanqie.jpg', minutes:25,
+    cover:'assets/fanqie.webp', minutes:25,
     intro:'午饭要吃饱，也要吃得均衡：一荤一素一主食是最好记的搭配。主食给下午供能，荤菜补蛋白质，素菜补纤维和维生素。油盐别太重，下午才不容易犯困。',
     combos:[
       {title:'番茄炒蛋 + 蒜蓉西兰花 + 蒸大米饭', time:'25 分钟', desc:'酸甜开胃、颜色好看，新手第一套完整午饭。', ids:['fanqiechaodan','xilanhua','zhengmifan']},
@@ -3905,7 +3951,7 @@ let GUIDES_CN = [
   },
   {
     id:'wancan', name:'晚饭怎么吃', sub:'七分饱、少油少盐，清淡好消化', badge:'晚餐指南',
-    cover:'assets/luyu.jpg', minutes:30,
+    cover:'assets/luyu.webp', minutes:30,
     intro:'晚上活动少，晚饭吃七分饱就好：主食减半，多蔬菜，配一点鱼、蛋或豆腐这类好消化的蛋白质，少油炸、少重辣。尽量在睡前 3 小时吃完。',
     combos:[
       {title:'清蒸鲈鱼 + 蒜蓉西兰花 + 白米粥', time:'30 分钟', desc:'高蛋白、低油脂，鱼和蔬菜都清淡，晚上吃无负担。', ids:['qingzhengluyu','xilanhua','baizhou']},
@@ -4175,6 +4221,22 @@ const I18N = {
       {re:/^已记录 (\d+) 次 · 最近：(.+)（(\d+)\/(\d+)）$/, en:(m,self)=>m[1]+' check-ins · Latest: '+self.tr(m[2])+' ('+m[3]+'/'+m[4]+')', tw:(m,self)=>self.s2t(m[0])},
       {re:/^登录后开启 · 自动记时间，可写备注与感悟$/, en:'Sign in to start · time is logged automatically, with notes and reflections', tw:(m,self)=>self.s2t(m[0])},
       {re:/^记录每一次下厨的成果与感悟$/, en:'Record each dish, with notes & reflections', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^把每一次下厨，留成自己的味道$/, en:'Keep every dish you cook — and how it tasted', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^今日厨房$/, en:'Today’s kitchen', tw:'今日廚房'},
+      {re:/^好好吃饭，$/, en:'Eat well,', tw:'好好吃飯，'},
+      {re:/^认真记录。$/, en:'and remember it.', tw:'認真記錄。'},
+      {re:/^拍下今天的成果$/, en:'Capture today’s dish', tw:'拍下今天的成果'},
+      {re:/^拍一张成品照，或从相册选一张；不添加照片也能直接保存$/, en:'Take a photo or pick one from your album — or save without one.', tw:'拍一張成品照，或從相冊選一張；不添加照片也能直接儲存'},
+      {re:/^拍照$/, en:'Take photo', tw:'拍照'},
+      {re:/^从相册选$/, en:'Choose photo', tw:'從相冊選'},
+      {re:/^重拍$/, en:'Retake', tw:'重拍'},
+      {re:/^相册$/, en:'Album', tw:'相冊'},
+      {re:/^移除$/, en:'Remove', tw:'移除'},
+      {re:/^我的成果$/, en:'My dish', tw:'我的成果'},
+      {re:/^今日厨房$/, en:'Today’s kitchen', tw:'今日廚房'},
+      {re:/^每次做完一道菜，来这里拍张照、记下日期时间和当时的感受；做完菜时点「完成 · 打卡」也会直接带到这里。$/, en:'After cooking, take a photo and note the date, time and how it went. Tapping “Done · Check in” in cook mode brings you here too.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^登录后开启成果打卡$/, en:'Sign in to start your Cooking Journal', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^打卡记录会跟着账号同步到云端，换手机也不会丢；照片和记录都只在你主动添加时才会保存。不登录时仍可正常使用全部菜谱与离线语音。$/, en:'Check-ins sync with your account, so they survive a new phone. Photos and entries are saved only when you add them. Without signing in you can still use every recipe and offline voice.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^已登录$/, en:'Signed in', tw:'已登入'},
       {re:/^进入源勺成果打卡$/, en:'Open Cooking Journal', tw:(m,self)=>self.s2t(m[0])},
       {re:/^单独一页，记录每次下厨成果、备注与感悟$/, en:'A dedicated page for each dish, notes and reflections', tw:(m,self)=>self.s2t(m[0])},
@@ -4263,6 +4325,7 @@ const I18N = {
       {re:/^内容包逐个文件校验 SHA-256 后保存到本机，只接受服务器清单登记过的文件；安装前不影响内置内容，安装后自动合入菜谱列表、图解和配音。$/, en:'Each file in a pack is verified with SHA-256 before saving to this device, and only files listed in the server manifest are accepted. Built-in content stays untouched until you install; after installing, new recipes, photos and voice-overs merge in automatically.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^已安装《(.+)》，新菜谱已就绪$/, en:(m,self)=>'Installed '+(self.tr(m[1])||m[1])+' — new recipes are ready', tw:(m,self)=>self.s2t(m[0])},
       {re:/^内容更新失败：(.+)$/, en:(m,self)=>'Content update failed: '+self.tr(m[1]), tw:(m,self)=>self.s2t(m[0])},
+      {re:/^2\.6\.0：.*$/, en:'2.6.0: Major slimming — offline voice model quantized (about 125MB → 52MB), recipe photos converted to WebP (about 32MB → 16MB), APK now ships only arm64-v8a native libraries, and stale update packages plus online-voice cache are cleaned up automatically. Rebuilt the signed-in Cooking Journal: the top bar stays fixed, and you can now take a photo or pick one from the album, view it large, retake or remove it. Full photos stay on the device while a thumbnail syncs with your account; a photo alone is enough to check in, and the date and time are recorded automatically. 2.5.0: Rebranded to Yuanshao: new app name, icon label, website, screenshots and documentation; GitHub repository moved to hanlaisheng/yuanshao. The Android package name and server API paths stay the same, so existing users can upgrade in place. 2.4.2: Online voice uses only the server-owner installed models; fixed large-font layouts. 2.4.1: Server moved to api.hls.gt.tc. 2.4.0: Rebuilt My Kitchen and Settings, added Cooking Journal, email verification and content packs.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.5\.0：.*$/, en:'2.5.0: Rebranded to Yuanshao: new app name, icon label, website, screenshots and documentation; GitHub repository moved to hanlaisheng/yuanshao. The Android package name and server API paths stay the same, so existing users can upgrade in place. 2.4.2: Online voice now uses only the voice models installed and enabled by the server owner; Settings shows the real server models and voices and clearly says when the server has no model installed. Online playback failures report the error and stop instead of falling back to offline or browser voice; fixed truncation, squeezing and overlap at Extra Large font in My Kitchen, Settings, Cook Mode and the Cooking Journal. 2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync. 2.4.0: Rebuilt My Kitchen and Settings; added Cooking Journal; email verification registration and password reset; removed high-contrast switch; online content packs. 2.3.0: Beginner / Master sections, meal guides and voice-guided tour. 2.2.0: update badge, mirror downloads, rebuilt Settings. 2.1.1: account deletion and hashed tokens. 2.1.0: optional offline/online voice and cloud sync. 2.0.2: all step photos, multilingual UI and dark mode. 2.0.1: rebuilt voice engine. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.4\.2：.*$/, en:'2.4.2: Online voice now uses only the voice models installed and enabled by the server owner; Settings shows the real server models and voices (no hard-coded four voices, no fake voices) and clearly says when the server has no model installed. Online playback failures now report the error and stop instead of silently falling back to offline or browser voice; fixed truncation, squeezing and overlap at Extra Large font in My Kitchen, Settings, Cook Mode and the Cooking Journal. 2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync connectivity. Everything else is unchanged from 2.4.0. 2.4.0: Rebuilt My Kitchen and Settings; added Cooking Journal; email verification registration and password reset; Edge neural voices; removed high-contrast switch; online content packs. 2.3.0: Beginner / Master sections, meal guides and voice-guided tour. 2.2.0: update badge, mirror downloads, rebuilt Settings. 2.1.1: account deletion and hashed tokens. 2.1.0: optional offline/online voice and cloud sync. 2.0.2: all step photos, multilingual UI and dark mode. 2.0.1: rebuilt voice engine. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.4\.1：.*$/, en:'2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync connectivity. Everything else is unchanged from 2.4.0. 2.4.0: Rebuilt My Kitchen and Settings, fixed the Open-source & Commercial License layout; added Cooking Journal (a dedicated page after signing in, with automatic date/time, notes and reflections, plus cloud sync); registration now requires an email verification code, supports password reset, and shows a red error when the two passwords differ; online voice upgraded to Microsoft Edge neural voices with four voices and pitch tuning for a warmer, clearer sound; removed the ineffective high-contrast switch; added online content packs so new recipes, step photos and voice-overs can be hot-updated from the server without rebuilding the APK. 2.3.0: Beginner / Master sections and meal guides; voice-guided first-run tour; renamed to Yuanshao with author credit moved to the end. 2.2.0: update badge and auto-check switch; multi-source downloads, mirror acceleration and resume; rebuilt Settings; privacy policy updated. 2.1.1: account deletion with cloud data wipe; hashed login tokens; automatic fallback for online voice. 2.1.0: optional offline/online voice and account cloud sync. 2.0.2: all 231 step photos complete; multilingual UI and dark mode. 2.0.1: rebuilt voice engine with whole-sentence synthesis. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
@@ -4498,6 +4561,9 @@ function ico(name, size){
     spoon:'<ellipse cx="9.2" cy="7.8" rx="4.1" ry="5.3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M11.9 12.3L18.6 19.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
     calendar:'<rect x="4" y="5.5" width="16" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 14h2M13.5 14h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     edit:'<path d="M4.5 19.5l1-4.2L16 4.8a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3L8.7 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.4 6.4l3.2 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    camera:'<path d="M4.2 8.8h3l1.4-2.1h6.8l1.4 2.1h3v9.8H4.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    image:'<rect x="3.8" y="5" width="16.4" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.7" cy="9.6" r="1.4" fill="currentColor"/><path d="M5.5 16.6l4.2-4 3.1 2.9 2.4-2.2 3.5 3.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    note:'<path d="M6 4.5h12v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 9h6.4M8.8 12.4h6.4M8.8 15.8h4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
     cloud:'<path d="M7 18.5h10.2a4 4 0 0 0 .5-8 6 6 0 0 0-11.5-1.3A4.6 4.6 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     refresh:'<path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 3.8v3.4h-3.4M6.5 20.2v-3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -5353,8 +5419,8 @@ function viewHome(){
 
   if(state.q === '' && state.cat === '全部'){
     h += '<div class="paths">'
-      + '<button class="path-card" data-act="cat" data-c="'+nbCat+'"><span class="pc-bg" style="background-image:url(assets/zhengmifan.jpg)"></span><span class="pc-in"><em>零基础</em><b>新手入门</b><small>蒸米饭 · 煮面条 · 熬稀饭 · 三餐指南</small><i>从第一顿饭学起 ›</i></span></button>'
-      + '<button class="path-card" data-act="cat" data-c="'+chefCat+'"><span class="pc-bg" style="background-image:url(assets/songshuguiyu.jpg)"></span><span class="pc-in"><em>有难度</em><b>厨神进阶</b><small>佛跳墙 · 松鼠鳜鱼 · 东坡肉 · 文思豆腐</small><i>挑战一桌硬菜 ›</i></span></button>'
+      + '<button class="path-card" data-act="cat" data-c="'+nbCat+'"><span class="pc-bg" style="background-image:url(assets/zhengmifan.webp)"></span><span class="pc-in"><em>零基础</em><b>新手入门</b><small>蒸米饭 · 煮面条 · 熬稀饭 · 三餐指南</small><i>从第一顿饭学起 ›</i></span></button>'
+      + '<button class="path-card" data-act="cat" data-c="'+chefCat+'"><span class="pc-bg" style="background-image:url(assets/songshuguiyu.webp)"></span><span class="pc-in"><em>有难度</em><b>厨神进阶</b><small>佛跳墙 · 松鼠鳜鱼 · 东坡肉 · 文思豆腐</small><i>挑战一桌硬菜 ›</i></span></button>'
       + '</div>';
   }
 
@@ -5814,7 +5880,7 @@ function graphSVG(r){
    - 前端只根据 state.badge 渲染红点 + 文字徽标（不只靠颜色）；
    - 设置页 6 组折叠 + 搜索全部在前端完成，不改原生。
    ========================================================= */
-const APP_VER = '2.5.0';
+const APP_VER = '2.6.0';
 const UPDATE = { state: null };
 function updBadgeOn(){ return !!(UPDATE.state && UPDATE.state.badge && UPDATE.state.latest); }
 function updBadgeLabel(){ return updBadgeOn() ? ('新版本 v' + UPDATE.state.latest) : ''; }
@@ -6061,19 +6127,109 @@ function fmtCkTime(ts){
   const wd = ['日','一','二','三','四','五','六'][dt.getDay()];
   return dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日 ' + (lang === 'zh-TW' ? '週' : '周') + wd + ' ' + p2(dt.getHours()) + ':' + p2(dt.getMinutes());
 }
+function ckDraftDefault(){ return { dishId:'', dishName:'', note:'', insight:'', photo:'', photoPath:'' }; }
 function ckCoverOf(it){
   if(it && it.cover) return it.cover;
   const r = byId(it && it.dishId);
   return (r && r.cover) || '';
 }
+function ckPhotoSrc(it){ return (it && (it.photoPath || it.photo)) || ''; }
+function ckDisplaySrc(it){ return ckPhotoSrc(it) || ckCoverOf(it); }
+function ckImgTag(it, cls, alt){
+  const src = ckDisplaySrc(it); if(!src) return '';
+  const fb = (it && it.photoPath && it.photo) ? it.photo : '';
+  const onerr = fb ? ' data-fallback="'+esc(fb)+'" onerror="this.onerror=null;this.src=this.dataset.fallback"' : ' onerror="this.style.opacity=\'0\'"';
+  return '<img class="'+cls+'" src="'+esc(src)+'" alt="'+esc(alt||'')+'" loading="lazy"'+onerr+' />';
+}
+function fmtCkDay(ts){
+  const dt = new Date(ts || 0), now = new Date();
+  const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const d1 = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
+  const diff = Math.round((d0 - d1) / 86400000);
+  const lang = settings.lang || 'zh-CN';
+  const wd = ['日','一','二','三','四','五','六'][dt.getDay()];
+  if(lang === 'en'){
+    const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const W = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const base = M[dt.getMonth()] + ' ' + dt.getDate() + ' · ' + W[dt.getDay()];
+    return diff === 0 ? 'Today · ' + base : (diff === 1 ? 'Yesterday · ' + base : base);
+  }
+  const base = (dt.getMonth() + 1) + '月' + dt.getDate() + '日 · ' + (lang === 'zh-TW' ? '週' : '周') + wd;
+  return diff === 0 ? '今天 · ' + base : (diff === 1 ? '昨天 · ' + base : base);
+}
+function journalDeletePhoto(path){
+  try{ if(path && path.indexOf('file://') === 0 && window.ZhuoJournal && window.ZhuoJournal.deletePhoto) window.ZhuoJournal.deletePhoto(path); }catch(e){}
+}
+function discardCkDraftPhoto(){
+  if(state.ckDraft && state.ckDraft.photoPath) journalDeletePhoto(state.ckDraft.photoPath);
+}
 function syncCkDraftFromDom(){
-  if(!state.ckDraft) state.ckDraft = { dishId:'', dishName:'', note:'', insight:'' };
+  if(!state.ckDraft) state.ckDraft = ckDraftDefault();
   const sel = $('#ckDish'), nt = $('#ckNote'), ins = $('#ckInsight');
   if(sel) state.ckDraft.dishId = sel.value;
   if(nt) state.ckDraft.note = nt.value;
   if(ins) state.ckDraft.insight = ins.value;
   const r = state.ckDraft.dishId ? byId(state.ckDraft.dishId) : null;
   state.ckDraft.dishName = r ? r.name : (state.ckDraft.dishName || '');
+}
+/* 读取图片并压缩成 JPEG dataURL；maxChars>0 时自动降质量，保证缩略图能塞进 16KB 同步上限 */
+function ckImageData(file, maxDim, quality, maxChars){
+  return new Promise(function(resolve, reject){
+    const fr = new FileReader();
+    fr.onerror = function(){ reject(new Error('读取照片失败')); };
+    fr.onload = function(){
+      const img = new Image();
+      img.onerror = function(){ reject(new Error('这张图片格式不支持，换一张试试')); };
+      img.onload = function(){
+        try{
+          let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if(!w || !h) return reject(new Error('图片无效'));
+          const scale = Math.min(1, maxDim / Math.max(w, h));
+          w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let q = quality, url = c.toDataURL('image/jpeg', q), tries = 0;
+          while(maxChars && url.length > maxChars && tries < 7){ q = Math.max(0.26, q - 0.09); url = c.toDataURL('image/jpeg', q); tries++; }
+          resolve(url);
+        }catch(e){ reject(new Error('照片处理失败')); }
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+async function handleCkPhotoFile(file){
+  if(!file || state.ckPhotoBusy) return;
+  const name = String(file.name || ''), type = String(file.type || '');
+  if(type.indexOf('image/') !== 0 && !/\.(jpe?g|png|webp|bmp|gif|heic|heif)$/i.test(name)){ toast('请选择图片文件'); return; }
+  state.ckPhotoBusy = true;
+  toast('正在处理照片…', 1400);
+  try{
+    syncCkDraftFromDom();
+    const full = await ckImageData(file, 1280, 0.8, 0);
+    const thumb = await ckImageData(file, 240, 0.55, 5200);
+    const old = state.ckDraft.photoPath || '';
+    let path = '';
+    if(window.ZhuoJournal && window.ZhuoJournal.savePhoto){
+      try{
+        const r = JSON.parse(window.ZhuoJournal.savePhoto(full, 'ckp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)) || '{}');
+        if(r && r.ok && r.path) path = r.path;
+      }catch(e){}
+    }
+    if(old && old !== path && old.indexOf('file://') === 0) journalDeletePhoto(old);
+    state.ckDraft.photo = thumb;
+    state.ckDraft.photoPath = path;
+    render(true);
+    toast(path ? '照片已添加，会自动随记录保留' : '照片已添加（当前环境仅保存缩略图）', 2200);
+  }catch(e){
+    toast((e && e.message) || '照片处理失败，换一张试试', 3400);
+  }finally{
+    state.ckPhotoBusy = false;
+    const cam = $('#ckPhotoCam'); if(cam) cam.value = '';
+    const pk = $('#ckPhotoPick'); if(pk) pk.value = '';
+  }
 }
 /* 打卡/删除后静默把整份数据上传到云端（已登录才触发） */
 function cloudPushSilent(what){
@@ -6099,10 +6255,10 @@ function cloudPushSilent(what){
 function viewJournal(){
   if(!cloudLoggedIn()){
     return '<div class="jr-top"><button class="jr-back" data-act="nav" data-v="mine" aria-label="返回">'+ico('back',19)+'</button>'
-      + '<div class="jr-head"><h1 class="serif">源勺成果打卡</h1><p>登录后记录每一次下厨的成果与感悟</p></div></div>'
-      + '<div class="mine-empty" style="margin-top:22px"><div class="em">'+ico('lock',20)+'</div><b>登录后开启成果打卡</b><p>打卡记录会跟随账号加密同步到云端，换手机也不会丢；不登录时仍可正常使用全部菜谱与离线语音。</p><button class="btn sm" data-act="cloud-login">登录 / 注册</button></div>';
+      + '<div class="jr-head"><span class="jr-kicker">COOKING JOURNAL</span><h1 class="serif">源勺成果打卡</h1><p>把每一次下厨，留成自己的味道</p></div></div>'
+      + '<div class="jr-wrap"><div class="jr-empty" style="margin-top:18px"><div class="em">'+ico('lock',20)+'</div><b>登录后开启成果打卡</b><p>打卡记录会跟着账号同步到云端，换手机也不会丢；照片和记录都只在你主动添加时才会保存。不登录时仍可正常使用全部菜谱与离线语音。</p><button class="btn sm" data-act="cloud-login" style="margin-top:12px">登录 / 注册</button></div></div>';
   }
-  if(!state.ckDraft) state.ckDraft = { dishId:'', dishName:'', note:'', insight:'' };
+  if(!state.ckDraft) state.ckDraft = ckDraftDefault();
   const d = state.ckDraft;
   const list = checkins.slice().sort(function(a,b){ return (b.at||0) - (a.at||0); });
   const now = new Date();
@@ -6110,45 +6266,87 @@ function viewJournal(){
   const dishSet = {};
   list.forEach(function(x){ dishSet[x.dishId || x.dishName || ''] = 1; });
   const allDishes = all();
-  const cover = d.dishId ? ((byId(d.dishId)||{}).cover || '') : '';
   const opt = function(r){ return '<option value="'+esc(r.id)+'"'+(d.dishId===r.id?' selected':'')+'>'+esc(r.name)+(r.cat?' · '+esc(r.cat):'')+'</option>'; };
   let h = '';
   h += '<div class="jr-top">'
     + '<button class="jr-back" data-act="nav" data-v="mine" aria-label="返回我的厨房">'+ico('back',19)+'</button>'
-    + '<div class="jr-head"><h1 class="serif">源勺成果打卡</h1><p>记录每一次下厨的成果与感悟</p></div>'
+    + '<div class="jr-head"><span class="jr-kicker">COOKING JOURNAL</span><h1 class="serif">源勺成果打卡</h1><p>把每一次下厨，留成自己的味道</p></div>'
     + '<span class="jr-sync">'+ico('cloud',12)+' 已登录</span>'
     + '</div>';
-  h += '<div class="jr-sum">'
+  h += '<div class="jr-wrap">';
+  h += '<section class="jr-hero">'
+    + '<div class="jr-hero-top"><span class="jr-hero-tag">'+ico('sparkle',11)+' 今日厨房</span><span class="jr-hero-date">'+esc(fmtCkDay(now.getTime()))+'</span></div>'
+    + '<div class="jr-hero-title serif">好好吃饭，<br>认真记录。</div>'
+    + '<div class="jr-hero-stats">'
     + '<div><b>'+list.length+'</b><span>累计打卡</span></div>'
     + '<div><b>'+Object.keys(dishSet).length+'</b><span>打卡菜品</span></div>'
     + '<div><b>'+thisMonth+'</b><span>本月打卡</span></div>'
-    + '</div>';
-  h += '<div class="jr-form">'
-    + '<div class="jr-form-h"><h2 class="serif">记一笔今天的成果</h2><span class="jr-now">'+ico('clock',12)+' '+fmtCkTime(now.getTime())+'</span></div>'
+    + '</div></section>';
+  let ph = '';
+  if(d.photoPath || d.photo){
+    const pSrc = d.photoPath || d.photo, pFb = d.photo || '';
+    const pOnerr = pFb ? ' data-fallback="'+esc(pFb)+'" onerror="this.onerror=null;this.src=this.dataset.fallback"' : '';
+    ph = '<div class="jr-photo has">'
+      + '<img class="jr-photo-img" data-act="zoom" data-src="'+esc(pSrc)+'" data-alt="今天的成果" src="'+esc(pSrc)+'" alt="今天的成果"'+pOnerr+' />'
+      + '<div class="jr-photo-actions">'
+      + '<button type="button" data-act="ck-photo-cam">'+ico('camera',14)+'重拍</button>'
+      + '<button type="button" data-act="ck-photo-album">'+ico('image',14)+'相册</button>'
+      + '<button type="button" data-act="ck-photo-clear">'+ico('trash',14)+'移除</button>'
+      + '</div></div>';
+  } else {
+    ph = '<div class="jr-photo"><div class="jr-photo-empty">'
+      + '<div class="jr-photo-ic">'+ico('camera',22)+'</div>'
+      + '<b>拍下今天的成果</b>'
+      + '<span>拍一张成品照，或从相册选一张；不添加照片也能直接保存</span>'
+      + '<div class="jr-photo-btns">'
+      + '<button type="button" class="jr-photo-btn primary" data-act="ck-photo-cam">'+ico('camera',16)+'拍照</button>'
+      + '<button type="button" class="jr-photo-btn" data-act="ck-photo-album">'+ico('image',16)+'从相册选</button>'
+      + '</div></div></div>';
+  }
+  h += '<section class="jr-form">'
+    + '<div class="jr-form-h"><div><span class="jr-step">NEW ENTRY</span><h2 class="serif">记一笔今天的成果</h2></div><span class="jr-now">'+ico('clock',12)+' '+fmtCkTime(now.getTime())+'</span></div>'
+    + ph
+    + '<input type="file" id="ckPhotoCam" accept="image/*" capture="environment" class="hide" aria-label="拍照添加成果" />'
+    + '<input type="file" id="ckPhotoPick" accept="image/*" class="hide" aria-label="从相册选择成果照片" />'
     + '<div class="jr-field"><label>今天做的菜</label><select id="ckDish" data-act="ck-dish" aria-label="选择菜品">'
     + '<option value="">选一道今天做的菜</option>' + allDishes.map(opt).join('') + '</select></div>'
     + '<div class="jr-field"><label>备注<small>口感、火候、给谁做的……（可选）</small></label><textarea id="ckNote" maxlength="1000" placeholder="比如：火候刚好，比上次更入味；家里人都吃完了">'+esc(d.note||'')+'</textarea></div>'
     + '<div class="jr-field"><label>感悟<small>这次下厨的心得、下次想改进的地方（可选）</small></label><textarea id="ckInsight" maxlength="2000" placeholder="比如：下次少放一点盐，煎鱼前把锅烧热再下油">'+esc(d.insight||'')+'</textarea></div>'
     + '<button class="jr-save" data-act="ck-save">'+ico('check',17)+' 保存这次打卡</button>'
-    + '</div>';
-  h += '<div class="jr-list"><div class="jr-list-h"><h2 class="serif">打卡记录</h2><span>'+(list.length?list.length+' 条':'暂无')+'</span></div>';
+    + '</section>';
+  h += '<section class="jr-list"><div class="jr-list-h"><div><span class="jr-step">TIMELINE</span><h2 class="serif">打卡记录</h2></div><span class="jr-count">'+(list.length?list.length+' 次':'暂无')+'</span></div>';
   if(!list.length){
-    h += '<div class="mine-empty" style="margin:0"><div class="em">'+ico('calendar',20)+'</div><b>还没有打卡记录</b><p>每次做完一道菜，来这里记下日期、时间和当时的感受；做完菜时点「完成 · 打卡」也会直接带到这里。</p></div>';
+    h += '<div class="jr-empty" style="margin-top:10px"><div class="em">'+ico('calendar',20)+'</div><b>还没有打卡记录</b><p>每次做完一道菜，来这里拍张照、记下日期时间和当时的感受；做完菜时点「完成 · 打卡」也会直接带到这里。</p></div>';
   } else {
+    let lastDay = '';
     list.forEach(function(it){
-      const cv = ckCoverOf(it);
-      h += '<div class="jr-li">'
-        + '<div class="jr-li-h">'
-        + (cv ? '<img class="jr-thumb" src="'+esc(cv)+'" alt="" loading="lazy" onerror="this.style.opacity=\'0\'" />' : '<span class="jr-thumb ph">'+ico('spoon',18)+'</span>')
-        + '<div class="jr-li-t"><b>'+esc(it.dishName || '下厨记录')+'</b><span class="jr-li-time">'+ico('clock',12)+' '+esc(fmtCkTime(it.at || 0))+'</span></div>'
+      const dayKey = new Date(it.at || 0).toDateString();
+      if(dayKey !== lastDay){
+        lastDay = dayKey;
+        h += '<div class="jr-day"><span>'+esc(fmtCkDay(it.at || 0))+'</span></div>';
+      }
+      const hasPhoto = !!ckPhotoSrc(it);
+      const fullSrc = it.photoPath || it.photo || ckCoverOf(it);
+      h += '<article class="jr-li">';
+      if(hasPhoto){
+        h += '<div class="jr-li-photo" data-act="zoom" data-src="'+esc(fullSrc)+'" data-alt="'+esc(it.dishName || '下厨记录')+'" role="button" tabindex="0">'
+          + ckImgTag(it, 'jr-li-img', it.dishName || '下厨记录')
+          + '<span class="jr-photo-tag">'+ico('camera',11)+' 我的成果</span></div>';
+      }
+      h += '<div class="jr-li-body"><div class="jr-li-h">';
+      if(!hasPhoto){
+        const cv = ckCoverOf(it);
+        h += (cv ? '<img class="jr-thumb" src="'+esc(cv)+'" alt="" loading="lazy" onerror="this.style.opacity=\'0\'" />' : '<span class="jr-thumb ph">'+ico('spoon',18)+'</span>');
+      }
+      h += '<div class="jr-li-t"><b>'+esc(it.dishName || '下厨记录')+'</b><span class="jr-li-time">'+ico('clock',12)+' '+esc(fmtCkTime(it.at || 0))+'</span></div>'
         + '<button class="jr-del" data-act="ck-del" data-id="'+esc(it.id||'')+'" aria-label="删除这条打卡">'+ico('trash',16)+'</button>'
         + '</div>'
         + (it.note ? '<p class="jr-note">'+esc(it.note)+'</p>' : '')
         + (it.insight ? '<div class="jr-insight"><b>感悟</b>'+esc(it.insight)+'</div>' : '')
-        + '</div>';
+        + '</div></article>';
     });
   }
-  h += '</div>';
+  h += '</section></div>';
   return h;
 }
 
@@ -6413,7 +6611,7 @@ function viewMine(){
       + '<p class="lic-foot">商业授权请通过项目主页联系项目方；未经书面同意，不得用于任何商业用途。</p>'
       + '</div>', '开源 商用 授权 许可 隐私 license privacy');
     updHtml += '<div class="set-item" data-kw="内容包 菜谱 图解 配音 热更新 content pack" id="contentBox">' + contentBoxHtml() + '</div>';
-    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.5.0：品牌正式更名为「源勺」（英文名 Yuanshao），同步更新应用名称、图标文案、官网、截图与文档，GitHub 仓库迁至 hanlaisheng/yuanshao；包名与服务器接口路径保持不变，老用户可直接覆盖升级。2.4.2：在线语音改为只使用服务器上由主人安装并登记的模型，设置页真实显示服务器模型与音色（不再硬编码四音色、不再假装有音色），服务器未安装模型时明确提示；在线朗读失败只提示并停止，不再自动切回离线或浏览器语音；修复超大字体下我的厨房、设置页、做菜模式、成果打卡页的截断、挤压与遮挡。2.4.1：服务端迁移至 api.hls.gt.tc（Altare），修复邮箱验证码、找回密码、在线语音与云同步连接；其余功能与 2.4.0 一致。2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增源勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Yuanshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.5.0 2.4.2 2.4.1 2.4.0 changelog');
+    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.6.0：全面瘦身——离线语音模型量化（约 125MB → 52MB）、菜谱图解转为 WebP（约 32MB → 16MB）、APK 只保留 arm64-v8a 原生库，并自动清理过期更新包与在线语音缓存；重做登录后的「源勺成果打卡」页：顶部固定不裁切，新增拍照与相册选图、大图预览、重拍/移除，照片存本机、缩略图随账号同步；仅照片也可打卡，日期时间自动记录。2.5.0：品牌正式更名为「源勺」（英文名 Yuanshao），同步更新应用名称、图标文案、官网、截图与文档，GitHub 仓库迁至 hanlaisheng/yuanshao；包名与服务器接口路径保持不变，老用户可直接覆盖升级。2.4.2：在线语音改为只使用服务器上由主人安装并登记的模型，设置页真实显示服务器模型与音色（不再硬编码四音色、不再假装有音色），服务器未安装模型时明确提示；在线朗读失败只提示并停止，不再自动切回离线或浏览器语音；修复超大字体下我的厨房、设置页、做菜模式、成果打卡页的截断、挤压与遮挡。2.4.1：服务端迁移至 api.hls.gt.tc（Altare），修复邮箱验证码、找回密码、在线语音与云同步连接；其余功能与 2.4.0 一致。2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增源勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Yuanshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.5.0 2.4.2 2.4.1 2.4.0 changelog');
     h += grp('update', '更新与关于', 'v' + APP_VER + ' · ' + updSummary(), updHtml);
   }
 
@@ -6795,14 +6993,20 @@ function cloudDeleteDlg(){
 function cloudPayload(){
   const s = Object.assign({}, settings);
   delete s.cloudToken; delete s.cloudUser; delete s.cloudEmail; delete s.cloudExp; delete s.cloudLast;
-  return {fav: favs, shop: shop, custom: custom, settings: s, prog: prog, checkins: checkins};
+  const safeCheckins = checkins.map(function(x){
+    const c = Object.assign({}, x);
+    delete c.photoPath; /* 本机照片路径不上云，云端只带缩略图 photo，换手机也能看 */
+    if(JSON.stringify(c).length > 14500) delete c.photo; /* 给服务器单条 16KB 上限留余量，文字优先 */
+    return c;
+  });
+  return {fav: favs, shop: shop, custom: custom, settings: s, prog: prog, checkins: safeCheckins};
 }
 function applyCloudPayload(d){
   if(!d || typeof d !== 'object') return false;
   if(Array.isArray(d.fav)) favs = d.fav.filter(function(x){ return typeof x === 'string'; });
   if(Array.isArray(d.shop)) shop = d.shop.filter(function(x){ return x && x.name; });
   if(Array.isArray(d.custom)) custom = d.custom.filter(function(x){ return x && x.id && x.name && Array.isArray(x.steps); });
-  if(Array.isArray(d.checkins)) checkins = d.checkins.filter(function(x){ return x && typeof x === 'object' && x.at && (x.dishName || x.note || x.insight); });
+  if(Array.isArray(d.checkins)) checkins = d.checkins.filter(function(x){ return x && typeof x === 'object' && x.at && (x.dishName || x.note || x.insight || x.photo); });
   if(d.prog && typeof d.prog === 'object' && !Array.isArray(d.prog)) prog = d.prog;
   if(d.settings && typeof d.settings === 'object' && !Array.isArray(d.settings)){
     const keep = {cloudToken: settings.cloudToken, cloudUser: settings.cloudUser, cloudEmail: settings.cloudEmail, cloudExp: settings.cloudExp, cloudLast: settings.cloudLast};
@@ -7037,12 +7241,12 @@ document.addEventListener('click', function(e){
   if(act === 'cook-done'){
     const r = byId(state.id); if(!r) return;
     const same = state.ckDraft && state.ckDraft.dishId === r.id;
-    state.ckDraft = same ? state.ckDraft : { dishId:r.id, dishName:r.name, note:'', insight:'' };
+    if(!same){ discardCkDraftPhoto(); state.ckDraft = ckDraftDefault(); state.ckDraft.dishId = r.id; state.ckDraft.dishName = r.name; }
     voice.stop();
     state.view = 'journal';
     try{ history.replaceState({v:'journal', id:r.id}, ''); }catch(e){}
     render();
-    if(cloudLoggedIn()) toast('做完啦！记下这次成果和感悟吧');
+    if(cloudLoggedIn()) toast('做完啦！拍张照，记下这次成果和感悟吧', 2400);
     return;
   }
   if(act === 'go-account'){
@@ -7054,14 +7258,33 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'open-journal'){
-    state.ckDraft = { dishId:'', dishName:'', note:'', insight:'' };
+    discardCkDraftPhoto();
+    state.ckDraft = ckDraftDefault();
     go('journal');
+    return;
+  }
+  if(act === 'ck-photo-cam'){
+    const cam = $('#ckPhotoCam'); if(cam){ try{ cam.click(); }catch(e){} }
+    return;
+  }
+  if(act === 'ck-photo-album'){
+    const pk = $('#ckPhotoPick'); if(pk){ try{ pk.click(); }catch(e){} }
+    return;
+  }
+  if(act === 'ck-photo-clear'){
+    syncCkDraftFromDom();
+    if(state.ckDraft && state.ckDraft.photoPath) journalDeletePhoto(state.ckDraft.photoPath);
+    if(state.ckDraft){ state.ckDraft.photo = ''; state.ckDraft.photoPath = ''; }
+    render(true);
+    toast('已移除照片');
     return;
   }
   if(act === 'ck-del'){
     const id = t.dataset.id; if(!id) return;
     askConfirm('删除这条打卡记录？删了就找不回来了。', '删除', function(){
       syncCkDraftFromDom();
+      const hit = checkins.filter(function(x){ return x.id === id; })[0];
+      if(hit && hit.photoPath) journalDeletePhoto(hit.photoPath);
       checkins = checkins.filter(function(x){ return x.id !== id; });
       LS.set('checkins', checkins);
       render(true);
@@ -7080,22 +7303,30 @@ document.addEventListener('click', function(e){
     const noteEl = $('#ckNote'), insEl = $('#ckInsight');
     const note = String(noteEl ? noteEl.value : '').trim().slice(0, 1000);
     const insight = String(insEl ? insEl.value : '').trim().slice(0, 2000);
-    if(!note && !insight){ toast('写一句备注或感悟再保存吧'); if(noteEl) noteEl.focus(); return; }
+    const photo = d.photo || '', photoPath = d.photoPath || '';
+    if(!note && !insight && !photo){ toast('拍张照，或写一句备注/感悟再保存吧'); if(noteEl) noteEl.focus(); return; }
     const item = { id:'ck_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), dishId:r.id, dishName:r.name, note:note, insight:insight, cover:r.cover || '', at:Date.now() };
+    if(photo) item.photo = photo;
+    if(photoPath) item.photoPath = photoPath;
     checkins.unshift(item);
-    if(checkins.length > 1000) checkins = checkins.slice(0, 1000);
+    if(checkins.length > 1000){
+      checkins.slice(1000).forEach(function(x){ if(x && x.photoPath) journalDeletePhoto(x.photoPath); });
+      checkins = checkins.slice(0, 1000);
+    }
     LS.set('checkins', checkins);
-    state.ckDraft = { dishId:'', dishName:'', note:'', insight:'' };
+    state.ckDraft = ckDraftDefault();
     render(true);
-    toast('已打卡：' + r.name + ' · 已记录日期与时间');
+    toast('已打卡：' + r.name + ' · 已记录日期、时间' + (photo ? '和成果照片' : ''), 2400);
     if(cloudLoggedIn()) cloudPushSilent('打卡记录');
     return;
   }
   if(act === 'clear-checkins'){
     if(!checkins.length) return;
     askConfirm('清空全部 ' + checkins.length + ' 条打卡记录？建议先导出备份。', '清空', function(){
+      checkins.forEach(function(x){ if(x && x.photoPath) journalDeletePhoto(x.photoPath); });
+      try{ if(window.ZhuoJournal && window.ZhuoJournal.clearPhotos) window.ZhuoJournal.clearPhotos(); }catch(e){}
       checkins = []; LS.set('checkins', checkins);
-      if(state.view === 'journal') state.ckDraft = { dishId:'', dishName:'', note:'', insight:'' };
+      if(state.view === 'journal') state.ckDraft = ckDraftDefault();
       render(true);
       toast('已清空打卡记录');
       if(cloudLoggedIn()) cloudPushSilent('打卡记录');
@@ -7502,9 +7733,14 @@ document.addEventListener('input', function(e){
 });
 
 document.addEventListener('change', function(e){
+  if(e.target.id === 'ckPhotoCam' || e.target.id === 'ckPhotoPick'){
+    const f = e.target.files && e.target.files[0];
+    if(f) handleCkPhotoFile(f);
+    return;
+  }
   if(e.target.id === 'ckDish'){
     const r = byId(e.target.value);
-    if(!state.ckDraft) state.ckDraft = { dishId:'', dishName:'', note:'', insight:'' };
+    if(!state.ckDraft) state.ckDraft = ckDraftDefault();
     state.ckDraft.dishId = e.target.value;
     state.ckDraft.dishName = r ? r.name : '';
     return;

@@ -39,6 +39,7 @@ import java.util.Locale;
 public class MainActivity extends Activity {
 
     private static final int REQ_FILE = 1001;
+    private static final int REQ_CAMERA = 1002;
 
     private WebView web;
     /** 内置离线语音引擎（sherpa-onnx + Matcha），不依赖手机语音包 */
@@ -49,8 +50,11 @@ public class MainActivity extends Activity {
     private OnlineTtsPlayer onlineTts;
     private static WebView sWeb;
 
-    /** 选文件（导入菜谱）用的回调，WebView 靠它把文件交回给网页 */
+    /** 选文件（导入菜谱 / 成果打卡拍照）用的回调，WebView 靠它把文件交回给网页 */
     private ValueCallback<Uri[]> fileCb;
+    /** 成果打卡拍照的临时文件与 content URI（2.6.0） */
+    private File cameraFile;
+    private Uri cameraUri;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     /** 做菜模式：只有这时候才把音量键拦下来当翻页用 */
@@ -112,19 +116,30 @@ public class MainActivity extends Activity {
                     fileCb = null;
                 }
                 fileCb = callback;
+                boolean image = isImageRequest(params);
+                if (image && params != null && params.isCaptureEnabled()) {
+                    // 2.6.0：成果打卡「拍照」——直接调系统相机，写到 PhotoProvider 暴露的临时文件
+                    return launchCamera();
+                }
                 Intent intent;
                 try {
                     intent = params.createIntent();
+                    if (image) {
+                        intent.setType("image/*");
+                        intent.addCategory(Intent.CATEGORY_OPENABLE);
+                    }
                 } catch (Exception e) {
                     intent = new Intent(Intent.ACTION_GET_CONTENT);
                     intent.addCategory(Intent.CATEGORY_OPENABLE);
-                    intent.setType("*/*");
+                    intent.setType(image ? "image/*" : "*/*");
                 }
                 try {
                     startActivityForResult(intent, REQ_FILE);
                 } catch (Exception e) {
-                    fileCb = null;
-                    return false;
+                    // 已经接住了这次选择请求，就必须回传结果；返回 false 让 WebView 再回传一次会触发 Duplicate showFileChooser result 崩溃
+                    cancelFileChooser();
+                    Toast.makeText(MainActivity.this, "打不开图片选择器：" + String.valueOf(e.getMessage()), Toast.LENGTH_SHORT).show();
+                    return true;
                 }
                 return true;
             }
@@ -138,10 +153,93 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(onlineTts, "ZhuoOnline");
         web.addJavascriptInterface(new CloudBridge(), "ZhuoCloud");
         web.addJavascriptInterface(new ContentBridge(this), "ZhuoContent");
+        web.addJavascriptInterface(new JournalBridge(this), "ZhuoJournal");
         sWeb = web;
         voice = new OfflineTtsEngine(this);
         setContentView(web);
+        cleanupStaleCache();
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /** 2.6.0：清掉残留的更新安装包，避免 cache/update.apk 常年占 170MB */
+    private void cleanupStaleCache() {
+        try {
+            if (UpdateManager.isBusy()) return;
+            File dir = getCacheDir();
+            if (dir == null) return;
+            File apk = new File(dir, "update.apk");
+            if (apk.exists()) {
+                long now = System.currentTimeMillis();
+                long installedAt = 0;
+                try {
+                    installedAt = getPackageManager().getPackageInfo(getPackageName(), 0).lastUpdateTime;
+                } catch (Throwable ignored) {
+                }
+                // 更新包比当前版本还旧，说明已经装完/装失败了；或者放了一周还没用，也清掉。
+                // 如果正在走「允许安装未知应用」的授权流程，包是新的，会保留下来继续用。
+                boolean stale = installedAt > 0 && apk.lastModified() + 3000 < installedAt;
+                if (!stale && now - apk.lastModified() > 7L * 24 * 3600 * 1000) stale = true;
+                if (stale && apk.delete()) {
+                    File meta = new File(dir, "update.apk.meta");
+                    if (meta.exists()) meta.delete();
+                }
+            }
+            File oldShot = new File(dir, PhotoProvider.CAMERA_FILE);
+            if (oldShot.exists() && System.currentTimeMillis() - oldShot.lastModified() > 24L * 3600 * 1000) oldShot.delete();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean isImageRequest(WebChromeClient.FileChooserParams params) {
+        if (params == null) return false;
+        try {
+            if (params.isCaptureEnabled()) return true;
+            String[] types = params.getAcceptTypes();
+            if (types != null) {
+                for (String t : types) {
+                    if (t != null) {
+                        String s = t.trim().toLowerCase(Locale.US);
+                        if (s.startsWith("image/") || s.equals("image/*") || s.contains("image/")) return true;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
+    private void cancelFileChooser() {
+        ValueCallback<Uri[]> cb = fileCb;
+        fileCb = null;
+        if (cb != null) {
+            try { cb.onReceiveValue(null); } catch (Throwable ignored) {}
+        }
+    }
+
+    /** 调系统相机拍照，输出到 PhotoProvider 的临时文件 */
+    private boolean launchCamera() {
+        try {
+            Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            cameraFile = PhotoProvider.cameraFile(this);
+            File parent = cameraFile.getParentFile();
+            if (parent != null && !parent.exists()) parent.mkdirs();
+            if (cameraFile.exists()) cameraFile.delete();
+            cameraUri = PhotoProvider.cameraUri();
+            i.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
+            i.setClipData(ClipData.newRawUri("photo", cameraUri));
+            i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (i.resolveActivity(getPackageManager()) == null) {
+                cancelFileChooser();
+                Toast.makeText(this, "没有找到相机应用，可从相册选择照片", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+            startActivityForResult(i, REQ_CAMERA);
+            return true;
+        } catch (Exception e) {
+            cancelFileChooser();
+            Toast.makeText(this, "打不开相机：" + String.valueOf(e.getMessage()) + "，可从相册选择照片", Toast.LENGTH_SHORT).show();
+            return true;
+        }
     }
 
     /* ---------------- 内置离线语音（不依赖手机语音包） ---------------- */
@@ -502,6 +600,17 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_CAMERA) {
+            Uri[] result = null;
+            if (resultCode == RESULT_OK && cameraFile != null && cameraFile.exists() && cameraFile.length() > 0) {
+                result = new Uri[]{cameraUri};
+            }
+            if (fileCb != null) {
+                fileCb.onReceiveValue(result);
+                fileCb = null;
+            }
+            return;
+        }
         if (requestCode == REQ_FILE) {
             Uri[] result = null;
             if (resultCode == RESULT_OK && data != null) {
@@ -564,6 +673,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        cleanupStaleCache();
         // 从系统授权页回来时刷新状态：电池优化这类授权没有回调，只能在这里问一次
         if (tools != null) {
             web.postDelayed(new Runnable() {
