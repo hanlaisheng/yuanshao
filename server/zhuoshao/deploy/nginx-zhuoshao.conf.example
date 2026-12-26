@@ -5,7 +5,12 @@
 # Apache 主机请看 data/.htaccess（仓库已自带），并在 api/ 下放同款规则（可选）。
 # ============================================================
 
-# 1) 数据目录：SQLite、在线语音缓存、限流计数一律禁止外网访问
+# 0) 源勺 2.7.0：成果打卡照片/短视频上传，单文件上限 30MB
+#    Nginx 默认 client_max_body_size 只有 1MB，需要放到 server 块或 server_name 所在层；
+#    PHP 侧也要保证 upload_max_filesize / post_max_size >= 32M（raw body 不占 post_max_size，但建议一并放宽）。
+# client_max_body_size 32m;
+
+# 1) 数据目录：SQLite、在线语音缓存、限流计数、媒体文件一律禁止外网访问
 #    如果已在 api/config.php 把 data_dir 指到 Web 根目录之外，这条规则依然建议保留作为纵深防御。
 location ^~ /zhuoshao/data/ {
     deny all;

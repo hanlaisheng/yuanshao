@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.zhuoshao.app"
-    android:versionCode="24"
-    android:versionName="2.6.0">
+    android:versionCode="25"
+    android:versionName="2.7.0">
 
     <!-- 安卓 11 起，要声明想找哪些 App，否则查不到抖音 / B 站 / 下厨房 -->
     <queries>
@@ -55,7 +55,7 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
-        <!-- 2.6.0：成果打卡拍照临时文件（仅暴露 cache/camera_shot.jpg） -->
+        <!-- 2.7.0：成果打卡拍照/录像/分享临时文件（仅暴露 cache 下固定文件） -->
         <provider
             android:name=".PhotoProvider"
             android:authorities="com.zhuoshao.app.photoprovider"

@@ -55,6 +55,7 @@ p{margin:0}
 }
 .logo img{width:100%;height:100%;display:block;object-fit:cover}
 .pill-btn{
+  flex:none;white-space:nowrap;
   border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;
   font-size:.82rem;color:var(--ink2);display:flex;align-items:center;gap:6px;box-shadow:0 1px 2px rgba(74,50,30,.04)
 }
@@ -407,6 +408,16 @@ textarea:focus{border-color:var(--red);background:#fff}
 .ck-foot .mini{flex:none;width:58px;font-size:.78rem;flex-direction:column;gap:2px;min-height:58px;padding:0}
 .ck-foot .mini.on{background:#FDF1EC;border-color:#E8B6A6;color:var(--red)}
 .ck-hint{text-align:center;font-size:.74rem;color:var(--ink3);padding:0 16px 4px}
+.ck-auto{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:4px 14px 8px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink2);text-align:left}
+.ck-auto.on{border-color:rgba(188,63,38,.3);background:#FDF4EF}
+.ck-auto .ckcb{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(42,31,25,.28);background:#fff;display:grid;place-items:center;color:#fff}
+.ck-auto.on .ckcb{background:var(--red);border-color:var(--red)}
+.ck-auto .ck-auto-tx{flex:1;min-width:0}
+.ck-auto b{display:block;font-size:.86rem;color:var(--ink);line-height:1.35}
+.ck-auto small{display:block;font-size:.68rem;color:var(--ink3);line-height:1.45;margin-top:2px}
+html[data-theme="dark"] .ck-auto{background:var(--card)}
+html[data-theme="dark"] .ck-auto.on{background:#3A241C;border-color:rgba(240,149,126,.35)}
+html[data-theme="dark"] .ck-auto .ckcb{background:#2B211B;border-color:rgba(255,255,255,.3)}
 body.cooking .bars{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:70}
 /* 底下弹出朗读条/计时条时，把做菜模式的提示语藏起来，别被压住 */
 body.cooking.baron .ck-hint{visibility:hidden}
@@ -855,6 +866,62 @@ html[data-theme="dark"] .guide-steps li b{background:var(--red-soft);color:#F095
 .jr-empty .em{width:48px;height:48px;border-radius:16px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin:0 auto 10px}
 .jr-empty b{display:block;color:var(--ink);font-size:.95rem;font-weight:600;margin-bottom:4px}
 .jr-empty p{font-size:.78rem;line-height:1.65}
+/* ===== 2.7.0 成果打卡：更温馨、更有成就感、更想分享 ===== */
+.jr-hero{background:linear-gradient(135deg,#8E4A33 0%,#B85F3D 52%,#D88A54 100%);box-shadow:0 24px 46px -30px rgba(120,58,34,.75)}
+.jr-hero::before{background:radial-gradient(circle,rgba(255,224,170,.5),rgba(255,224,170,0) 70%)}
+.jr-hero::after{border-color:rgba(255,235,205,.2)}
+.jr-hero-title{margin:12px 0 4px;font-size:1.46rem;line-height:1.34}
+.jr-hero-sub{position:relative;z-index:1;font-size:.76rem;color:rgba(255,244,230,.78);line-height:1.55;margin:0 0 14px}
+.jr-hero-foot{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:7px 9px;margin-top:12px}
+.jr-streak{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:600;color:#FFE3B8;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:4px 9px;white-space:nowrap}
+.jr-hero-note{font-size:.7rem;color:rgba(255,244,230,.8);line-height:1.5}
+.jr-achv{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:14px;border-radius:22px;background:linear-gradient(135deg,#FFF8EE,#F9EBD9);border:1px solid rgba(201,123,54,.2);box-shadow:0 14px 30px -28px rgba(120,70,35,.55)}
+.jr-achv-ic{flex:none;width:48px;height:48px;border-radius:16px;background:#fff;color:#C06A3D;display:grid;place-items:center;box-shadow:0 8px 18px -12px rgba(150,80,40,.55)}
+.jr-achv-tx{flex:1;min-width:0}
+.jr-achv-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
+.jr-achv-k{font-size:.62rem;letter-spacing:.12em;color:#B08055;font-weight:700}
+.jr-achv-top b{font-size:1rem;color:#3B2518;font-weight:700;line-height:1.35}
+.jr-achv-tx p{font-size:.74rem;color:#7C5D48;line-height:1.55;margin:3px 0 7px}
+.jr-achv-bar{height:7px;border-radius:99px;background:#EAD7C2;overflow:hidden}
+.jr-achv-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#D98B52,#C25C3D);min-width:8px}
+.jr-achv-next{display:block;font-size:.68rem;color:#9A755B;line-height:1.5;margin-top:5px}
+.jr-photo-empty{padding:18px 14px}
+.jr-photo-empty b{font-size:.96rem}
+.jr-photo-empty span{font-size:.72rem;line-height:1.65;max-width:320px;margin-left:auto;margin-right:auto}
+.jr-photo-btns{flex-wrap:wrap}
+.jr-photo-btn{flex:1 1 30%;font-size:.78rem;padding:0 6px;gap:4px}
+.jr-photo-btn.video{background:#FFF5EA;border-color:rgba(201,123,54,.3);color:#9A5B35}
+.jr-video-box{display:block!important;aspect-ratio:auto!important;background:#17120F!important;border-radius:18px;overflow:hidden}
+.jr-video-box .jr-video{display:block;width:100%;aspect-ratio:16/10;max-height:360px;object-fit:contain;background:#17120F}
+.jr-video-badge{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:4px;font-size:.64rem;color:#fff;background:rgba(24,16,11,.58);padding:4px 9px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
+.jr-video-box .jr-photo-actions{position:static!important;left:auto;right:auto;bottom:auto;justify-content:flex-start;flex-wrap:wrap;gap:7px;padding:10px;background:#241A14;pointer-events:auto}
+.jr-video-box .jr-photo-actions button{background:rgba(255,255,255,.14)}
+.jr-li-video-wrap{position:relative;background:#17120F;aspect-ratio:16/10;overflow:hidden}
+.jr-li-video{display:block;width:100%;height:100%;object-fit:contain;background:#17120F}
+.jr-photo-tag{pointer-events:none}
+.jr-li-actions{display:flex;align-items:center;gap:5px;flex:none}
+.jr-share{min-height:34px;padding:0 10px;border-radius:99px;background:#FBF3E7;color:#9A6234;font-size:.72rem;font-weight:600;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(201,123,54,.2);white-space:nowrap}
+.jr-share:active{transform:translateY(1px)}
+.jr-li-body{padding:14px 14px 15px}
+.jr-li-t b{font-size:1.02rem}
+.jr-save{background:linear-gradient(135deg,#C85C3C,#A67C2E 120%)}
+.jr-empty{background:linear-gradient(160deg,var(--card),#FDF6EC);border-style:dashed;border-color:rgba(201,123,54,.35)}
+html[data-theme="dark"] .jr-achv{background:linear-gradient(135deg,#33261D,#2B2018);border-color:rgba(216,168,96,.25)}
+html[data-theme="dark"] .jr-achv-ic{background:#3D2B1E;color:#F0A477;box-shadow:none}
+html[data-theme="dark"] .jr-achv-top b{color:var(--ink)}
+html[data-theme="dark"] .jr-achv-tx p{color:#CBB49E}
+html[data-theme="dark"] .jr-achv-bar{background:#4A382B}
+html[data-theme="dark"] .jr-achv-next{color:#B59A82}
+html[data-theme="dark"] .jr-share{background:#3A2B1E;color:#F0C08B;border-color:rgba(216,168,96,.3)}
+html[data-theme="dark"] .jr-photo-btn.video{background:#33261C;border-color:rgba(216,168,96,.35);color:#F0C08B}
+html[data-theme="dark"] .jr-empty{background:linear-gradient(160deg,var(--card),#2A211A);border-color:rgba(216,168,96,.28)}
+html[data-fs="3"] .jr-achv{flex-wrap:wrap}
+html[data-fs="3"] .jr-achv-tx{flex:1 1 100%}
+html[data-fs="3"] .jr-hero-foot{flex-direction:column;align-items:flex-start}
+html[data-fs="3"] .jr-hero-sub{line-height:1.6}
+html[data-fs="3"] .jr-li-actions{flex-wrap:wrap;justify-content:flex-end}
+html[data-fs="3"] .jr-share{white-space:normal;line-height:1.3;min-height:38px}
+html[data-fs="3"] .jr-photo-btns{flex-direction:column}
 
 /* 账号弹窗与表单校验 */
 .dlg.auth{align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 22px) 14px 18px;overflow-y:auto}
@@ -3991,7 +4058,12 @@ if(!contentMeta || typeof contentMeta !== 'object') contentMeta = {installed:{},
 if(!contentMeta.installed || typeof contentMeta.installed !== 'object') contentMeta.installed = {};
 let contentPacks = LS.get('contentPacks', {});
 if(!contentPacks || typeof contentPacks !== 'object' || Array.isArray(contentPacks)) contentPacks = {};
+function fsName(v){ return v >= 3 ? '超大字' : v === 2 ? '大字' : '标准'; }
+function ckAutoOn(){ return settings.ckAuto !== 0; }
+function ckVideoSec(){ const n = +settings.ckVideoSec; return (n>=3 && n<=15) ? n : 5; }
 let settings = Object.assign({fs:1, auto:0, cookread:1, rate:0.95, mineTab:'fav', tab:'fav', welcome:0,
+  /* 2.7.0 新增：做完菜默认去打卡（可取消）、打卡录像时长（秒） */
+  ckAuto:1, ckVideoSec:5,
   /* 2.0.2 新增 */
   lang:'zh-CN', theme:'system', keepon:1, ring:1, vib:1,
   /* 2.1.0 新增：语音模式（offline 内置离线 / online 在线联网）；账号云同步（均为可选，不选不联网） */
@@ -4161,11 +4233,11 @@ const I18N = {
       {re:/^(离线内置|在线联网) · 小勺 · (慢|正常|快)$/,
         en:(m)=>(({离线内置:'Offline',在线联网:'Online'})[m[1]]||m[1])+' · Xiao Shao · '+(({慢:'Slow',正常:'Normal',快:'Fast'})[m[2]]||m[2]),
         tw:(m,self)=>self.s2t(m[0])},
-      {re:/^常亮(开|关) · 响铃(开|关) · 震动(开|关)$/,
-        en:(m)=>{const b=x=>x==='开'?'on':'off'; return 'Screen '+b(m[1])+' · Ring '+b(m[2])+' · Vibration '+b(m[3]);},
+      {re:/^常亮(开|关) · 响铃(开|关) · 震动(开|关)(?: · 打卡(开|关))?$/,
+        en:(m)=>{const b=x=>x==='开'?'on':'off'; return 'Screen '+b(m[1])+' · Ring '+b(m[2])+' · Vibration '+b(m[3])+(m[4]?' · Check-in '+b(m[4]):'');},
         tw:(m,self)=>self.s2t(m[0])},
-      {re:/^(简体中文|繁體中文|English) · (跟随系统|浅色|深色) · (标准|大|超大)$/,
-        en:(m)=>{const L={'简体中文':'Chinese (Simplified)','繁體中文':'Chinese (Traditional)','English':'English'}, T={'跟随系统':'Follow system','浅色':'Light','深色':'Dark'}, F={'标准':'Standard','大':'Large','超大':'Extra large'}; return (L[m[1]]||m[1])+' · '+(T[m[2]]||m[2])+' · '+(F[m[3]]||m[3]);},
+      {re:/^(简体中文|繁體中文|English) · (跟随系统|浅色|深色) · (标准|大字|超大字)$/,
+        en:(m)=>{const L={'简体中文':'Chinese (Simplified)','繁體中文':'Chinese (Traditional)','English':'English'}, T={'跟随系统':'Follow system','浅色':'Light','深色':'Dark'}, F={'标准':'Standard','大字':'Large','超大字':'Extra large'}; return (L[m[1]]||m[1])+' · '+(T[m[2]]||m[2])+' · '+(F[m[3]]||m[3]);},
         tw:(m,self)=>self.s2t(m[0])},
       {re:/^已登录 (.+)$/, en:(m)=>'Signed in as '+m[1], tw:(m)=>'已登入 '+m[1]},
       {re:/^本机占用 (.+)$/, en:(m)=>'On-device storage: '+m[1], tw:(m)=>'本機佔用 '+m[1]},
@@ -4264,6 +4336,63 @@ const I18N = {
       {re:/^这道菜已经不在菜谱里了，换一道吧$/, en:'That dish is no longer in the recipes — pick another one', tw:(m,self)=>self.s2t(m[0])},
       {re:/^写一句备注或感悟再保存吧$/, en:'Write a note or reflection before saving', tw:(m,self)=>self.s2t(m[0])},
       {re:/^已打卡：(.+) · 已记录日期与时间$/, en:(m,self)=>'Checked in: '+self.tr(m[1])+' · date and time recorded', tw:(m,self)=>self.s2t(m[0])},
+      /* 2.7.0 字号档位 / 做完菜打卡可选 / 打卡照片视频 / 成果页升级 */
+      {re:/^标准$/, en:'Standard', tw:'標準'},
+      {re:/^大字$/, en:'Large', tw:'大字'},
+      {re:/^超大字$/, en:'Extra large', tw:'超大字'},
+      {re:/^字号：(.+)$/, en:(m,self)=>'Text size: '+self.tr(m[1]), tw:(m,self)=>'字號：'+self.tr(m[1])},
+      {re:/^做完菜顺便去打卡$/, en:'Go to journal after cooking', tw:'做完菜順便去打卡'},
+      {re:/^默认勾选：做完最后一步点「完成 · 打卡」直接去记录；取消后点完成就结束，不跳转$/, en:'On by default: at the last step “Done · Check in” opens the journal; turn it off to finish without jumping away.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^做完顺便去打卡$/, en:'Check in after finishing', tw:'做完順便去打卡'},
+      {re:/^拍张照记下这次成果；取消勾选就只完成，不跳转$/, en:'Take a photo to remember this dish; uncheck to finish without jumping to the journal.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^已取消：点完成直接结束，想记的时候再进成果打卡$/, en:'Off: tapping Done simply finishes; open the journal whenever you want to log one.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^完成这道菜$/, en:'Finish dish', tw:'完成這道菜'},
+      {re:/^已勾选：做完直接去打卡$/, en:'Checked: done will open the journal', tw:'已勾選：做完直接去打卡'},
+      {re:/^已取消：做完只完成，不自动跳转$/, en:'Unchecked: done just finishes, no auto-jump', tw:'已取消：做完只完成，不自動跳轉'},
+      {re:/^做完啦！拍张照或录段小视频，记下这次成果吧$/, en:'Dish done! Take a photo or a short video to remember it.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^做完啦，好好享用这道「(.+)」$/, en:(m,self)=>'Dish done — enjoy your 「'+self.tr(m[1])+'」', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^打卡录像时长$/, en:'Journal video length', tw:'打卡錄影時長'},
+      {re:/^录像最多录这么久，到时间自动停止；也可以随时从相册选视频$/, en:'Recording stops automatically at this length; you can also pick a video from your album.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^打卡录像时长：(.+)$/, en:(m,self)=>'Journal video length: '+self.tr(m[1]), tw:(m,self)=>self.s2t(m[0])},
+      {re:/^左右滑动翻页 · 音量键正常调音量 · 做菜时屏幕不会黑$/, en:'Swipe to change steps · volume keys control volume as usual · screen stays on', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^拍张照，或录段小视频$/, en:'Take a photo or record a short video', tw:'拍張照，或錄段小短片'},
+      {re:/^支持相册里各种常见图片格式和高像素照片，会自动优化清晰度，不会因为照片太大存不下；不添加照片也能直接保存$/, en:'Supports common image formats and high-resolution photos from your gallery — clarity is optimized automatically so big photos never fail. You can also save without media.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^录像 (\d+) 秒$/, en:'Record $1s', tw:'錄影 $1 秒'},
+      {re:/^重录$/, en:'Re-record', tw:'重錄'},
+      {re:/^相册$/, en:'Album', tw:'相冊'},
+      {re:/^下厨视频$/, en:'Cooking video', tw:'下廚短片'},
+      {re:/^小视频已添加，会自动生成封面$/, en:'Short video added — a cover frame will be generated automatically', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^照片已添加，已自动优化清晰度$/, en:'Photo added — clarity optimized automatically', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^分享$/, en:'Share', tw:'分享'},
+      {re:/^分享这条成果$/, en:'Share this dish', tw:'分享這條成果'},
+      {re:/^每一顿认真做的饭，都值得被记住。$/, en:'Every meal you cook with care deserves to be remembered.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^今日厨房$/, en:'Today’s kitchen', tw:'今日廚房'},
+      {re:/^累计下厨$/, en:'Total cooks', tw:'累計下廚'},
+      {re:/^做过菜品$/, en:'Dishes made', tw:'做過菜品'},
+      {re:/^本月记录$/, en:'This month', tw:'本月記錄'},
+      {re:/^连续下厨 (\d+) 天$/, en:'$1-day cooking streak', tw:'連續下廚 $1 天'},
+      {re:/^当前称号$/, en:'Current title', tw:'當前稱號'},
+      {re:/^厨房新星$/, en:'Kitchen Rising Star', tw:'廚房新星'},
+      {re:/^家常小厨$/, en:'Home Cook', tw:'家常小廚'},
+      {re:/^掌勺能手$/, en:'Skilled Cook', tw:'掌勺能手'},
+      {re:/^源勺达人$/, en:'Yuanshao Pro', tw:'源勺達人'},
+      {re:/^源勺厨神$/, en:'Yuanshao Master Chef', tw:'源勺廚神'},
+      {re:/^刚开火的新手$/, en:'Just getting started', tw:'剛開火的新手'},
+      {re:/^第一道菜，就是最好的开始。$/, en:'The first dish is the best beginning.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^锅碗瓢盆开始有了你的节奏。$/, en:'Pots and pans are finding your rhythm.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^一道道家常味，越做越顺手。$/, en:'Every homely dish gets easier and better.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^厨房已经是你的主场。$/, en:'The kitchen is your stage now.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^把日子过得有滋有味。$/, en:'Making everyday life flavorful.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^距离「(.+)」还差 (\d+) 次$/, en:(m,self)=>m[2]+' more to reach 「'+self.tr(m[1])+'」', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^已解锁最高称号，继续享受下厨吧$/, en:'Top title unlocked — keep enjoying cooking', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^我的下厨足迹$/, en:'My cooking moments', tw:'我的下廚足跡'},
+      {re:/^第一道菜，等你来记录$/, en:'Your first dish is waiting to be remembered', tw:'第一道菜，等你來記錄'},
+      {re:/^做好一道菜，拍张照或录 5 秒小视频，写一句当时的感受；以后翻回来，都是认真生活的证据。$/, en:'Cook a dish, take a photo or record a 5-second video, and add a line about how it went — later you will find proof of living with care.', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^拿到成果啦.*$/, en:'', tw:''},
+      {re:/^照片已添加.*$/, en:(m)=>'Photo added', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^已移除$/, en:'Removed', tw:'已移除'},
+      {re:/^小视频已添加.*$/, en:'Short video added', tw:(m,self)=>self.s2t(m[0])},
+      {re:/^已打卡：(.+) · 已记录日期、时间(.*)$/, en:(m,self)=>'Checked in: '+self.tr(m[1])+' · date & time saved'+(m[2]==='与小视频'?' with short video':m[2]==='与成果照片'?' with photo':''), tw:(m,self)=>self.s2t(m[0])},
       {re:/^已完成$/, en:'Done', tw:'已完成'},
       {re:/^完成 · 打卡$/, en:'Done · Check in', tw:(m,self)=>self.s2t(m[0])},
       {re:/^云端同步失败：(.+)$/, en:(m,self)=>'Cloud sync failed: '+self.tr(m[1]), tw:(m,self)=>self.s2t(m[0])},
@@ -4325,6 +4454,7 @@ const I18N = {
       {re:/^内容包逐个文件校验 SHA-256 后保存到本机，只接受服务器清单登记过的文件；安装前不影响内置内容，安装后自动合入菜谱列表、图解和配音。$/, en:'Each file in a pack is verified with SHA-256 before saving to this device, and only files listed in the server manifest are accepted. Built-in content stays untouched until you install; after installing, new recipes, photos and voice-overs merge in automatically.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^已安装《(.+)》，新菜谱已就绪$/, en:(m,self)=>'Installed '+(self.tr(m[1])||m[1])+' — new recipes are ready', tw:(m,self)=>self.s2t(m[0])},
       {re:/^内容更新失败：(.+)$/, en:(m,self)=>'Content update failed: '+self.tr(m[1]), tw:(m,self)=>self.s2t(m[0])},
+      {re:/^2\.7\.0：.*$/, en:'2.7.0: The top-right font button now shows the current size (Standard / Large / Extra large). Cooking no longer captures the volume keys — they work normally again. Finishing a dish shows a “check in afterwards” option: ticked by default for those who like checking in; untick it to just finish without jumping to the Journal. The Journal now records short videos (3/5/8/10 seconds) and picks photos or videos from the album; photos in common formats and high-resolution originals are optimized automatically so large photos no longer fail. Redesigned Journal with a warm greeting, cooking streak, titles, a timeline of moments and a shareable result card. 2.6.0: Major slimming — offline voice model quantized (about 125MB → 52MB), recipe photos converted to WebP (about 32MB → 16MB), APK now ships only arm64-v8a native libraries, and stale update packages plus online-voice cache are cleaned up automatically. Rebuilt the signed-in Cooking Journal: the top bar stays fixed, and you can now take a photo or pick one from the album, view it large, retake or remove it. Full photos stay on the device while a thumbnail syncs with your account; a photo alone is enough to check in, and the date and time are recorded automatically. 2.5.0: Rebranded to Yuanshao. 2.4.2: Online voice uses only the server-owner installed models; fixed large-font layouts. 2.4.1: Server moved to api.hls.gt.tc. 2.4.0: Rebuilt My Kitchen and Settings, added Cooking Journal, email verification and content packs.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.6\.0：.*$/, en:'2.6.0: Major slimming — offline voice model quantized (about 125MB → 52MB), recipe photos converted to WebP (about 32MB → 16MB), APK now ships only arm64-v8a native libraries, and stale update packages plus online-voice cache are cleaned up automatically. Rebuilt the signed-in Cooking Journal: the top bar stays fixed, and you can now take a photo or pick one from the album, view it large, retake or remove it. Full photos stay on the device while a thumbnail syncs with your account; a photo alone is enough to check in, and the date and time are recorded automatically. 2.5.0: Rebranded to Yuanshao: new app name, icon label, website, screenshots and documentation; GitHub repository moved to hanlaisheng/yuanshao. The Android package name and server API paths stay the same, so existing users can upgrade in place. 2.4.2: Online voice uses only the server-owner installed models; fixed large-font layouts. 2.4.1: Server moved to api.hls.gt.tc. 2.4.0: Rebuilt My Kitchen and Settings, added Cooking Journal, email verification and content packs.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.5\.0：.*$/, en:'2.5.0: Rebranded to Yuanshao: new app name, icon label, website, screenshots and documentation; GitHub repository moved to hanlaisheng/yuanshao. The Android package name and server API paths stay the same, so existing users can upgrade in place. 2.4.2: Online voice now uses only the voice models installed and enabled by the server owner; Settings shows the real server models and voices and clearly says when the server has no model installed. Online playback failures report the error and stop instead of falling back to offline or browser voice; fixed truncation, squeezing and overlap at Extra Large font in My Kitchen, Settings, Cook Mode and the Cooking Journal. 2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync. 2.4.0: Rebuilt My Kitchen and Settings; added Cooking Journal; email verification registration and password reset; removed high-contrast switch; online content packs. 2.3.0: Beginner / Master sections, meal guides and voice-guided tour. 2.2.0: update badge, mirror downloads, rebuilt Settings. 2.1.1: account deletion and hashed tokens. 2.1.0: optional offline/online voice and cloud sync. 2.0.2: all step photos, multilingual UI and dark mode. 2.0.1: rebuilt voice engine. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
       {re:/^2\.4\.2：.*$/, en:'2.4.2: Online voice now uses only the voice models installed and enabled by the server owner; Settings shows the real server models and voices (no hard-coded four voices, no fake voices) and clearly says when the server has no model installed. Online playback failures now report the error and stop instead of silently falling back to offline or browser voice; fixed truncation, squeezing and overlap at Extra Large font in My Kitchen, Settings, Cook Mode and the Cooking Journal. 2.4.1: Server migrated to api.hls.gt.tc (Altare); fixes email verification codes, password reset, online voice and cloud sync connectivity. Everything else is unchanged from 2.4.0. 2.4.0: Rebuilt My Kitchen and Settings; added Cooking Journal; email verification registration and password reset; Edge neural voices; removed high-contrast switch; online content packs. 2.3.0: Beginner / Master sections, meal guides and voice-guided tour. 2.2.0: update badge, mirror downloads, rebuilt Settings. 2.1.1: account deletion and hashed tokens. 2.1.0: optional offline/online voice and cloud sync. 2.0.2: all step photos, multilingual UI and dark mode. 2.0.1: rebuilt voice engine. 2.0.0: first release.', tw:(m,self)=>self.s2t(m[0])},
@@ -4547,12 +4677,18 @@ function ico(name, size){
     speaker:'<path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 6.6a7.4 7.4 0 0 1 0 10.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     clock:'<circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.6V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
     book:'<path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v12.5H7.5A2.5 2.5 0 0 1 5 17z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.5h5M8.5 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    type:'<path d="M4.5 19L10.2 5h3.6L19.5 19M7.4 14.2h9.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
     graph:'<circle cx="12" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18.5" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.4v4.2M10.4 12.6L7 15.8M13.6 12.6L17 15.8" stroke="currentColor" stroke-width="1.6"/>',
     user:'<circle cx="12" cy="8.4" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.8 20c.9-3.6 3.7-5.4 7.2-5.4S18.3 16.4 19.2 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
     plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     minus:'<path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     chevron:'<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     check:'<path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    video:'<rect x="3" y="6" width="12.5" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 10.2l4.8-2.7v9l-4.8-2.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
+    play:'<path d="M8 5.5l10 6.5-10 6.5z" fill="currentColor"/>',
+    share:'<circle cx="18" cy="5.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    flame:'<path d="M12 21c3.7 0 6.2-2.5 6.2-5.8 0-2.6-1.6-4.2-2.9-5.8-.9-1.1-1.5-2.1-1.6-3.6-2.2 1.4-3.7 3.2-4.3 5.1-.5-.3-1-.8-1.4-1.4C6.4 11 5.8 12.6 5.8 15.2 5.8 18.5 8.3 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 21c-1.6 0-2.8-1.1-2.8-2.6 0-1.4 1.1-2.2 1.8-3.3.7 1 2.2 1.7 2.2 3.3 0 1.5-1.2 2.6-1.2 2.6z" fill="currentColor"/>',
+    award:'<circle cx="12" cy="9" r="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.6 13.4L7 21l5-2.6L17 21l-1.6-7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.4l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z" fill="currentColor"/>',
     basket:'<path d="M4.5 8.5h15l-1.6 11H6.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.5L12 3.6l3.4 4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     upload:'<path d="M12 16V4.6M7.6 9L12 4.5 16.4 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v4.5h15V15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
     gear:'<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4v2.2M12 18.4v2.2M4.8 12H2.6M21.4 12h-2.2M6.6 6.6L5 5M19 19l-1.6-1.6M17.4 6.6L19 5M5 19l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
@@ -4601,9 +4737,6 @@ const NATIVE = {
   },
   screen(on){
     try{ if(window.AndroidApp) window.AndroidApp.keepScreen(!!on); }catch(e){}
-  },
-  cook(on){
-    try{ if(window.AndroidApp) window.AndroidApp.setCookMode(!!on); }catch(e){}
   },
   ring(){ try{ if(window.AndroidApp) window.AndroidApp.ringAlarm(); }catch(e){} },
   /* 计时交给系统排程，App 切到后台或手机锁屏也能准点响 */
@@ -4740,7 +4873,6 @@ function syncScreen(){
   /* 2.0.2：做菜时是否常亮可在设置里关掉；计时中也保持常亮方便看倒计时 */
   const on = (state.view === 'cook' && settings.keepon !== 0) || Timer.running;
   NATIVE.screen(on);
-  NATIVE.cook(state.view === 'cook');
 }
 /* 原生权限回调：通知/电池优化授权完，刷新首页或授权页 */
 window.__permResult = function(which, ok){
@@ -5222,7 +5354,7 @@ const TUT = {
         target:'.home-top',
         setup(){ state.view='home'; state.cat='全部'; state.q=''; state.tab=settings.tab||'fav'; },
         title:{zh:'欢迎来到源勺', en:'Welcome to Yuanshao'},
-        text:{zh:'这里是菜谱首页。顶部可以点「大字」放大字号，也能直接搜菜名或食材，比如搜“五花肉”。下面一行是分类和「随便来一道」，不知道吃什么就让软件帮你选。', en:'This is the recipe home. Tap Big Text at the top to enlarge text, or search by dish or ingredient — try “pork belly”. Below are categories and Surprise Me when you cannot decide.'}
+        text:{zh:'这里是菜谱首页。右上角的字号按钮会显示当前档位「标准 / 大字 / 超大字」，点一下就能切换，不用猜字到底有没有变大。也能直接搜菜名或食材，比如搜“五花肉”。下面一行是分类和「随便来一道」，不知道吃什么就让软件帮你选。', en:'This is the recipe home. The text-size button at the top right shows the current level — Standard / Large / Extra large — tap to switch, so you always know the size. You can also search by dish or ingredient — try “pork belly”. Below are categories and Surprise Me when you cannot decide.'}
       },
       {
         target:'.paths',
@@ -5246,7 +5378,7 @@ const TUT = {
         target:'.ck-body',
         setup(){ state.id='fanqiechaodan'; state.ci=0; state.view='cook'; },
         title:{zh:'做菜模式：一步一屏', en:'Cook mode: one step per screen'},
-        text:{zh:'做菜时手上沾油不用点屏幕：按手机侧面的音量键，或者整屏左右滑动就能翻步骤；翻到哪一步就自动念哪一步。需要等待的步骤会显示「计时」按钮，到点响铃震动。步骤图点一下能放大。', en:'No need to touch the screen with oily hands: use the phone volume keys or swipe left and right to change steps, and the current step is read aloud. Timed steps show a Timer button that rings and vibrates; tap a step photo to zoom.'}
+        text:{zh:'做菜时手上沾油不用点屏幕：整屏左右滑动就能翻步骤；翻到哪一步就自动念哪一步。音量键仍归系统正常调音量，不会被占用。需要等待的步骤会显示「计时」按钮，到点响铃震动。步骤图点一下能放大。', en:'No need to touch the screen with oily hands: swipe left and right anywhere to change steps, and the current step is read aloud. The volume keys stay with the system for normal volume control — the app never takes them over. Timed steps show a Timer button that rings and vibrates; tap a step photo to zoom. Text size is adjustable: Standard, Large or Extra large.'}
       },
       {
         target:'.graphwrap',
@@ -5383,7 +5515,7 @@ function viewWelcome(){
     + '</div>';
 
   h += '<p class="wl-note">源勺默认完全离线：菜谱、图、语音全在手机里，飞行模式也能用；只有你主动选在线语音或登录账号时才联网。检查更新默认开启（只查版本号，可随时在设置中关闭），关闭后绝不自动联网。<br>'
-    + '做菜时手上沾油，不用点屏幕：按手机侧面的音量键、或者整屏左右滑动就能翻步骤，每一步会自动念给你听。</p>';
+    + '做菜时手上沾油，不用点屏幕：整屏左右滑动就能翻步骤，音量键照常调音量、不会被占用，每一步会自动念给你听。</p>';
   h += '</div>';
   return h;
 }
@@ -5403,7 +5535,7 @@ function viewHome(){
   h += '<header class="home-top">';
   h +=   '<div class="toprow">';
   h +=     '<div class="brand"><span class="logo"><img src="assets/brand.png" alt=""></span><span>源勺</span></div>';
-  h +=     '<button class="pill-btn '+(settings.fs>1?'on':'')+'" data-act="font">'+ico('book',15)+'<span>大字</span></button>';
+  h +=     '<button class="pill-btn '+(settings.fs>1?'on':'')+'" data-act="font" aria-label="字体大小：'+fsName(settings.fs)+'">'+ico('type',15)+'<span>'+fsName(settings.fs)+'</span></button>';
   h +=   '</div>';
   h +=   '<h1 class="greet serif">'+esc(hourGreet())+'</h1>';
   h +=   '<p class="sub">'+list.length+' 道家常菜 · 新手到厨神 · 每步都能读出来</p>';
@@ -5725,12 +5857,19 @@ function viewCook(){
   if(s.tip) h += '<div class="ck-tip"><b>关键</b>'+esc(s.tip)+'</div>';
   if(s.sec) h += '<div class="ck-timer"><button class="tbtn" data-act="timer" data-sec="'+s.sec+'" data-label="'+esc(r.name+' · '+s.title)+'">'+ico('clock',15)+' 计时 '+fmtSec(s.sec)+'</button></div>';
   h += '</div></div>';
-  h += '<p class="ck-hint">音量键、左右滑动都能翻页 · 做菜时屏幕不会黑</p>';
+  h += '<p class="ck-hint">左右滑动翻页 · 音量键正常调音量 · 做菜时屏幕不会黑</p>';
+  const wantCk = ckAutoOn() && cloudLoggedIn();
+  if(i === n - 1 && cloudLoggedIn()){
+    h += '<button type="button" class="ck-auto'+(ckAutoOn()?' on':'')+'" data-act="cook-auto" aria-pressed="'+(ckAutoOn()?'true':'false')+'">'
+      +  '<span class="ckcb">'+(ckAutoOn()?ico('check',12):'')+'</span>'
+      +  '<span class="ck-auto-tx"><b>做完顺便去打卡</b><small>'+(ckAutoOn()?'拍张照记下这次成果；取消勾选就只完成，不跳转':'已取消：点完成直接结束，想记的时候再进成果打卡')+'</small></span>'
+      +  '</button>';
+  }
   h += '<div class="ck-foot">'
     +  '<button data-act="cook-prev"'+(i===0?' disabled':'')+'>'+ico('back',17)+' 上一步</button>'
     +  '<button class="mini '+(settings.cookread!==0?'on':'')+'" data-act="cook-voice" aria-label="自动朗读开关">'+ico('speaker',19)+'<span>'+(settings.cookread!==0?'朗读中':'朗读')+'</span></button>'
     +  (i===n-1
-      ? '<button class="primary" data-act="cook-done">完成 · 打卡 '+ico('check',17)+'</button>'
+      ? '<button class="primary" data-act="cook-done">'+(wantCk?'完成 · 打卡 '+ico('check',17):'完成这道菜 '+ico('check',17))+'</button>'
       : '<button class="primary" data-act="cook-next">下一步 '+ico('chevron',17)+'</button>')
     +  '</div>';
   h += '</div>';
@@ -5880,7 +6019,7 @@ function graphSVG(r){
    - 前端只根据 state.badge 渲染红点 + 文字徽标（不只靠颜色）；
    - 设置页 6 组折叠 + 搜索全部在前端完成，不改原生。
    ========================================================= */
-const APP_VER = '2.6.0';
+const APP_VER = '2.7.0';
 const UPDATE = { state: null };
 function updBadgeOn(){ return !!(UPDATE.state && UPDATE.state.badge && UPDATE.state.latest); }
 function updBadgeLabel(){ return updBadgeOn() ? ('新版本 v' + UPDATE.state.latest) : ''; }
@@ -6127,14 +6266,38 @@ function fmtCkTime(ts){
   const wd = ['日','一','二','三','四','五','六'][dt.getDay()];
   return dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日 ' + (lang === 'zh-TW' ? '週' : '周') + wd + ' ' + p2(dt.getHours()) + ':' + p2(dt.getMinutes());
 }
-function ckDraftDefault(){ return { dishId:'', dishName:'', note:'', insight:'', photo:'', photoPath:'' }; }
+function ckDraftDefault(){
+  return { dishId:'', dishName:'', note:'', insight:'', photo:'', photoPath:'', photoId:'',
+    video:'', videoPath:'', videoPoster:'', videoDur:0, videoId:'' };
+}
 function ckCoverOf(it){
   if(it && it.cover) return it.cover;
   const r = byId(it && it.dishId);
   return (r && r.cover) || '';
 }
-function ckPhotoSrc(it){ return (it && (it.photoPath || it.photo)) || ''; }
-function ckDisplaySrc(it){ return ckPhotoSrc(it) || ckCoverOf(it); }
+function ckMediaUrl(id){
+  return id ? (ZS_SERVER_CFG.apiBase + 'media.php?id=' + encodeURIComponent(id)) : '';
+}
+function ckPhotoSrc(it){
+  if(!it) return '';
+  if(it.photoPath) return it.photoPath;
+  if(it.photoId) return ckMediaUrl(it.photoId);
+  return it.photo || '';
+}
+function ckVideoSrc(it){
+  if(!it) return '';
+  if(it.videoPath) return it.videoPath;
+  if(it.video) return it.video;
+  if(it.videoId) return ckMediaUrl(it.videoId);
+  return '';
+}
+function ckVideoPoster(it){ return (it && (it.videoPoster || it.photo)) || ''; }
+function isCkVideo(it){ return !!(it && (it.videoPath || it.videoId || it.videoPoster)); }
+function fmtCkDur(ms){
+  const n = Math.max(0, Math.round((ms || 0) / 100) / 10);
+  return (n % 1 === 0 ? n.toFixed(0) : n.toFixed(1)) + ' 秒';
+}
+function ckDisplaySrc(it){ return ckPhotoSrc(it) || ckVideoPoster(it) || ckCoverOf(it); }
 function ckImgTag(it, cls, alt){
   const src = ckDisplaySrc(it); if(!src) return '';
   const fb = (it && it.photoPath && it.photo) ? it.photo : '';
@@ -6157,11 +6320,70 @@ function fmtCkDay(ts){
   const base = (dt.getMonth() + 1) + '月' + dt.getDate() + '日 · ' + (lang === 'zh-TW' ? '週' : '周') + wd;
   return diff === 0 ? '今天 · ' + base : (diff === 1 ? '昨天 · ' + base : base);
 }
+function ckDayKey(ts){
+  const d = new Date(ts || 0);
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+}
+function ckStreak(list){
+  const days = {};
+  (list || []).forEach(function(x){ days[ckDayKey(x && x.at)] = 1; });
+  const cur = new Date(); cur.setHours(0, 0, 0, 0);
+  if(!days[ckDayKey(cur.getTime())]) cur.setDate(cur.getDate() - 1);
+  let n = 0;
+  while(days[ckDayKey(cur.getTime())]){
+    n++;
+    cur.setDate(cur.getDate() - 1);
+    if(n > 3660) break;
+  }
+  return n;
+}
+const CK_LEVELS = [
+  { need:1, name:'厨房新星', desc:'第一道菜，就是最好的开始。', ic:'sparkle' },
+  { need:5, name:'家常小厨', desc:'锅碗瓢盆开始有了你的节奏。', ic:'flame' },
+  { need:15, name:'掌勺能手', desc:'一道道家常味，越做越顺手。', ic:'award' },
+  { need:30, name:'源勺达人', desc:'厨房已经是你的主场。', ic:'award' },
+  { need:60, name:'源勺厨神', desc:'把日子过得有滋有味。', ic:'flame' }
+];
+function ckLevelInfo(count){
+  let idx = -1;
+  for(let i = 0; i < CK_LEVELS.length; i++){ if(count >= CK_LEVELS[i].need) idx = i; }
+  const cur = idx >= 0 ? CK_LEVELS[idx] : { need:0, name:'刚开火的新手', desc:'第一道菜，就是最好的开始。', ic:'sparkle' };
+  const next = CK_LEVELS[idx + 1] || null;
+  const base = idx >= 0 ? CK_LEVELS[idx].need : 0;
+  const prog = next ? Math.max(0, Math.min(1, (count - base) / (next.need - base))) : 1;
+  return { cur: cur, next: next, prog: prog, remain: next ? Math.max(0, next.need - count) : 0 };
+}
+function ckGreeting(now){
+  const hr = now.getHours();
+  if(hr < 6) return '夜深了，吃口热乎的';
+  if(hr < 11) return '早安，今天也要好好吃饭';
+  if(hr < 14) return '中午好，认真吃饭呀';
+  if(hr < 18) return '下午好，晚餐吃点好的';
+  return '晚上好，吃口热乎的';
+}
+function ckEncourage(list, streak, now){
+  if(!list.length) return '从第一道菜开始，把每一次下厨都留成自己的味道。';
+  const today = ckDayKey(now.getTime());
+  const todayCount = list.filter(function(x){ return ckDayKey(x && x.at) === today; }).length;
+  if(todayCount > 0) return '今天已经记下 ' + todayCount + ' 次成果，认真做饭的人真好看。';
+  if(streak >= 2) return '已经连续下厨 ' + streak + ' 天啦，这份坚持很了不起。';
+  return '又给生活添了一道好味道，继续保持呀。';
+}
 function journalDeletePhoto(path){
   try{ if(path && path.indexOf('file://') === 0 && window.ZhuoJournal && window.ZhuoJournal.deletePhoto) window.ZhuoJournal.deletePhoto(path); }catch(e){}
 }
 function discardCkDraftPhoto(){
-  if(state.ckDraft && state.ckDraft.photoPath) journalDeletePhoto(state.ckDraft.photoPath);
+  const d = state.ckDraft; if(!d) return;
+  if(d.photoPath) journalDeletePhoto(d.photoPath);
+  if(d.videoPath) journalDeletePhoto(d.videoPath);
+}
+function discardCkDraftMedia(){ discardCkDraftPhoto(); }
+function clearCkDraftMedia(){
+  const d = state.ckDraft; if(!d) return;
+  if(d.photoPath) journalDeletePhoto(d.photoPath);
+  if(d.videoPath) journalDeletePhoto(d.videoPath);
+  d.photo = ''; d.photoPath = ''; d.photoId = '';
+  d.video = ''; d.videoPath = ''; d.videoPoster = ''; d.videoDur = 0; d.videoId = '';
 }
 function syncCkDraftFromDom(){
   if(!state.ckDraft) state.ckDraft = ckDraftDefault();
@@ -6172,7 +6394,7 @@ function syncCkDraftFromDom(){
   const r = state.ckDraft.dishId ? byId(state.ckDraft.dishId) : null;
   state.ckDraft.dishName = r ? r.name : (state.ckDraft.dishName || '');
 }
-/* 读取图片并压缩成 JPEG dataURL；maxChars>0 时自动降质量，保证缩略图能塞进 16KB 同步上限 */
+/* 读取图片并压缩成 JPEG dataURL（网页/无原生桥时的兜底）；原生 App 走 Android 解码，支持高像素与各种格式 */
 function ckImageData(file, maxDim, quality, maxChars){
   return new Promise(function(resolve, reject){
     const fr = new FileReader();
@@ -6208,9 +6430,9 @@ async function handleCkPhotoFile(file){
   toast('正在处理照片…', 1400);
   try{
     syncCkDraftFromDom();
-    const full = await ckImageData(file, 1280, 0.8, 0);
+    const full = await ckImageData(file, 1600, 0.86, 0);
     const thumb = await ckImageData(file, 240, 0.55, 5200);
-    const old = state.ckDraft.photoPath || '';
+    const oldPhoto = state.ckDraft.photoPath || '', oldVideo = state.ckDraft.videoPath || '';
     let path = '';
     if(window.ZhuoJournal && window.ZhuoJournal.savePhoto){
       try{
@@ -6218,19 +6440,121 @@ async function handleCkPhotoFile(file){
         if(r && r.ok && r.path) path = r.path;
       }catch(e){}
     }
-    if(old && old !== path && old.indexOf('file://') === 0) journalDeletePhoto(old);
-    state.ckDraft.photo = thumb;
-    state.ckDraft.photoPath = path;
+    if(oldPhoto && oldPhoto !== path) journalDeletePhoto(oldPhoto);
+    if(oldVideo) journalDeletePhoto(oldVideo);
+    state.ckDraft.photo = thumb; state.ckDraft.photoPath = path; state.ckDraft.photoId = '';
+    state.ckDraft.video = ''; state.ckDraft.videoPath = ''; state.ckDraft.videoPoster = ''; state.ckDraft.videoDur = 0; state.ckDraft.videoId = '';
     render(true);
-    toast(path ? '照片已添加，会自动随记录保留' : '照片已添加（当前环境仅保存缩略图）', 2200);
+    toast(path ? '照片已添加，会自动随记录保留' : '照片已添加（网页预览仅保存缩略图）', 2200);
   }catch(e){
     toast((e && e.message) || '照片处理失败，换一张试试', 3400);
   }finally{
     state.ckPhotoBusy = false;
-    const cam = $('#ckPhotoCam'); if(cam) cam.value = '';
-    const pk = $('#ckPhotoPick'); if(pk) pk.value = '';
+    ['ckPhotoCam','ckPhotoPick','ckVideoPick'].forEach(function(id){ const el = $('#'+id); if(el) el.value = ''; });
   }
 }
+/* 网页预览兜底：从相册选视频，仅本次预览可看；App 内由原生复制到本机并生成封面 */
+function handleCkVideoFile(file){
+  if(!file || state.ckPhotoBusy) return;
+  const type = String(file.type || ''), name = String(file.name || '');
+  if(type.indexOf('video/') !== 0 && !/\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(name)){ toast('请选择视频文件'); return; }
+  state.ckPhotoBusy = true;
+  try{
+    syncCkDraftFromDom();
+    const url = URL.createObjectURL(file);
+    const v = document.createElement('video');
+    v.preload = 'metadata'; v.muted = true; v.playsInline = true; v.src = url;
+    const finish = function(dur){
+      let poster = '';
+      try{
+        const tw = 240, th = Math.max(1, Math.round(tw * (v.videoHeight || 9) / Math.max(1, v.videoWidth || 16)));
+        const c = document.createElement('canvas'); c.width = tw; c.height = th;
+        c.getContext('2d').drawImage(v, 0, 0, tw, th);
+        poster = c.toDataURL('image/jpeg', 0.55);
+        if(poster.length > 5200) poster = c.toDataURL('image/jpeg', 0.32);
+      }catch(e){}
+      const oldPhoto = state.ckDraft.photoPath || '', oldVideo = state.ckDraft.videoPath || '';
+      if(oldPhoto) journalDeletePhoto(oldPhoto);
+      if(oldVideo && oldVideo.indexOf('blob:') !== 0) journalDeletePhoto(oldVideo); else if(oldVideo && oldVideo.indexOf('blob:') === 0){ try{ URL.revokeObjectURL(oldVideo); }catch(e){} }
+      state.ckDraft.photo = ''; state.ckDraft.photoPath = ''; state.ckDraft.photoId = '';
+      state.ckDraft.video = url; state.ckDraft.videoPath = url; state.ckDraft.videoPoster = poster; state.ckDraft.videoDur = Math.round(dur * 1000); state.ckDraft.videoId = '';
+      state.ckPhotoBusy = false;
+      render(true);
+      toast('视频已添加（网页预览版仅本次可见，App 内会永久保存）', 2800);
+    };
+    v.onloadedmetadata = function(){ finish(isFinite(v.duration) ? v.duration : 0); };
+    v.onerror = function(){ state.ckPhotoBusy = false; toast('这个视频格式在网页里播放不了，请在源勺 App 里添加', 3000); };
+    setTimeout(function(){ if(state.ckPhotoBusy && !state.ckDraft.video){ state.ckPhotoBusy = false; } }, 5000);
+  }catch(e){ state.ckPhotoBusy = false; toast('视频读取失败，换一段试试'); }
+}
+function ckPickNative(kind, seconds){
+  if(!(window.ZhuoJournal && window.ZhuoJournal.pick)) return false;
+  try{
+    state.ckPhotoBusy = true;
+    window.ZhuoJournal.pick(kind, seconds || 0);
+    toast(kind === 'video_record' ? '正在打开录像…' : '正在打开…', 1200);
+    return true;
+  }catch(e){ state.ckPhotoBusy = false; return false; }
+}
+function uploadCheckinMedia(item){
+  if(!item || !cloudLoggedIn()) return;
+  if(!(window.ZhuoJournal && window.ZhuoJournal.uploadMedia)) return;
+  let path = '', kind = '';
+  if(item.videoPath){ path = item.videoPath; kind = 'video'; }
+  else if(item.photoPath){ path = item.photoPath; kind = 'photo'; }
+  if(!path || path.indexOf('file://') !== 0) return;
+  try{ window.ZhuoJournal.uploadMedia(settings.cloudToken, path, item.id, kind, 'ckmedia'); }catch(e){}
+}
+function deleteCheckinMedia(it){
+  if(!it) return;
+  if(it.photoPath) journalDeletePhoto(it.photoPath);
+  if(it.videoPath) journalDeletePhoto(it.videoPath);
+  try{
+    if(cloudLoggedIn() && window.ZhuoJournal && window.ZhuoJournal.deleteCloudMedia){
+      if(it.photoId) window.ZhuoJournal.deleteCloudMedia(settings.cloudToken, it.photoId);
+      if(it.videoId) window.ZhuoJournal.deleteCloudMedia(settings.cloudToken, it.videoId);
+    }
+  }catch(e){}
+}
+window.__journalEvent = function(json){
+  let e = json;
+  if(typeof e === 'string'){ try{ e = JSON.parse(e); }catch(_){ return; } }
+  if(!e || typeof e !== 'object') return;
+  if(e.cb === 'ckmedia'){
+    if(e.ok && e.id){
+      const it = checkins.filter(function(x){ return x.id === e.id; })[0];
+      if(it){
+        if(e.kind === 'video') it.videoId = e.id; else it.photoId = e.id;
+        LS.set('checkins', checkins);
+        cloudPushSilent('打卡记录');
+        if(state.view === 'journal') render(true);
+      }
+    }
+    return;
+  }
+  state.ckPhotoBusy = false;
+  if(e.cancel) return;
+  if(!e.ok){ toast(e.error || '处理失败，换一个试试', 3200); return; }
+  syncCkDraftFromDom();
+  if(!state.ckDraft) state.ckDraft = ckDraftDefault();
+  if(e.type === 'video'){
+    clearCkDraftMedia();
+    state.ckDraft.video = e.path || '';
+    state.ckDraft.videoPath = e.path || '';
+    state.ckDraft.videoPoster = e.poster || '';
+    state.ckDraft.videoDur = e.duration || 0;
+    state.ckDraft.videoId = '';
+    render(true);
+    toast('小视频已添加，会自动生成封面', 2200);
+  } else {
+    clearCkDraftMedia();
+    state.ckDraft.photo = e.thumb || '';
+    state.ckDraft.photoPath = e.path || '';
+    state.ckDraft.photoId = '';
+    render(true);
+    toast('照片已添加，已自动优化清晰度', 2200);
+  }
+};
 /* 打卡/删除后静默把整份数据上传到云端（已登录才触发） */
 function cloudPushSilent(what){
   if(!cloudLoggedIn() || !NATIVE.cloudHas()) return;
@@ -6256,7 +6580,7 @@ function viewJournal(){
   if(!cloudLoggedIn()){
     return '<div class="jr-top"><button class="jr-back" data-act="nav" data-v="mine" aria-label="返回">'+ico('back',19)+'</button>'
       + '<div class="jr-head"><span class="jr-kicker">COOKING JOURNAL</span><h1 class="serif">源勺成果打卡</h1><p>把每一次下厨，留成自己的味道</p></div></div>'
-      + '<div class="jr-wrap"><div class="jr-empty" style="margin-top:18px"><div class="em">'+ico('lock',20)+'</div><b>登录后开启成果打卡</b><p>打卡记录会跟着账号同步到云端，换手机也不会丢；照片和记录都只在你主动添加时才会保存。不登录时仍可正常使用全部菜谱与离线语音。</p><button class="btn sm" data-act="cloud-login" style="margin-top:12px">登录 / 注册</button></div></div>';
+      + '<div class="jr-wrap"><div class="jr-empty" style="margin-top:18px"><div class="em">'+ico('lock',20)+'</div><b>登录后开启成果打卡</b><p>打卡记录会跟着账号同步到云端，换手机也不会丢；照片、小视频和文字都只在你主动添加时才会保存。不登录时仍可正常使用全部菜谱与离线语音。</p><button class="btn sm" data-act="cloud-login" style="margin-top:12px">登录 / 注册</button></div></div>';
   }
   if(!state.ckDraft) state.ckDraft = ckDraftDefault();
   const d = state.ckDraft;
@@ -6267,27 +6591,51 @@ function viewJournal(){
   list.forEach(function(x){ dishSet[x.dishId || x.dishName || ''] = 1; });
   const allDishes = all();
   const opt = function(r){ return '<option value="'+esc(r.id)+'"'+(d.dishId===r.id?' selected':'')+'>'+esc(r.name)+(r.cat?' · '+esc(r.cat):'')+'</option>'; };
+  const streak = ckStreak(list);
+  const lvl = ckLevelInfo(list.length);
   let h = '';
   h += '<div class="jr-top">'
     + '<button class="jr-back" data-act="nav" data-v="mine" aria-label="返回我的厨房">'+ico('back',19)+'</button>'
     + '<div class="jr-head"><span class="jr-kicker">COOKING JOURNAL</span><h1 class="serif">源勺成果打卡</h1><p>把每一次下厨，留成自己的味道</p></div>'
-    + '<span class="jr-sync">'+ico('cloud',12)+' 已登录</span>'
+    + '<span class="jr-sync">'+ico('cloud',12)+' 已同步</span>'
     + '</div>';
   h += '<div class="jr-wrap">';
   h += '<section class="jr-hero">'
     + '<div class="jr-hero-top"><span class="jr-hero-tag">'+ico('sparkle',11)+' 今日厨房</span><span class="jr-hero-date">'+esc(fmtCkDay(now.getTime()))+'</span></div>'
-    + '<div class="jr-hero-title serif">好好吃饭，<br>认真记录。</div>'
+    + '<div class="jr-hero-title serif">'+esc(ckGreeting(now))+'</div>'
+    + '<p class="jr-hero-sub">每一顿认真做的饭，都值得被记住。</p>'
     + '<div class="jr-hero-stats">'
-    + '<div><b>'+list.length+'</b><span>累计打卡</span></div>'
-    + '<div><b>'+Object.keys(dishSet).length+'</b><span>打卡菜品</span></div>'
-    + '<div><b>'+thisMonth+'</b><span>本月打卡</span></div>'
+    + '<div><b>'+list.length+'</b><span>累计下厨</span></div>'
+    + '<div><b>'+Object.keys(dishSet).length+'</b><span>做过菜品</span></div>'
+    + '<div><b>'+thisMonth+'</b><span>本月记录</span></div>'
+    + '</div>'
+    + '<div class="jr-hero-foot"><span class="jr-streak">'+ico('flame',12)+' 连续下厨 '+streak+' 天</span><span class="jr-hero-note">'+esc(ckEncourage(list, streak, now))+'</span></div>'
+    + '</section>';
+  h += '<section class="jr-achv">'
+    + '<div class="jr-achv-ic">'+ico(lvl.cur.ic, 23)+'</div>'
+    + '<div class="jr-achv-tx"><div class="jr-achv-top"><span class="jr-achv-k">当前称号</span><b>'+esc(lvl.cur.name)+'</b></div>'
+    + '<p>'+esc(lvl.cur.desc)+'</p>'
+    + '<div class="jr-achv-bar" aria-hidden="true"><i style="width:'+Math.round(lvl.prog*100)+'%"></i></div>'
+    + '<span class="jr-achv-next">'+(lvl.next ? '距离「'+esc(lvl.next.name)+'」还差 '+lvl.remain+' 次' : '已解锁最高称号，继续享受下厨吧')+'</span>'
     + '</div></section>';
   let ph = '';
-  if(d.photoPath || d.photo){
-    const pSrc = d.photoPath || d.photo, pFb = d.photo || '';
+  const pS = d.photoPath || d.photo;
+  if(d.videoPath || d.videoPoster || d.video){
+    const vSrc = d.videoPath || d.video || '';
+    const poster = d.videoPoster || '';
+    ph = '<div class="jr-photo has jr-video-box">'
+      + '<video class="jr-video" src="'+esc(vSrc)+'"'+(poster?' poster="'+esc(poster)+'"':'')+' controls playsinline preload="metadata"></video>'
+      + '<span class="jr-video-badge">'+ico('play',11)+' 下厨视频'+(d.videoDur?' · '+fmtCkDur(d.videoDur):'')+'</span>'
+      + '<div class="jr-photo-actions">'
+      + '<button type="button" data-act="ck-video-rec">'+ico('video',14)+'重录</button>'
+      + '<button type="button" data-act="ck-photo-album">'+ico('image',14)+'相册</button>'
+      + '<button type="button" data-act="ck-photo-clear">'+ico('trash',14)+'移除</button>'
+      + '</div></div>';
+  } else if(pS){
+    const pFb = d.photo || '';
     const pOnerr = pFb ? ' data-fallback="'+esc(pFb)+'" onerror="this.onerror=null;this.src=this.dataset.fallback"' : '';
     ph = '<div class="jr-photo has">'
-      + '<img class="jr-photo-img" data-act="zoom" data-src="'+esc(pSrc)+'" data-alt="今天的成果" src="'+esc(pSrc)+'" alt="今天的成果"'+pOnerr+' />'
+      + '<img class="jr-photo-img" data-act="zoom" data-src="'+esc(pS)+'" data-alt="今天的成果" src="'+esc(pS)+'" alt="今天的成果"'+pOnerr+' />'
       + '<div class="jr-photo-actions">'
       + '<button type="button" data-act="ck-photo-cam">'+ico('camera',14)+'重拍</button>'
       + '<button type="button" data-act="ck-photo-album">'+ico('image',14)+'相册</button>'
@@ -6296,27 +6644,29 @@ function viewJournal(){
   } else {
     ph = '<div class="jr-photo"><div class="jr-photo-empty">'
       + '<div class="jr-photo-ic">'+ico('camera',22)+'</div>'
-      + '<b>拍下今天的成果</b>'
-      + '<span>拍一张成品照，或从相册选一张；不添加照片也能直接保存</span>'
+      + '<b>拍张照，或录段小视频</b>'
+      + '<span>支持相册里各种常见图片格式和高像素照片，会自动优化清晰度，不会因为照片太大存不下；不添加照片也能直接保存</span>'
       + '<div class="jr-photo-btns">'
-      + '<button type="button" class="jr-photo-btn primary" data-act="ck-photo-cam">'+ico('camera',16)+'拍照</button>'
-      + '<button type="button" class="jr-photo-btn" data-act="ck-photo-album">'+ico('image',16)+'从相册选</button>'
+      + '<button type="button" class="jr-photo-btn primary" data-act="ck-photo-cam">'+ico('camera',15)+'拍照</button>'
+      + '<button type="button" class="jr-photo-btn video" data-act="ck-video-rec">'+ico('video',15)+'录像 '+ckVideoSec()+' 秒</button>'
+      + '<button type="button" class="jr-photo-btn" data-act="ck-photo-album">'+ico('image',15)+'相册</button>'
       + '</div></div></div>';
   }
   h += '<section class="jr-form">'
-    + '<div class="jr-form-h"><div><span class="jr-step">NEW ENTRY</span><h2 class="serif">记一笔今天的成果</h2></div><span class="jr-now">'+ico('clock',12)+' '+fmtCkTime(now.getTime())+'</span></div>'
+    + '<div class="jr-form-h"><div><span class="jr-step">TODAY\'S DISH</span><h2 class="serif">记一笔今天的成果</h2></div><span class="jr-now">'+ico('clock',12)+' '+fmtCkTime(now.getTime())+'</span></div>'
     + ph
     + '<input type="file" id="ckPhotoCam" accept="image/*" capture="environment" class="hide" aria-label="拍照添加成果" />'
-    + '<input type="file" id="ckPhotoPick" accept="image/*" class="hide" aria-label="从相册选择成果照片" />'
+    + '<input type="file" id="ckPhotoPick" accept="image/*,video/*" class="hide" aria-label="从相册选择照片或视频" />'
+    + '<input type="file" id="ckVideoPick" accept="video/*" class="hide" aria-label="从相册选择视频" />'
     + '<div class="jr-field"><label>今天做的菜</label><select id="ckDish" data-act="ck-dish" aria-label="选择菜品">'
     + '<option value="">选一道今天做的菜</option>' + allDishes.map(opt).join('') + '</select></div>'
     + '<div class="jr-field"><label>备注<small>口感、火候、给谁做的……（可选）</small></label><textarea id="ckNote" maxlength="1000" placeholder="比如：火候刚好，比上次更入味；家里人都吃完了">'+esc(d.note||'')+'</textarea></div>'
     + '<div class="jr-field"><label>感悟<small>这次下厨的心得、下次想改进的地方（可选）</small></label><textarea id="ckInsight" maxlength="2000" placeholder="比如：下次少放一点盐，煎鱼前把锅烧热再下油">'+esc(d.insight||'')+'</textarea></div>'
     + '<button class="jr-save" data-act="ck-save">'+ico('check',17)+' 保存这次打卡</button>'
     + '</section>';
-  h += '<section class="jr-list"><div class="jr-list-h"><div><span class="jr-step">TIMELINE</span><h2 class="serif">打卡记录</h2></div><span class="jr-count">'+(list.length?list.length+' 次':'暂无')+'</span></div>';
+  h += '<section class="jr-list"><div class="jr-list-h"><div><span class="jr-step">MY MOMENTS</span><h2 class="serif">我的下厨足迹</h2></div><span class="jr-count">'+(list.length?list.length+' 次':'暂无')+'</span></div>';
   if(!list.length){
-    h += '<div class="jr-empty" style="margin-top:10px"><div class="em">'+ico('calendar',20)+'</div><b>还没有打卡记录</b><p>每次做完一道菜，来这里拍张照、记下日期时间和当时的感受；做完菜时点「完成 · 打卡」也会直接带到这里。</p></div>';
+    h += '<div class="jr-empty" style="margin-top:10px"><div class="em">'+ico('calendar',20)+'</div><b>第一道菜，等你来记录</b><p>做好一道菜，拍张照或录 5 秒小视频，写一句当时的感受；以后翻回来，都是认真生活的证据。</p></div>';
   } else {
     let lastDay = '';
     list.forEach(function(it){
@@ -6325,21 +6675,31 @@ function viewJournal(){
         lastDay = dayKey;
         h += '<div class="jr-day"><span>'+esc(fmtCkDay(it.at || 0))+'</span></div>';
       }
-      const hasPhoto = !!ckPhotoSrc(it);
-      const fullSrc = it.photoPath || it.photo || ckCoverOf(it);
+      const vid = isCkVideo(it);
+      const hasPhoto = !vid && !!ckPhotoSrc(it);
+      const fullSrc = it.photoPath || (it.photoId ? ckMediaUrl(it.photoId) : '') || it.photo || ckCoverOf(it);
+      const vSrc = vid ? ckVideoSrc(it) : '';
+      const poster = vid ? (ckVideoPoster(it) || ckCoverOf(it)) : '';
       h += '<article class="jr-li">';
-      if(hasPhoto){
+      if(vid && (vSrc || poster)){
+        h += '<div class="jr-li-video-wrap">'
+          + '<video class="jr-li-video" controls playsinline preload="metadata" src="'+esc(vSrc)+'"'+(poster?' poster="'+esc(poster)+'"':'')+'></video>'
+          + '<span class="jr-photo-tag jr-v-tag">'+ico('play',11)+' 下厨视频'+(it.videoDur?' · '+fmtCkDur(it.videoDur):'')+'</span></div>';
+      } else if(hasPhoto){
         h += '<div class="jr-li-photo" data-act="zoom" data-src="'+esc(fullSrc)+'" data-alt="'+esc(it.dishName || '下厨记录')+'" role="button" tabindex="0">'
           + ckImgTag(it, 'jr-li-img', it.dishName || '下厨记录')
           + '<span class="jr-photo-tag">'+ico('camera',11)+' 我的成果</span></div>';
       }
       h += '<div class="jr-li-body"><div class="jr-li-h">';
-      if(!hasPhoto){
+      if(!vid && !hasPhoto){
         const cv = ckCoverOf(it);
         h += (cv ? '<img class="jr-thumb" src="'+esc(cv)+'" alt="" loading="lazy" onerror="this.style.opacity=\'0\'" />' : '<span class="jr-thumb ph">'+ico('spoon',18)+'</span>');
       }
       h += '<div class="jr-li-t"><b>'+esc(it.dishName || '下厨记录')+'</b><span class="jr-li-time">'+ico('clock',12)+' '+esc(fmtCkTime(it.at || 0))+'</span></div>'
+        + '<div class="jr-li-actions">'
+        + '<button class="jr-share" data-act="ck-share" data-id="'+esc(it.id||'')+'" aria-label="分享这条成果">'+ico('share',13)+'分享</button>'
         + '<button class="jr-del" data-act="ck-del" data-id="'+esc(it.id||'')+'" aria-label="删除这条打卡">'+ico('trash',16)+'</button>'
+        + '</div>'
         + '</div>'
         + (it.note ? '<p class="jr-note">'+esc(it.note)+'</p>' : '')
         + (it.insight ? '<div class="jr-insight"><b>感悟</b>'+esc(it.insight)+'</div>' : '')
@@ -6454,7 +6814,7 @@ function viewMine(){
     const rateLabel = Math.abs(settings.rate - 0.8) < 0.01 ? '慢' : Math.abs(settings.rate - 1.15) < 0.01 ? '快' : '正常';
     const langLabel = curLang === 'en' ? 'English' : curLang === 'zh-TW' ? '繁體中文' : '简体中文';
     const themeLabel = curTheme === 'dark' ? '深色' : curTheme === 'light' ? '浅色' : '跟随系统';
-    const fsLabel = settings.fs === 2 ? '大' : settings.fs === 3 ? '超大' : '标准';
+    const fsLabel = fsName(settings.fs);
     const openMap = settings.setOpen || {voice:1};
     const qNow = String(state.setQ || '').trim();
     const isOpen = g => qNow ? true : !!openMap[g];
@@ -6543,8 +6903,13 @@ function viewMine(){
     cookHtml += it('<button class="set-row" data-act="toggle" data-k="keepon"><span class="st"><b>做菜时屏幕常亮</b><span>做菜模式下不自动熄屏，边看边做</span></span>'+onOff(settings.keepon!==0)+'</button>', '常亮 屏幕 keepon');
     cookHtml += it('<button class="set-row" data-act="toggle" data-k="ring"><span class="st"><b>计时结束响铃</b><span>到点响三声铃；关掉后只弹提示</span></span>'+onOff(settings.ring!==0)+'</button>', '响铃 计时 ring');
     cookHtml += it('<button class="set-row" data-act="toggle" data-k="vib"><span class="st"><b>计时结束震动</b><span>手机放在围裙兜里也能感觉到</span></span>'+onOff(settings.vib!==0)+'</button>', '震动 计时 vib');
+    cookHtml += it('<button class="set-row" data-act="toggle" data-k="ckAuto"><span class="st"><b>做完菜顺便去打卡</b><span>默认勾选：做完最后一步点「完成 · 打卡」直接去记录；取消后点完成就结束，不跳转</span></span>'+onOff(ckAutoOn())+'</button>', '打卡 完成 跳转 checkin journal 做菜');
+    cookHtml += it('<div class="set-row" style="display:block"><span class="st"><b>打卡录像时长</b><span>录像最多录这么久，到时间自动停止；也可以随时从相册选视频</span></span>'
+      + '<div class="segline">'
+      + [3,5,8,10].map(v=>'<button class="'+(ckVideoSec()===v?'on':'')+'" data-act="ck-vsec" data-v="'+v+'">'+v+' 秒</button>').join('')
+      + '</div></div>', '录像 视频 时长 打卡 video duration');
     cookHtml += it('<button class="set-row" data-act="welcome"><span class="st"><b>权限设置</b><span>通知、后台计时、电池优化，一项项检查</span></span><span class="go">'+ico('chevron',14)+'</span></button>', '权限 通知 电池 permission');
-    h += grp('cook', '做菜偏好', '常亮'+(settings.keepon!==0?'开':'关') + ' · 响铃'+(settings.ring!==0?'开':'关') + ' · 震动'+(settings.vib!==0?'开':'关'), cookHtml);
+    h += grp('cook', '做菜偏好', '常亮'+(settings.keepon!==0?'开':'关') + ' · 响铃'+(settings.ring!==0?'开':'关') + ' · 震动'+(settings.vib!==0?'开':'关') + ' · 打卡'+(ckAutoOn()?'开':'关'), cookHtml);
 
     /* ---------- 3. 显示与语言 ---------- */
     let dispHtml = '';
@@ -6558,7 +6923,7 @@ function viewMine(){
       + '</div></div>', '主题 外观 深色 浅色 夜间 theme dark');
     dispHtml += it('<div class="set-row" style="display:block"><span class="st"><b>字体大小</b><span>给爸妈用就调到超大</span></span>'
       + '<div class="segline">'
-      + [1,2,3].map(v=>'<button class="'+(settings.fs===v?'on':'')+'" data-act="fs" data-v="'+v+'">'+(v===1?'标准':v===2?'大':'超大')+'</button>').join('')
+      + [1,2,3].map(v=>'<button class="'+(settings.fs===v?'on':'')+'" data-act="fs" data-v="'+v+'">'+fsName(v)+'</button>').join('')
       + '</div></div>', '字体 字号 大小 font');
     dispHtml += it('<button class="set-btn" data-act="tut-start"><b>重新学习一遍新手指引</b><span style="display:block;font-size:.72rem;color:var(--ink3);font-weight:400;margin-top:3px;line-height:1.5">带语音讲解，重新认识首页、新手/厨神栏目、做菜模式、图谱和设置（约 1 分钟，可随时右上角跳过）</span></button>', '指引 新手 教程 引导 重新学习 guide tutorial');
     h += grp('display', '显示与语言', langLabel + ' · ' + themeLabel + ' · ' + fsLabel, dispHtml);
@@ -6611,7 +6976,7 @@ function viewMine(){
       + '<p class="lic-foot">商业授权请通过项目主页联系项目方；未经书面同意，不得用于任何商业用途。</p>'
       + '</div>', '开源 商用 授权 许可 隐私 license privacy');
     updHtml += '<div class="set-item" data-kw="内容包 菜谱 图解 配音 热更新 content pack" id="contentBox">' + contentBoxHtml() + '</div>';
-    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.6.0：全面瘦身——离线语音模型量化（约 125MB → 52MB）、菜谱图解转为 WebP（约 32MB → 16MB）、APK 只保留 arm64-v8a 原生库，并自动清理过期更新包与在线语音缓存；重做登录后的「源勺成果打卡」页：顶部固定不裁切，新增拍照与相册选图、大图预览、重拍/移除，照片存本机、缩略图随账号同步；仅照片也可打卡，日期时间自动记录。2.5.0：品牌正式更名为「源勺」（英文名 Yuanshao），同步更新应用名称、图标文案、官网、截图与文档，GitHub 仓库迁至 hanlaisheng/yuanshao；包名与服务器接口路径保持不变，老用户可直接覆盖升级。2.4.2：在线语音改为只使用服务器上由主人安装并登记的模型，设置页真实显示服务器模型与音色（不再硬编码四音色、不再假装有音色），服务器未安装模型时明确提示；在线朗读失败只提示并停止，不再自动切回离线或浏览器语音；修复超大字体下我的厨房、设置页、做菜模式、成果打卡页的截断、挤压与遮挡。2.4.1：服务端迁移至 api.hls.gt.tc（Altare），修复邮箱验证码、找回密码、在线语音与云同步连接；其余功能与 2.4.0 一致。2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增源勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Yuanshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.5.0 2.4.2 2.4.1 2.4.0 changelog');
+    updHtml += it('<div class="set-row"><span class="st"><b>更新日志</b><span>2.7.0：右上角字号按钮直接显示当前档位（标准 / 大字 / 超大字）；做菜时不再占用音量键，音量键归还系统正常调音量；做完菜可勾选「做完顺便去打卡」，喜欢打卡的默认勾选，取消后只完成、不跳转；成果打卡新增录像（3 / 5 / 8 / 10 秒可选）与相册选视频，照片兼容常见格式与高像素原图并自动优化，不再因像素太高失败；成果页全面改版：暖色问候、连续下厨天数、称号成长、下厨足迹时间线和可分享的成果卡片。2.6.0：全面瘦身——离线语音模型量化（约 125MB → 52MB）、菜谱图解转为 WebP（约 32MB → 16MB）、APK 只保留 arm64-v8a 原生库，并自动清理过期更新包与在线语音缓存；重做登录后的「源勺成果打卡」页：顶部固定不裁切，新增拍照与相册选图、大图预览、重拍/移除，照片存本机、缩略图随账号同步；仅照片也可打卡，日期时间自动记录。2.5.0：品牌正式更名为「源勺」（英文名 Yuanshao），同步更新应用名称、图标文案、官网、截图与文档，GitHub 仓库迁至 hanlaisheng/yuanshao；包名与服务器接口路径保持不变，老用户可直接覆盖升级。2.4.2：在线语音改为只使用服务器上由主人安装并登记的模型，设置页真实显示服务器模型与音色（不再硬编码四音色、不再假装有音色），服务器未安装模型时明确提示；在线朗读失败只提示并停止，不再自动切回离线或浏览器语音；修复超大字体下我的厨房、设置页、做菜模式、成果打卡页的截断、挤压与遮挡。2.4.1：服务端迁移至 api.hls.gt.tc（Altare），修复邮箱验证码、找回密码、在线语音与云同步连接；其余功能与 2.4.0 一致。2.4.0：重构「我的厨房」与设置页，修复开源与商用授权排版；新增源勺成果打卡（登录后独立页面，自动日期时间、备注与感悟，可云同步）；注册需邮箱验证码、支持找回密码、设置密码两次输入不一致报红；在线语音升级为微软 Edge 神经语音，四款音色与音调可调、声音更细腻温柔；移除无效的高对比度开关；新增在线内容包，新菜谱、图解和配音可经服务器热更新，无需重装 APK。2.3.0：新增「新手入门 / 厨神进阶」两大栏目与早午晚饭搭配指南；新增带语音播报的新用户分步指引；项目更名为 Yuanshao，作者署名移到文末。2.2.0：更新提醒红点与自动检查开关；多源下载、国内镜像与断点续传；设置页重构；隐私政策同步更新。2.1.1：新增注销账号并删除云端数据；登录令牌哈希存库；在线语音失败自动回退。2.1.0：可选离线内置 / 在线联网语音与账号云同步。2.0.2：231 步图解补齐；多语言与深色模式。2.0.1：语音引擎重做，整句合成不截断。</span></span></div>', '更新日志 2.5.0 2.4.2 2.4.1 2.4.0 changelog');
     h += grp('update', '更新与关于', 'v' + APP_VER + ' · ' + updSummary(), updHtml);
   }
 
@@ -6676,13 +7041,8 @@ function speakWhenReady(i){
   }
   speakStep(i);
 }
-window.__volKey = function(d){
-  if(state.view !== 'cook') return 0;
-  cookStep(d > 0 ? 1 : -1);
-  return 1;
-};
 
-/* 做菜模式：左右滑动也能翻页（手上沾油不方便按音量键时用） */
+/* 做菜模式：左右滑动翻页（音量键交还给系统正常调音量） */
 (function(){
   let sx = 0, sy = 0, st = 0;
   document.addEventListener('touchstart', function(e){
@@ -6995,8 +7355,9 @@ function cloudPayload(){
   delete s.cloudToken; delete s.cloudUser; delete s.cloudEmail; delete s.cloudExp; delete s.cloudLast;
   const safeCheckins = checkins.map(function(x){
     const c = Object.assign({}, x);
-    delete c.photoPath; /* 本机照片路径不上云，云端只带缩略图 photo，换手机也能看 */
-    if(JSON.stringify(c).length > 14500) delete c.photo; /* 给服务器单条 16KB 上限留余量，文字优先 */
+    delete c.photoPath; delete c.videoPath; delete c.video; /* 本机路径/网页 blob 不上云：照片/视频本体走 media.php */
+    if(JSON.stringify(c).length > 13800) delete c.videoPoster; /* 给服务器单条 16KB 上限留余量，文字优先 */
+    if(JSON.stringify(c).length > 13800) delete c.photo;
     return c;
   });
   return {fav: favs, shop: shop, custom: custom, settings: s, prog: prog, checkins: safeCheckins};
@@ -7006,7 +7367,7 @@ function applyCloudPayload(d){
   if(Array.isArray(d.fav)) favs = d.fav.filter(function(x){ return typeof x === 'string'; });
   if(Array.isArray(d.shop)) shop = d.shop.filter(function(x){ return x && x.name; });
   if(Array.isArray(d.custom)) custom = d.custom.filter(function(x){ return x && x.id && x.name && Array.isArray(x.steps); });
-  if(Array.isArray(d.checkins)) checkins = d.checkins.filter(function(x){ return x && typeof x === 'object' && x.at && (x.dishName || x.note || x.insight || x.photo); });
+  if(Array.isArray(d.checkins)) checkins = d.checkins.filter(function(x){ return x && typeof x === 'object' && x.at && (x.dishName || x.note || x.insight || x.photo || x.videoPoster || x.videoId || x.photoId || x.video); });
   if(d.prog && typeof d.prog === 'object' && !Array.isArray(d.prog)) prog = d.prog;
   if(d.settings && typeof d.settings === 'object' && !Array.isArray(d.settings)){
     const keep = {cloudToken: settings.cloudToken, cloudUser: settings.cloudUser, cloudEmail: settings.cloudEmail, cloudExp: settings.cloudExp, cloudLast: settings.cloudLast};
@@ -7169,7 +7530,7 @@ document.addEventListener('click', function(e){
   if(act === 'font'){
     settings.fs = settings.fs >= 3 ? 1 : settings.fs + 1;
     LS.set('settings', settings); render(true);
-    toast('字号：' + (settings.fs===1?'标准':settings.fs===2?'大':'超大'));
+    toast('字号：' + fsName(settings.fs));
     return;
   }
   if(act === 'fav'){
@@ -7238,15 +7599,35 @@ document.addEventListener('click', function(e){
   }
   if(act === 'cook-prev'){ cookStep(-1); return; }
   if(act === 'cook-next'){ cookStep(1); return; }
+  if(act === 'cook-auto'){
+    settings.ckAuto = ckAutoOn() ? 0 : 1;
+    LS.set('settings', settings);
+    render(true);
+    toast(ckAutoOn() ? '已勾选：做完直接去打卡' : '已取消：做完只完成，不自动跳转', 2200);
+    return;
+  }
+  if(act === 'ck-vsec'){
+    const v = +t.dataset.v;
+    if(v >= 3 && v <= 15){ settings.ckVideoSec = v; LS.set('settings', settings); render(true); toast('打卡录像时长：' + v + ' 秒'); }
+    return;
+  }
   if(act === 'cook-done'){
     const r = byId(state.id); if(!r) return;
-    const same = state.ckDraft && state.ckDraft.dishId === r.id;
-    if(!same){ discardCkDraftPhoto(); state.ckDraft = ckDraftDefault(); state.ckDraft.dishId = r.id; state.ckDraft.dishName = r.name; }
     voice.stop();
-    state.view = 'journal';
-    try{ history.replaceState({v:'journal', id:r.id}, ''); }catch(e){}
-    render();
-    if(cloudLoggedIn()) toast('做完啦！拍张照，记下这次成果和感悟吧', 2400);
+    NATIVE.screen(false);
+    const goCk = ckAutoOn() && cloudLoggedIn();
+    if(goCk){
+      const same = state.ckDraft && state.ckDraft.dishId === r.id;
+      if(!same){ discardCkDraftMedia(); state.ckDraft = ckDraftDefault(); state.ckDraft.dishId = r.id; state.ckDraft.dishName = r.name; }
+      state.view = 'journal';
+      try{ history.replaceState({v:'journal', id:r.id}, ''); }catch(e){}
+      render();
+      toast('做完啦！拍张照或录段小视频，记下这次成果吧', 2600);
+    } else {
+      toast('做完啦，好好享用这道「' + r.name + '」', 2400);
+      if(history.state) history.back();
+      else { state.view = 'recipe'; render(); }
+    }
     return;
   }
   if(act === 'go-account'){
@@ -7258,25 +7639,46 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act === 'open-journal'){
-    discardCkDraftPhoto();
+    discardCkDraftMedia();
     state.ckDraft = ckDraftDefault();
     go('journal');
     return;
   }
   if(act === 'ck-photo-cam'){
+    if(ckPickNative('photo_camera', 0)) return;
     const cam = $('#ckPhotoCam'); if(cam){ try{ cam.click(); }catch(e){} }
     return;
   }
   if(act === 'ck-photo-album'){
+    if(ckPickNative('media_album', 0)) return;
     const pk = $('#ckPhotoPick'); if(pk){ try{ pk.click(); }catch(e){} }
+    return;
+  }
+  if(act === 'ck-video-rec'){
+    if(ckPickNative('video_record', ckVideoSec())) return;
+    const vp = $('#ckVideoPick'); if(vp){ try{ vp.click(); }catch(e){} } else toast('录像需要在源勺 App 里使用');
     return;
   }
   if(act === 'ck-photo-clear'){
     syncCkDraftFromDom();
-    if(state.ckDraft && state.ckDraft.photoPath) journalDeletePhoto(state.ckDraft.photoPath);
-    if(state.ckDraft){ state.ckDraft.photo = ''; state.ckDraft.photoPath = ''; }
+    clearCkDraftMedia();
     render(true);
-    toast('已移除照片');
+    toast('已移除');
+    return;
+  }
+  if(act === 'ck-share'){
+    const id = t.dataset.id; if(!id) return;
+    const it = checkins.filter(function(x){ return x.id === id; })[0]; if(!it) return;
+    if(window.ZhuoJournal && window.ZhuoJournal.shareCard){
+      const local = (it.videoPath || it.photoPath || '');
+      const localOk = local.indexOf('file://') === 0 ? local : '';
+      const poster = it.videoPoster || it.photo || '';
+      const ok = window.ZhuoJournal.shareCard(localOk, poster, it.dishName || '下厨记录', fmtCkDay(it.at || Date.now()), it.note || '', it.insight || '');
+      if(!ok) toast('分享卡片生成失败，再试一次吧');
+    } else {
+      const text = '我做了「' + (it.dishName || '一道菜') + '」—— 好好吃饭，认真生活。来自源勺';
+      copyText(text, '当前环境已复制分享文案');
+    }
     return;
   }
   if(act === 'ck-del'){
@@ -7284,7 +7686,7 @@ document.addEventListener('click', function(e){
     askConfirm('删除这条打卡记录？删了就找不回来了。', '删除', function(){
       syncCkDraftFromDom();
       const hit = checkins.filter(function(x){ return x.id === id; })[0];
-      if(hit && hit.photoPath) journalDeletePhoto(hit.photoPath);
+      deleteCheckinMedia(hit);
       checkins = checkins.filter(function(x){ return x.id !== id; });
       LS.set('checkins', checkins);
       render(true);
@@ -7304,26 +7706,36 @@ document.addEventListener('click', function(e){
     const note = String(noteEl ? noteEl.value : '').trim().slice(0, 1000);
     const insight = String(insEl ? insEl.value : '').trim().slice(0, 2000);
     const photo = d.photo || '', photoPath = d.photoPath || '';
-    if(!note && !insight && !photo){ toast('拍张照，或写一句备注/感悟再保存吧'); if(noteEl) noteEl.focus(); return; }
+    const videoPoster = d.videoPoster || '', videoPath = d.videoPath || d.video || '', videoDur = Math.round(d.videoDur || 0);
+    const isLocalVideo = videoPath.indexOf('file://') === 0;
+    const hasMedia = !!(photo || photoPath || videoPoster || videoPath);
+    if(!note && !insight && !hasMedia){ toast('拍张照、录段小视频，或写一句备注/感悟再保存吧'); if(noteEl) noteEl.focus(); return; }
     const item = { id:'ck_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), dishId:r.id, dishName:r.name, note:note, insight:insight, cover:r.cover || '', at:Date.now() };
-    if(photo) item.photo = photo;
-    if(photoPath) item.photoPath = photoPath;
+    if(videoPath || videoPoster){
+      if(videoPoster) item.videoPoster = videoPoster;
+      if(videoPath && isLocalVideo) item.videoPath = videoPath;
+      else if(videoPath) item.video = videoPath; /* 网页预览 blob，仅本次会话可看，不上云 */
+      if(videoDur) item.videoDur = videoDur;
+    } else {
+      if(photo) item.photo = photo;
+      if(photoPath) item.photoPath = photoPath;
+    }
     checkins.unshift(item);
     if(checkins.length > 1000){
-      checkins.slice(1000).forEach(function(x){ if(x && x.photoPath) journalDeletePhoto(x.photoPath); });
+      checkins.slice(1000).forEach(function(x){ deleteCheckinMedia(x); });
       checkins = checkins.slice(0, 1000);
     }
     LS.set('checkins', checkins);
     state.ckDraft = ckDraftDefault();
     render(true);
-    toast('已打卡：' + r.name + ' · 已记录日期、时间' + (photo ? '和成果照片' : ''), 2400);
-    if(cloudLoggedIn()) cloudPushSilent('打卡记录');
+    toast('已打卡：' + r.name + ' · 已记录日期、时间' + (videoPoster || videoPath ? '与小视频' : (photo || photoPath ? '与成果照片' : '')), 2400);
+    if(cloudLoggedIn()){ cloudPushSilent('打卡记录'); uploadCheckinMedia(item); }
     return;
   }
   if(act === 'clear-checkins'){
     if(!checkins.length) return;
     askConfirm('清空全部 ' + checkins.length + ' 条打卡记录？建议先导出备份。', '清空', function(){
-      checkins.forEach(function(x){ if(x && x.photoPath) journalDeletePhoto(x.photoPath); });
+      checkins.forEach(function(x){ deleteCheckinMedia(x); });
       try{ if(window.ZhuoJournal && window.ZhuoJournal.clearPhotos) window.ZhuoJournal.clearPhotos(); }catch(e){}
       checkins = []; LS.set('checkins', checkins);
       if(state.view === 'journal') state.ckDraft = ckDraftDefault();
@@ -7733,9 +8145,12 @@ document.addEventListener('input', function(e){
 });
 
 document.addEventListener('change', function(e){
-  if(e.target.id === 'ckPhotoCam' || e.target.id === 'ckPhotoPick'){
+  if(e.target.id === 'ckPhotoCam' || e.target.id === 'ckPhotoPick' || e.target.id === 'ckVideoPick'){
     const f = e.target.files && e.target.files[0];
-    if(f) handleCkPhotoFile(f);
+    if(f){
+      const isVid = e.target.id === 'ckVideoPick' || String(f.type || '').indexOf('video/') === 0 || /\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(String(f.name || ''));
+      if(isVid) handleCkVideoFile(f); else handleCkPhotoFile(f);
+    }
     return;
   }
   if(e.target.id === 'ckDish'){

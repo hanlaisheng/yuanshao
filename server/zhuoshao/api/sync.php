@@ -134,9 +134,10 @@ if ($method === 'POST') {
                 $enc = json_encode($it, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 if ($enc === false || strlen($enc) > 16000) { $bad = '单条打卡记录超过 16KB 上限'; break; }
                 if (!zs_scalar_tree($it, 3, 12000)) { $bad = '成果打卡（checkins）条目格式不对'; break; }
-                foreach (array('id', 'dishId', 'dishName', 'note', 'insight', 'cover') as $fk) {
+                foreach (array('id', 'dishId', 'dishName', 'note', 'insight', 'cover', 'photo', 'photoId', 'videoId', 'videoPoster') as $fk) {
                     if (isset($it[$fk]) && !is_string($it[$fk])) { $bad = '成果打卡（checkins）字段 ' . $fk . ' 应为文字'; break 2; }
                 }
+                if (isset($it['videoDur']) && !(is_int($it['videoDur']) || is_float($it['videoDur']))) { $bad = '成果打卡（checkins）字段 videoDur 应为数字'; break; }
                 if (!isset($it['at']) || !(is_int($it['at']) || is_float($it['at']))) { $bad = '成果打卡（checkins）缺少有效时间 at'; break; }
                 if (isset($it['note']) && mb_strlen($it['note'], 'UTF-8') > 1000) { $bad = '打卡备注过长（上限 1000 字）'; break; }
                 if (isset($it['insight']) && mb_strlen($it['insight'], 'UTF-8') > 2000) { $bad = '打卡感悟过长（上限 2000 字）'; break; }

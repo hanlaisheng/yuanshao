@@ -27,7 +27,7 @@ if (!is_dir($ZS_DATA_DIR)) @mkdir($ZS_DATA_DIR, 0775, true);
 
 function zs_cors() {
     header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+    header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
     header('Access-Control-Allow-Headers: Content-Type, Authorization');
     header('Access-Control-Max-Age: 86400');
     header('X-Content-Type-Options: nosniff');

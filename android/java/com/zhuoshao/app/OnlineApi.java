@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -65,6 +66,54 @@ public class OnlineApi {
                 c.setFixedLengthStreamingMode(b.length);
                 OutputStream os = c.getOutputStream();
                 os.write(b);
+                os.flush();
+                os.close();
+            }
+            int code = c.getResponseCode();
+            InputStream is = code >= 400 ? c.getErrorStream() : c.getInputStream();
+            Resp r = new Resp();
+            r.code = code;
+            r.contentType = c.getContentType() == null ? "" : c.getContentType();
+            if (is != null) {
+                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = is.read(buf)) > 0) bo.write(buf, 0, n);
+                is.close();
+                r.body = bo.toByteArray();
+            }
+            return r;
+        } finally {
+            if (c != null) {
+                try {
+                    c.disconnect();
+                } catch (Exception ignored) {
+                }
+            }
+        }
+    }
+
+    /** 2.7.0：二进制上传（打卡照片 / 短视频）；与 once 保持同一套站点校验 Cookie 逻辑 */
+    private static Resp onceRaw(String method, String path, String token, String contentType, byte[] body) throws IOException {
+        HttpURLConnection c = null;
+        try {
+            URL u = new URL(BASE + path);
+            c = (HttpURLConnection) u.openConnection();
+            c.setInstanceFollowRedirects(true);
+            c.setConnectTimeout(9000);
+            c.setReadTimeout(60000);
+            c.setRequestMethod(method);
+            c.setRequestProperty("User-Agent", UA);
+            c.setRequestProperty("Accept", "application/json,*/*");
+            c.setRequestProperty("Accept-Language", "zh-CN,zh;q=0.9");
+            if (cookie.length() > 0) c.setRequestProperty("Cookie", cookie);
+            if (token != null && token.length() > 0) c.setRequestProperty("Authorization", "Bearer " + token);
+            if (body != null) {
+                c.setDoOutput(true);
+                c.setRequestProperty("Content-Type", contentType == null ? "application/octet-stream" : contentType);
+                c.setFixedLengthStreamingMode(body.length);
+                OutputStream os = c.getOutputStream();
+                os.write(body);
                 os.flush();
                 os.close();
             }
@@ -158,6 +207,35 @@ public class OnlineApi {
         } catch (Exception ignored) {
         }
         return msg;
+    }
+
+    /** 2.7.0：上传打卡媒体到 media.php（服务器单文件上限 30MB；失败时由调用方按静默失败处理） */
+    public static Resp uploadMedia(String id, String kind, String token, String contentType, byte[] body) throws IOException {
+        String q = "?id=" + URLEncoder.encode(id == null ? "" : id, "UTF-8")
+                + "&kind=" + URLEncoder.encode(kind == null ? "photo" : kind, "UTF-8");
+        synchronized (LOCK) {
+            Resp r = onceRaw("POST", "media.php" + q, token, contentType, body);
+            if (isChallenge(r)) {
+                String ck = solveCookie(r.text());
+                if (ck != null) {
+                    cookie = ck;
+                    r = onceRaw("POST", "media.php" + q, token, contentType, body);
+                }
+            }
+            return r;
+        }
+    }
+
+    /** 2.7.0：删除云端打卡媒体（删除单条记录 / 清空记录时调用） */
+    public static void deleteMedia(String token, String id) {
+        if (token == null || token.length() == 0 || id == null || id.length() == 0) return;
+        try {
+            org.json.JSONObject req = new org.json.JSONObject();
+            req.put("action", "delete");
+            req.put("id", id);
+            postJson("media.php", token, req.toString());
+        } catch (Throwable ignored) {
+        }
     }
 
     /**

@@ -16,7 +16,6 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
-import android.view.KeyEvent;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -40,6 +39,8 @@ public class MainActivity extends Activity {
 
     private static final int REQ_FILE = 1001;
     private static final int REQ_CAMERA = 1002;
+    /** 2.7.0：成果打卡原生拍照 / 相册选图或视频 / 录像 */
+    static final int REQ_JOURNAL_PICK = 1003;
 
     private WebView web;
     /** 内置离线语音引擎（sherpa-onnx + Matcha），不依赖手机语音包 */
@@ -57,8 +58,8 @@ public class MainActivity extends Activity {
     private Uri cameraUri;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
-    /** 做菜模式：只有这时候才把音量键拦下来当翻页用 */
-    private boolean cookMode = false;
+    /** 2.7.0：成果打卡媒体桥（拍照 / 相册 / 录像 / 上传 / 分享） */
+    private JournalBridge journalBridge;
     /** 首页连按两次返回才退出，防止手滑把 App 关掉 */
     private long lastBack = 0;
 
@@ -153,7 +154,8 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(onlineTts, "ZhuoOnline");
         web.addJavascriptInterface(new CloudBridge(), "ZhuoCloud");
         web.addJavascriptInterface(new ContentBridge(this), "ZhuoContent");
-        web.addJavascriptInterface(new JournalBridge(this), "ZhuoJournal");
+        journalBridge = new JournalBridge(this);
+        web.addJavascriptInterface(journalBridge, "ZhuoJournal");
         sWeb = web;
         voice = new OfflineTtsEngine(this);
         setContentView(web);
@@ -184,8 +186,13 @@ public class MainActivity extends Activity {
                     if (meta.exists()) meta.delete();
                 }
             }
+            long ago = System.currentTimeMillis() - 24L * 3600 * 1000;
             File oldShot = new File(dir, PhotoProvider.CAMERA_FILE);
-            if (oldShot.exists() && System.currentTimeMillis() - oldShot.lastModified() > 24L * 3600 * 1000) oldShot.delete();
+            if (oldShot.exists() && oldShot.lastModified() < ago) oldShot.delete();
+            File oldVid = new File(dir, PhotoProvider.CAMERA_VIDEO_FILE);
+            if (oldVid.exists() && oldVid.lastModified() < ago) oldVid.delete();
+            File oldShare = new File(dir, PhotoProvider.SHARE_FILE);
+            if (oldShare.exists() && oldShare.lastModified() < ago) oldShare.delete();
         } catch (Throwable ignored) {
         }
     }
@@ -373,12 +380,6 @@ public class MainActivity extends Activity {
                     }
                 }
             });
-        }
-
-        /** 做菜模式开关：打开后音量键变成上一步 / 下一步 */
-        @JavascriptInterface
-        public void setCookMode(final boolean on) {
-            cookMode = on;
         }
 
         /** 时间到：用铃声通道响，比网页的提示音大得多，静音也听得见 */
@@ -600,6 +601,10 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_JOURNAL_PICK) {
+            if (journalBridge != null) journalBridge.onActivityResult(requestCode, resultCode, data);
+            return;
+        }
         if (requestCode == REQ_CAMERA) {
             Uri[] result = null;
             if (resultCode == RESULT_OK && cameraFile != null && cameraFile.exists() && cameraFile.length() > 0) {
@@ -634,19 +639,6 @@ public class MainActivity extends Activity {
     }
 
     /* ---------------- 按键 ---------------- */
-
-    @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        // 做菜模式里，音量下 = 下一步，音量上 = 上一步（手上有油也能翻）
-        if (cookMode && (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
-            final int d = keyCode == KeyEvent.KEYCODE_VOLUME_DOWN ? 1 : -1;
-            if (web != null) {
-                web.evaluateJavascript("window.__volKey&&window.__volKey(" + d + ")", null);
-            }
-            return true;
-        }
-        return super.onKeyDown(keyCode, event);
-    }
 
     @Override
     public void onBackPressed() {

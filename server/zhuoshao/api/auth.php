@@ -223,6 +223,10 @@ if ($action === 'delete') {
     foreach (array('sync:' . $uid, 'syncget:' . $uid, 'del:' . $uid) as $rk) {
         @unlink($ZS_DATA_DIR . '/ratelimit/' . md5($rk) . '.json');
     }
+    /* 2.7.0：一并清掉该账号名下的打卡照片/视频（media/u<uid>_*），注销后不再保留任何媒体 */
+    foreach ((array)glob($ZS_DATA_DIR . '/media/u' . $uid . '_*') as $mf) {
+        if (is_file($mf)) @unlink($mf);
+    }
     zs_json(array('ok' => true, 'deleted' => true));
 }
 

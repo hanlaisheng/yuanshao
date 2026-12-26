@@ -12,6 +12,7 @@ zhuoshao/                          放到 Web 根（或子目录）下，对外�
     lib.php                        公共库（读取同目录 config.php；建表 users/tokens/sync/email_codes；secret.key 自动生成）
     auth.php                       注册（需邮箱验证码）/ 登录 / 退出 / 当前用户 / 注销账号 / send_code / reset_password
     sync.php                       云同步 GET/POST（含 checkins 打卡，整包 ≤4MB）
+media.php                      2.7.0：成果打卡照片/短视频存储（登录上传，单文件 30MB、每用户 512MB，随机编号公开读取，本人可删）
     tts.php                        在线语音入口与缓存（Edge 主通道 + Google 兜底，透传 voice / pitch）
     edge_tts.php                   内部库：Edge Read Aloud WebSocket 客户端（禁止外网直接访问；2.4.2 起仅在 config.php 显式登记 edge 模型时启用）
     tts_lib.php                    内部库（2.4.2）：读取 tts_models 目录、校验模型/音色与三引擎合成（禁止外网直接访问）
@@ -168,7 +169,7 @@ location = /zhuoshao/api/mailer.php { deny all; return 403; }
 location ~ ^/zhuoshao/api/config\.sample\.php$ { deny all; return 403; }
 ```
 
-允许执行/访问的有：`api/auth.php`、`api/sync.php`、`api/tts.php`、`api/content.php`（PHP-FPM），`content/manifest.json`、`content/packs/...`、`privacy.html`、`version.json` 等静态文件。注意给 `content/manifest.json` 配 `Cache-Control: no-cache`（或短缓存），否则客户端可能读到旧清单。
+允许执行/访问的有：`api/auth.php`、`api/sync.php`、`api/tts.php`、`api/content.php`、`api/media.php`（PHP-FPM），`content/manifest.json`、`content/packs/...`、`privacy.html`、`version.json` 等静态文件。注意给 `content/manifest.json` 配 `Cache-Control: no-cache`（或短缓存），否则客户端可能读到旧清单。
 
 ## 5. 验证清单（部署后）
 
